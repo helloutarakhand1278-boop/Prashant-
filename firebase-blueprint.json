@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A user-submitted Uttarakhand tour booking inquiry stored privately under the user's account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "tourId": {
+          "type": "string",
+          "description": "Identifier of the tour package or custom_uttarakhand."
+        },
+        "tourTitle": {
+          "type": "string",
+          "description": "Display title of the selected tour package."
+        },
+        "travelerName": {
+          "type": "string",
+          "description": "Primary traveler full name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone or WhatsApp number."
+        },
+        "travelDate": {
+          "type": "string",
+          "description": "Preferred start date string (YYYY-MM-DD)."
+        },
+        "travelers": {
+          "type": "integer",
+          "description": "Number of travelers (1 to 20)."
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["STANDARD", "DELUXE", "BOUTIQUE"],
+          "description": "Accommodation and vehicle comfort tier."
+        },
+        "estimatedGbp": {
+          "type": "integer",
+          "description": "Estimated total trip price in GBP."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional special requests or custom itinerary notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "CONFIRMED", "CANCELLED"],
+          "description": "Lifecycle status of the booking inquiry."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "tourId",
+        "tourTitle",
+        "travelerName",
+        "phone",
+        "travelDate",
+        "travelers",
+        "tier",
+        "estimatedGbp",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedTrip": {
+      "title": "SavedTrip",
+      "description": "A tour package bookmarked by the signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "tourId": {
+          "type": "string",
+          "description": "Tour package identifier matching document ID."
+        },
+        "tourTitle": {
+          "type": "string",
+          "description": "Title of the saved tour."
+        },
+        "region": {
+          "type": "string",
+          "description": "Uttarakhand region label."
+        },
+        "durationLabel": {
+          "type": "string",
+          "description": "Short duration label (e.g., 6D / 5N)."
+        },
+        "priceGbp": {
+          "type": "integer",
+          "description": "Starting per-person price in GBP."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "tourId",
+        "tourTitle",
+        "region",
+        "durationLabel",
+        "priceGbp",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private booking inquiries owned by a specific authenticated user."
+    },
+    "/users/{userId}/saved_trips/{tourId}": {
+      "schema": { "$ref": "#/entities/SavedTrip" },
+      "description": "Private wishlist of saved Uttarakhand tour packages owned by a specific user."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">hello_uttarakhand£</string>
+    <string name="brand_tagline">Devbhoomi Journeys · Est. Uttarakhand</string>
+    <string name="company_email">helloutarakhand1278@gmail.com</string>
+    <string name="company_phone_1">+91 89589 52535</string>
+    <string name="company_phone_2">+91 97615 66252</string>
+    <string name="company_phone_3">+91 75050 29630</string>
+    <string name="company_address">Tapovan, Badrinath Road, Rishikesh, Uttarakhand 249192</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_trips">My Trips</string>
+    <string name="nav_guide">Guide</string>
+    <string name="nav_contact">Contact</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="request_booking">Request Booking</string>
+    <string name="custom_trip_cta">Plan Custom Trip</string>
+</resources>

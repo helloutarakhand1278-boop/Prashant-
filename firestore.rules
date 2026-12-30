@@ -1,0 +1,162 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Security Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Entity Validation Helpers ---
+    function isValidBooking(data, userId) {
+      return data.userId is string &&
+        data.userId == userId &&
+        data.userId == request.auth.uid &&
+        data.tourId is string &&
+        data.tourId.size() >= 1 &&
+        data.tourId.size() <= 64 &&
+        data.tourId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.tourTitle is string &&
+        data.tourTitle.size() >= 2 &&
+        data.tourTitle.size() <= 120 &&
+        data.travelerName is string &&
+        data.travelerName.size() >= 2 &&
+        data.travelerName.size() <= 80 &&
+        data.phone is string &&
+        data.phone.size() >= 6 &&
+        data.phone.size() <= 25 &&
+        data.travelDate is string &&
+        data.travelDate.size() >= 4 &&
+        data.travelDate.size() <= 30 &&
+        data.travelers is int &&
+        data.travelers >= 1 &&
+        data.travelers <= 20 &&
+        data.tier in ['STANDARD', 'DELUXE', 'BOUTIQUE'] &&
+        data.estimatedGbp is int &&
+        data.estimatedGbp >= 50 &&
+        data.estimatedGbp <= 50000 &&
+        (!('notes' in data) || (data.notes is string && data.notes.size() <= 500)) &&
+        data.status in ['PENDING', 'CONFIRMED', 'CANCELLED'] &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    function isValidSavedTrip(data, userId, tourId) {
+      return data.userId is string &&
+        data.userId == userId &&
+        data.userId == request.auth.uid &&
+        data.tourId is string &&
+        data.tourId == tourId &&
+        isValidId(data.tourId) &&
+        data.tourTitle is string &&
+        data.tourTitle.size() >= 2 &&
+        data.tourTitle.size() <= 120 &&
+        data.region is string &&
+        data.region.size() >= 2 &&
+        data.region.size() <= 60 &&
+        data.durationLabel is string &&
+        data.durationLabel.size() >= 2 &&
+        data.durationLabel.size() <= 30 &&
+        data.priceGbp is int &&
+        data.priceGbp >= 10 &&
+        data.priceGbp <= 50000 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time;
+    }
+
+    // --- User-Scoped Bookings ---
+    match /users/{userId}/bookings/{bookingId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(bookingId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(bookingId) &&
+        incoming().keys().hasAll([
+          'userId', 'tourId', 'tourTitle', 'travelerName', 'phone',
+          'travelDate', 'travelers', 'tier', 'estimatedGbp', 'status',
+          'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'tourId', 'tourTitle', 'travelerName', 'phone',
+          'travelDate', 'travelers', 'tier', 'estimatedGbp', 'notes',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().status == 'PENDING' &&
+        isValidBooking(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(bookingId) &&
+        isValidBooking(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().tourId == existing().tourId &&
+        incoming().tourTitle == existing().tourTitle &&
+        existing().status == 'PENDING' &&
+        (
+          (
+            // Action: Edit pending inquiry details
+            incoming().status == 'PENDING' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'travelerName', 'phone', 'travelDate', 'travelers',
+              'tier', 'estimatedGbp', 'notes', 'updatedAt'
+            ])
+          ) ||
+          (
+            // Action: Cancel pending inquiry (terminal state)
+            incoming().status == 'CANCELLED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isOwner(userId) && isValidId(bookingId);
+    }
+
+    // --- User-Scoped Saved Trips (Wishlist) ---
+    match /users/{userId}/saved_trips/{tourId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(tourId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(tourId) &&
+        incoming().keys().hasAll([
+          'userId', 'tourId', 'tourTitle', 'region',
+          'durationLabel', 'priceGbp', 'createdAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId', 'tourId', 'tourTitle', 'region',
+          'durationLabel', 'priceGbp', 'createdAt'
+        ]) &&
+        isValidSavedTrip(incoming(), userId, tourId);
+
+      allow update: if false;
+
+      allow delete: if isOwner(userId) && isValidId(tourId);
+    }
+  }
+}

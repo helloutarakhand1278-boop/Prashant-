@@ -1,0 +1,6 @@
+{
+  "name": "hello_uttarakhand£",
+  "description": "Discover and book curated Uttarakhand tours, Char Dham yatras, treks, and custom mountain getaways with hello_uttarakhand£.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
