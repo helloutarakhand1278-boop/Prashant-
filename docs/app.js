@@ -783,6 +783,120 @@
     saved: 'hu_saved_tours',
     bookings: 'hu_bookings',
     packing: 'hu_packing_items',
+    settings: 'hu_settings_v1',
+  };
+
+  const DEFAULT_SETTINGS = {
+    language: 'en',
+    themeMode: 'system',
+    defaultCab: 'SHARING',
+    defaultTier: 'STANDARD',
+    largeText: false,
+    showDistance: true,
+    autoWhatsApp: true,
+    alerts: true,
+  };
+
+  const I18N = {
+    en: {
+      navExplore: 'Explore', navTrips: 'My Trips', navGuide: 'Guide', navContact: 'Contact',
+      menuLanguage: 'Language', menuSettings: '⚙ All Settings', menuCurrency: '₹ / £ Currency',
+      menuTheme: '◐ Theme Mode', menuShare: '↗ Share Website', menuCallDesk: '📞 Call Support', menuInstagram: '📷 Instagram',
+      settingsTitle: 'Settings', settingsSubtitle: 'Language, display, cab defaults & preferences',
+      sectionPreferences: 'Language & Appearance', sectionTripDefaults: 'Trip & Booking Defaults',
+      sectionDisplay: 'Display & Alerts', sectionDataAndSupport: 'Data & Support',
+      labelLanguage: 'App Language', labelCurrency: 'Currency', labelTheme: 'Theme Mode',
+      themeSystem: 'System', themeLight: 'Light', themeDark: 'Dark',
+      labelDefaultCab: 'Default Cab Option', labelDefaultTier: 'Default Stay Tier',
+      cabSharingName: 'Sharing Cab', cabPrivateName: 'Private Cab',
+      tierStandardName: 'Standard', tierDeluxeName: 'Deluxe', tierBoutiqueName: 'Boutique',
+      labelLargeText: 'Large Text', descLargeText: 'Easier reading across all pages',
+      labelShowDistance: 'Show km on Cards', descShowDistance: 'Display road & foot trek distance',
+      labelAutoWhatsApp: 'Auto-open WhatsApp', descAutoWhatsApp: 'Open WhatsApp after saving enquiry',
+      labelNotifications: 'Trip Alerts & Offers', descNotifications: 'Updates on yatra season & slots',
+      actionShareApp: '↗ Share hello_uttarakhand£', actionResetPacking: '↻ Reset Packing Checklist',
+      actionClearSaved: '🗑 Clear Saved Tours', actionResetSettings: '↺ Reset All Settings',
+      labelAboutApp: 'About hello_uttarakhand£', descAboutApp: 'Version 1.0 · Devbhoomi Journeys, Rishikesh',
+      btnDone: 'Done',
+      heroEyebrow: 'Devbhoomi Journeys · Est. Uttarakhand',
+      heroTitle: 'Handcrafted Himalayan escapes across Uttarakhand',
+      heroSubtitle: 'Sacred Char Dham & Kedarnath yatras, emerald Kumaon lakes, Ganga rafting retreats, and high-altitude alpine treks led by local experts.',
+      heroCta: 'Plan Custom Trip',
+      searchPlaceholder: 'Search Badrinath, Kalpeshwar, Satopanth, Kedarnath...',
+      featuredKicker: 'Signature Picks', featuredTitle: 'Most Loved Journeys',
+      allToursTitle: 'All Uttarakhand Tours',
+      startingSharing: 'Starting (Sharing Cab)', viewPlan: 'View Plan',
+      msgLangChanged: 'Language updated to English',
+      msgSettingsReset: 'All settings reset to default',
+      msgSavedCleared: 'All saved tours cleared',
+      catAll: 'All', catSpiritual: 'Spiritual', catLakes: 'Lakes & Hills', catAdv: 'Adventure', catTreks: 'Treks', catWild: 'Wildlife',
+    },
+    hi: {
+      navExplore: 'खोजें', navTrips: 'मेरी यात्रा', navGuide: 'गाइड', navContact: 'संपर्क',
+      menuLanguage: 'भाषा (Language)', menuSettings: '⚙ सभी सेटिंग्स', menuCurrency: '₹ / £ मुद्रा',
+      menuTheme: '◐ थीम मोड', menuShare: '↗ वेबसाइट शेयर करें', menuCallDesk: '📞 कॉल सहायता', menuInstagram: '📷 इंस्टाग्राम',
+      settingsTitle: 'सेटिंग्स', settingsSubtitle: 'भाषा, थीम, कैब डिफ़ॉल्ट और सुविधाएं',
+      sectionPreferences: 'भाषा और थीम', sectionTripDefaults: 'यात्रा और बुकिंग डिफ़ॉल्ट',
+      sectionDisplay: 'डिस्प्ले और अलर्ट', sectionDataAndSupport: 'डेटा और सहायता',
+      labelLanguage: 'ऐप की भाषा', labelCurrency: 'मुद्रा चुनें', labelTheme: 'थीम मोड',
+      themeSystem: 'सिस्टम', themeLight: 'लाइट', themeDark: 'डार्क',
+      labelDefaultCab: 'डिफ़ॉल्ट कैब विकल्प', labelDefaultTier: 'डिफ़ॉल्ट होटल स्तर',
+      cabSharingName: 'शेयरिंग कैब', cabPrivateName: 'प्राइवेट कैब',
+      tierStandardName: 'स्टैंडर्ड', tierDeluxeName: 'डीलक्स', tierBoutiqueName: 'बुटीक',
+      labelLargeText: 'बड़ा फ़ॉन्ट (Large Text)', descLargeText: 'आसानी से पढ़ने के लिए बड़े अक्षर',
+      labelShowDistance: 'कार्ड पर किमी दूरी दिखाएं', descShowDistance: 'गाड़ी व पैदल ट्रेक की दूरी दिखाएं',
+      labelAutoWhatsApp: 'ऑटो WhatsApp खोलें', descAutoWhatsApp: 'बुकिंग सेव होते ही WhatsApp खोलें',
+      labelNotifications: 'यात्रा अलर्ट व ऑफ़र', descNotifications: 'यात्रा सीज़न व नए स्लॉट की जानकारी',
+      actionShareApp: '↗ hello_uttarakhand£ शेयर करें', actionResetPacking: '↻ पैकिंग लिस्ट रीसेट करें',
+      actionClearSaved: '🗑 सेव किए गए टूर हटाएं', actionResetSettings: '↺ सभी सेटिंग्स रीसेट करें',
+      labelAboutApp: 'hello_uttarakhand£ के बारे में', descAboutApp: 'वर्ज़न 1.0 · देवभूमि जर्नीज़, ऋषिकेश',
+      btnDone: 'हो गया',
+      heroEyebrow: 'देवभूमि जर्नीज़ · उत्तराखंड',
+      heroTitle: 'पावन शिखरों और शांत घाटियों की यात्रा',
+      heroSubtitle: 'लोकल गाइड के साथ चारधाम, केदारनाथ, नैनीताल झील, राफ्टिंग और सतोपंथ जैसे शानदार ट्रेक।',
+      heroCta: 'कस्टम टूर प्लान करें',
+      searchPlaceholder: 'बद्रीनाथ, कल्पेश्वर, सतोपंथ, केदारनाथ खोजें...',
+      featuredKicker: 'मुख्य पसंद', featuredTitle: 'सबसे पसंदीदा यात्राएं',
+      allToursTitle: 'सभी उत्तराखंड टूर',
+      startingSharing: 'शुरू (शेयरिंग कैब)', viewPlan: 'प्लान देखें',
+      msgLangChanged: 'भाषा हिन्दी में बदल दी गई है',
+      msgSettingsReset: 'सभी सेटिंग्स सामान्य हो गईं',
+      msgSavedCleared: 'सभी सेव टूर हटा दिए गए',
+      catAll: 'सभी', catSpiritual: 'धार्मिक', catLakes: 'झील व हिल', catAdv: 'एडवेंचर', catTreks: 'ट्रेक', catWild: 'वाइल्डलाइफ़',
+    },
+    bn: {
+      navExplore: 'ঘুরুন', navTrips: 'আমার ভ্রমণ', navGuide: 'গাইড', navContact: 'যোগাযোগ',
+      menuLanguage: 'ভাষা (Language)', menuSettings: '⚙ সব সেটিংস', menuCurrency: '₹ / £ মুদ্রা',
+      menuTheme: '◐ থিম মোড', menuShare: '↗ ওয়েবসাইট শেয়ার করুন', menuCallDesk: '📞 কল সাপোর্ট', menuInstagram: '📷 ইনস্টাগ্রাম',
+      settingsTitle: 'সেটিংস', settingsSubtitle: 'ভাষা, থিম, ক্যাব ডিফল্ট ও সুবিধা',
+      sectionPreferences: 'ভাষা ও থিম', sectionTripDefaults: 'ভ্রমণ ও বুকিং ডিফল্ট',
+      sectionDisplay: 'ডিসপ্লে ও অ্যালার্ট', sectionDataAndSupport: 'ডেটা ও সাপোর্ট',
+      labelLanguage: 'অ্যাপের ভাষা', labelCurrency: 'মুদ্রা নির্বাচন করুন', labelTheme: 'থিম মোড',
+      themeSystem: 'সিস্টেম', themeLight: 'লাইট', themeDark: 'ডার্ক',
+      labelDefaultCab: 'ডিফল্ট ক্যাব অপশন', labelDefaultTier: 'ডিফল্ট হোটেল মান',
+      cabSharingName: 'শেয়ারিং ক্যাব', cabPrivateName: 'প্রাইভেট ক্যাব',
+      tierStandardName: 'স্ট্যান্ডার্ড', tierDeluxeName: 'ডিলাক্স', tierBoutiqueName: 'বুটিক',
+      labelLargeText: 'বড় লেখা (Large Text)', descLargeText: 'সহজে পড়ার জন্য বড় ফন্ট',
+      labelShowDistance: 'কার্ডে কিমি দূরত্ব দেখান', descShowDistance: 'গাড়ি ও পায়ে হাঁটার দূরত্ব দেখান',
+      labelAutoWhatsApp: 'অটো WhatsApp খুলুন', descAutoWhatsApp: 'বুকিং সেভ হলেই WhatsApp খুলুন',
+      labelNotifications: 'ট্রিপ অ্যালার্ট ও অফার', descNotifications: 'যাত্রার সময় ও নতুন স্লটের খবর',
+      actionShareApp: '↗ hello_uttarakhand£ শেয়ার করুন', actionResetPacking: '↻ প্যাকিং তালিকা রিসেট করুন',
+      actionClearSaved: '🗑 সেভ করা ট্যুর মুছুন', actionResetSettings: '↺ সব সেটিংস রিসেট করুন',
+      labelAboutApp: 'hello_uttarakhand£ সম্পর্কে', descAboutApp: 'ভার্সন ১.০ · দেবভূমি জার্নিস, ঋষিকেশ',
+      btnDone: 'সম্পন্ন',
+      heroEyebrow: 'দেবভূমি জার্নিস · উত্তরাখণ্ড',
+      heroTitle: 'পবিত্র শৃঙ্গ ও সবুজ উপত্যকায় ভ্রমণ',
+      heroSubtitle: 'স্থানীয় গাইডের সাথে চারধাম, কেদারনাথ, নৈনিতাল লেক, র‍্যাফটিং ও শতপথ-এর মতো দুর্দান্ত ট্রেক।',
+      heroCta: 'কাস্টম ট্যুর প্ল্যান করুন',
+      searchPlaceholder: 'বদ্রীনাথ, কল্পেশ্বর, শতপথ, কেদারনাথ খুঁজুন...',
+      featuredKicker: 'সেরা পছন্দ', featuredTitle: 'সবচেয়ে জনপ্রিয় ভ্রমণ',
+      allToursTitle: 'সব উত্তরাখণ্ড ট্যুর',
+      startingSharing: 'শুরু (শেয়ারিং ক্যাব)', viewPlan: 'প্ল্যান দেখুন',
+      msgLangChanged: 'ভাষা বাংলায় পরিবর্তন করা হয়েছে',
+      msgSettingsReset: 'সব সেটিংস রিসেট করা হয়েছে',
+      msgSavedCleared: 'সব সেভ করা ট্যুর মুছে ফেলা হয়েছে',
+      catAll: 'সব', catSpiritual: 'ধর্মীয়', catLakes: 'লেক ও পাহাড়', catAdv: 'অ্যাডভেঞ্চার', catTreks: 'ট্রেক', catWild: 'ওয়াইল্ডলাইফ',
+    },
   };
 
   function readStorage(key, fallback) {
@@ -802,11 +916,14 @@
     }
   }
 
+  const savedSettings = { ...DEFAULT_SETTINGS, ...readStorage(STORAGE_KEYS.settings, {}) };
+
   const state = {
     view: 'explore',
     tripsTab: 'bookings',
     currency: readStorage(STORAGE_KEYS.currency, 'INR'),
     theme: readStorage(STORAGE_KEYS.theme, 'light'),
+    settings: savedSettings,
     category: 'ALL',
     search: '',
     savedIds: readStorage(STORAGE_KEYS.saved, []),
@@ -814,10 +931,23 @@
     packing: readStorage(STORAGE_KEYS.packing, DEFAULT_PACKING),
     activeTourId: null,
     estTravelers: 1,
-    estTier: 'STANDARD',
-    estCab: 'SHARING',
+    estTier: savedSettings.defaultTier || 'STANDARD',
+    estCab: savedSettings.defaultCab || 'SHARING',
     bookingTourId: null,
   };
+
+  function tr(key) {
+    const dict = I18N[state.settings.language] || I18N.en;
+    return dict[key] || I18N.en[key] || key;
+  }
+
+  function catLabelLocalized(key) {
+    const map = {
+      ALL: 'catAll', SPIRITUAL: 'catSpiritual', LAKES_HILLS: 'catLakes',
+      ADVENTURE: 'catAdv', TREKS: 'catTreks', WILDLIFE: 'catWild',
+    };
+    return tr(map[key] || 'catAll');
+  }
 
   // Safe HTML escaping for dynamic text
   function esc(str) {
@@ -981,7 +1111,7 @@
     const row = document.getElementById('categoryChips');
     row.innerHTML = CATEGORIES.map(
       (c) =>
-        `<button class="chip ${state.category === c.key ? 'active' : ''}" data-category="${c.key}" role="tab" aria-selected="${state.category === c.key}">${esc(c.label)}</button>`
+        `<button class="chip ${state.category === c.key ? 'active' : ''}" data-category="${c.key}" role="tab" aria-selected="${state.category === c.key}">${esc(catLabelLocalized(c.key))}</button>`
     ).join('');
     row.querySelectorAll('[data-category]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -994,7 +1124,7 @@
 
   function tourCardHtml(tour) {
     const isSaved = state.savedIds.includes(tour.id);
-    const catLabel = (CATEGORIES.find((c) => c.key === tour.category) || {}).label || '';
+    const catLabel = catLabelLocalized(tour.category);
     return `
       <article class="tour-card" data-open-tour="${esc(tour.id)}" tabindex="0" role="button" aria-label="View details for ${esc(tour.title)}">
         <div class="tour-media">
@@ -1014,17 +1144,17 @@
           <h3 class="tour-title">${esc(tour.title)}</h3>
           <p class="tour-subtitle">${esc(tour.subtitle)}</p>
           <div class="tour-facts">
-            ${tour.roadDistanceKm ? `<span class="fact-tag">🚗 ${esc(tour.roadDistanceKm)}</span>` : ''}
-            ${tour.trekDistanceKm ? `<span class="fact-tag">🥾 ${esc(tour.trekDistanceKm)}</span>` : ''}
+            ${tour.roadDistanceKm ? `<span class="fact-tag dist-tag">🚗 ${esc(tour.roadDistanceKm)}</span>` : ''}
+            ${tour.trekDistanceKm ? `<span class="fact-tag dist-tag">🥾 ${esc(tour.trekDistanceKm)}</span>` : ''}
             <span class="fact-tag">${esc(tour.bestSeason)}</span>
             <span class="fact-tag">${esc(tour.maxAltitude)}</span>
           </div>
           <div class="tour-footer">
             <div>
-              <span class="price-from">Starting (Sharing Cab)</span>
+              <span class="price-from">${esc(tr('startingSharing'))}</span>
               <span class="price-amount">${formatTourPrice(tour)}</span>
             </div>
-            <span class="btn btn-soft btn-sm">View Plan</span>
+            <span class="btn btn-soft btn-sm">${esc(tr('viewPlan'))}</span>
           </div>
         </div>
       </article>
@@ -1098,8 +1228,8 @@
     if (!tour) return;
     state.activeTourId = tourId;
     state.estTravelers = 1;
-    state.estTier = 'STANDARD';
-    state.estCab = 'SHARING';
+    state.estTier = state.settings.defaultTier || 'STANDARD';
+    state.estCab = state.settings.defaultCab || 'SHARING';
     renderTourModalContent(tourId);
     document.getElementById('tourModalBackdrop').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1373,10 +1503,12 @@
       const body = encodeURIComponent(message);
       window.location.href = `mailto:${COMPANY_EMAIL}?subject=${subject}&body=${body}`;
       showToast('Enquiry saved! Opening email app...');
-    } else {
+    } else if (state.settings.autoWhatsApp) {
       const waUrl = `https://wa.me/${PRIMARY_WHATSAPP}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       showToast('Enquiry saved! Opening WhatsApp...');
+    } else {
+      showToast('Enquiry saved in My Trips!');
     }
 
     closeBookingModal();
@@ -1495,17 +1627,229 @@
     });
   }
 
+  function applyLanguageAndSettings() {
+    const lang = state.settings.language || 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.classList.toggle('large-text', !!state.settings.largeText);
+    document.documentElement.classList.toggle('hide-distance', state.settings.showDistance === false);
+
+    // Apply theme mode from settings
+    if (state.settings.themeMode === 'system') {
+      state.theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } else {
+      state.theme = state.settings.themeMode === 'dark' ? 'dark' : 'light';
+    }
+    applyTheme();
+
+    // Update static data-i18n elements
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = tr(key);
+    });
+
+    // Update navigation labels
+    const navMap = { explore: 'navExplore', trips: 'navTrips', guide: 'navGuide', contact: 'navContact' };
+    document.querySelectorAll('.nav-link[data-nav]').forEach((btn) => {
+      const v = btn.getAttribute('data-nav');
+      if (v === 'trips') {
+        const badge = document.getElementById('desktopTripsBadge');
+        btn.childNodes[0].nodeValue = tr(navMap[v]) + ' ';
+        if (badge && badge.parentElement !== btn) btn.appendChild(badge);
+      } else if (navMap[v]) {
+        btn.textContent = tr(navMap[v]);
+      }
+    });
+    document.querySelectorAll('.mobile-nav-btn[data-nav]').forEach((btn) => {
+      const span = btn.querySelector('span:not(.mobile-badge)');
+      const v = btn.getAttribute('data-nav');
+      if (span && navMap[v]) span.textContent = tr(navMap[v]);
+    });
+
+    // Update key hero/explore strings
+    const searchEl = document.getElementById('searchInput');
+    if (searchEl) searchEl.placeholder = tr('searchPlaceholder');
+    const heroEyebrow = document.querySelector('.hero-eyebrow');
+    if (heroEyebrow) heroEyebrow.textContent = tr('heroEyebrow');
+    const heroTitle = document.getElementById('explore-heading');
+    if (heroTitle) heroTitle.textContent = tr('heroTitle');
+    const heroSub = document.querySelector('.hero-subtitle');
+    if (heroSub) heroSub.textContent = tr('heroSubtitle');
+    const heroCta = document.getElementById('heroCustomTripBtn');
+    if (heroCta) heroCta.textContent = tr('heroCta');
+    const featHeader = document.querySelector('#featuredSection .section-title');
+    if (featHeader) featHeader.textContent = tr('featuredTitle');
+    const featKicker = document.querySelector('#featuredSection .section-kicker');
+    if (featKicker) featKicker.textContent = tr('featuredKicker');
+
+    // Sync dropdown language checkmarks
+    document.querySelectorAll('[data-lang-check]').forEach((el) => {
+      el.textContent = el.getAttribute('data-lang-check') === lang ? '✓' : '';
+    });
+
+    // Sync Settings modal active pills & toggles
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+    });
+    document.querySelectorAll('[data-curr-btn]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-curr-btn') === state.currency);
+    });
+    document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === state.settings.themeMode);
+    });
+    document.querySelectorAll('[data-def-cab]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-def-cab') === state.settings.defaultCab);
+    });
+    document.querySelectorAll('[data-def-tier]').forEach((btn) => {
+      btn.classList.toggle('active', btn.getAttribute('data-def-tier') === state.settings.defaultTier);
+    });
+    document.getElementById('settingLargeText').checked = !!state.settings.largeText;
+    document.getElementById('settingShowDistance').checked = state.settings.showDistance !== false;
+    document.getElementById('settingAutoWa').checked = state.settings.autoWhatsApp !== false;
+    document.getElementById('settingAlerts').checked = state.settings.alerts !== false;
+
+    renderCategoryChips();
+    renderCatalog();
+    if (state.view === 'trips') renderTrips();
+  }
+
+  function saveSettings(patch) {
+    state.settings = { ...state.settings, ...patch };
+    writeStorage(STORAGE_KEYS.settings, state.settings);
+    applyLanguageAndSettings();
+  }
+
+  function closeMoreDropdown() {
+    const dd = document.getElementById('moreDropdown');
+    const btn = document.getElementById('moreMenuBtn');
+    if (dd) dd.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function openSettingsModal() {
+    closeMoreDropdown();
+    applyLanguageAndSettings();
+    document.getElementById('settingsModalBackdrop').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSettingsModal() {
+    document.getElementById('settingsModalBackdrop').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function shareWebsite() {
+    const text = 'Plan your Uttarakhand yatra with hello_uttarakhand£! Call +91 89589 52535 or @hello_uttarakhand_';
+    if (navigator.share) {
+      navigator.share({ title: 'hello_uttarakhand£', text, url: window.location.href }).catch(() => {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(`${text} ${window.location.href}`).then(() => showToast('Link copied!'));
+    } else {
+      showToast(text);
+    }
+  }
+
   function init() {
     applyTheme();
     updateBadges();
     setCurrency(state.currency);
-    renderCategoryChips();
-    renderCatalog();
+    applyLanguageAndSettings();
     renderGuide();
 
     // Navigation bindings
     document.querySelectorAll('[data-nav]').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav')));
+    });
+
+    // Three-dot overflow menu
+    const moreBtn = document.getElementById('moreMenuBtn');
+    const moreDropdown = document.getElementById('moreDropdown');
+    moreBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = moreDropdown.hidden;
+      moreDropdown.hidden = !willOpen;
+      moreBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!moreDropdown.hidden && !moreDropdown.contains(e.target) && e.target !== moreBtn) {
+        closeMoreDropdown();
+      }
+    });
+    document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-set-lang');
+        closeMoreDropdown();
+        saveSettings({ language: lang });
+        showToast(tr('msgLangChanged'));
+      });
+    });
+    document.getElementById('menuOpenSettings').addEventListener('click', openSettingsModal);
+    document.getElementById('menuToggleCurrency').addEventListener('click', () => {
+      closeMoreDropdown();
+      setCurrency(state.currency === 'INR' ? 'GBP' : 'INR');
+      applyLanguageAndSettings();
+    });
+    document.getElementById('menuCycleTheme').addEventListener('click', () => {
+      closeMoreDropdown();
+      const order = ['system', 'light', 'dark'];
+      const next = order[(order.indexOf(state.settings.themeMode) + 1) % order.length];
+      saveSettings({ themeMode: next });
+    });
+    document.getElementById('menuShareBtn').addEventListener('click', () => {
+      closeMoreDropdown();
+      shareWebsite();
+    });
+
+    // Settings modal controls
+    document.getElementById('closeSettingsModal').addEventListener('click', closeSettingsModal);
+    document.getElementById('settingsDoneBtn').addEventListener('click', closeSettingsModal);
+    document.getElementById('settingsModalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'settingsModalBackdrop') closeSettingsModal();
+    });
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        saveSettings({ language: btn.getAttribute('data-lang-btn') });
+        showToast(tr('msgLangChanged'));
+      });
+    });
+    document.querySelectorAll('[data-curr-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setCurrency(btn.getAttribute('data-curr-btn'));
+        applyLanguageAndSettings();
+      });
+    });
+    document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => saveSettings({ themeMode: btn.getAttribute('data-theme-btn') }));
+    });
+    document.querySelectorAll('[data-def-cab]').forEach((btn) => {
+      btn.addEventListener('click', () => saveSettings({ defaultCab: btn.getAttribute('data-def-cab') }));
+    });
+    document.querySelectorAll('[data-def-tier]').forEach((btn) => {
+      btn.addEventListener('click', () => saveSettings({ defaultTier: btn.getAttribute('data-def-tier') }));
+    });
+    document.getElementById('settingLargeText').addEventListener('change', (e) => saveSettings({ largeText: e.target.checked }));
+    document.getElementById('settingShowDistance').addEventListener('change', (e) => saveSettings({ showDistance: e.target.checked }));
+    document.getElementById('settingAutoWa').addEventListener('change', (e) => saveSettings({ autoWhatsApp: e.target.checked }));
+    document.getElementById('settingAlerts').addEventListener('change', (e) => saveSettings({ alerts: e.target.checked }));
+    document.getElementById('settingsShareBtn').addEventListener('click', shareWebsite);
+    document.getElementById('settingsResetPackingBtn').addEventListener('click', () => {
+      state.packing = DEFAULT_PACKING.map((p) => ({ ...p }));
+      writeStorage(STORAGE_KEYS.packing, state.packing);
+      renderGuide();
+      showToast('Packing checklist reset');
+    });
+    document.getElementById('settingsClearSavedBtn').addEventListener('click', () => {
+      state.savedIds = [];
+      writeStorage(STORAGE_KEYS.saved, state.savedIds);
+      updateBadges();
+      renderCatalog();
+      if (state.view === 'trips') renderTrips();
+      showToast(tr('msgSavedCleared'));
+    });
+    document.getElementById('settingsResetAllBtn').addEventListener('click', () => {
+      state.settings = { ...DEFAULT_SETTINGS };
+      writeStorage(STORAGE_KEYS.settings, state.settings);
+      applyLanguageAndSettings();
+      showToast(tr('msgSettingsReset'));
     });
 
     // Currency buttons
@@ -1612,7 +1956,9 @@
     // Escape closes active modal
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!document.getElementById('bookingModalBackdrop').hidden) closeBookingModal();
+        closeMoreDropdown();
+        if (!document.getElementById('settingsModalBackdrop').hidden) closeSettingsModal();
+        else if (!document.getElementById('bookingModalBackdrop').hidden) closeBookingModal();
         else if (!document.getElementById('tourModalBackdrop').hidden) closeTourModal();
       }
     });

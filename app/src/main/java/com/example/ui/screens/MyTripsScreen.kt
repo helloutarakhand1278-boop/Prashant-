@@ -64,6 +64,7 @@ import com.example.ui.components.EmptyStateView
 import com.example.ui.components.MobileSignInCard
 import com.example.ui.components.StatusBadge
 import com.example.ui.components.TourPhoto
+import com.example.ui.i18n.appStrings
 
 @Composable
 fun MyTripsScreen(
@@ -71,6 +72,7 @@ fun MyTripsScreen(
     currency: CurrencyMode,
     bookingsState: UiState<List<Booking>>,
     savedTripsState: UiState<List<SavedTrip>>,
+    moreMenu: @Composable () -> Unit = {},
     onContinueWithMobile: (name: String, phone: String) -> Result<Unit>,
     onExploreClick: () -> Unit,
     onTourClick: (TourPackage) -> Unit,
@@ -80,6 +82,7 @@ fun MyTripsScreen(
     onRemoveSavedTrip: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val s = appStrings()
     var selectedTab by remember { mutableIntStateOf(0) }
     var bookingPendingCancel by remember { mutableStateOf<Booking?>(null) }
     var bookingPendingDelete by remember { mutableStateOf<Booking?>(null) }
@@ -92,16 +95,23 @@ fun MyTripsScreen(
                 .padding(horizontal = 16.dp),
         ) {
             Spacer(modifier = Modifier.height(14.dp))
-            Text(
-                text = "My Trips",
-                style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = s.myTripsTitle,
+                    style = MaterialTheme.typography.displaySmall,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+                moreMenu()
+            }
             Text(
                 text = if (profile != null) {
                     "${profile.name} · ${profile.phone}"
                 } else {
-                    "Your booking inquiries & saved Uttarakhand tours on this phone"
+                    s.myTripsEmptySubtitle
                 },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -110,8 +120,8 @@ fun MyTripsScreen(
 
             if (profile == null) {
                 MobileSignInCard(
-                    title = "Continue with Mobile Number",
-                    subtitle = "Enter your name and mobile number to save favorite yatras and manage your booking inquiries — no Google login or password needed.",
+                    title = s.travelerProfileTitle,
+                    subtitle = s.travelerProfileSub,
                     onContinueWithMobile = onContinueWithMobile,
                     modifier = Modifier.padding(top = 8.dp),
                 )
@@ -119,13 +129,14 @@ fun MyTripsScreen(
                 SingleChoiceSegmentedButtonRow(
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    val labels = listOf("Bookings", "Saved")
+                    val labels = listOf(s.tabBookings, s.tabSaved)
+                    val tags = listOf("bookings", "saved")
                     labels.forEachIndexed { index, label ->
                         SegmentedButton(
                             shape = SegmentedButtonDefaults.itemShape(index, labels.size),
                             selected = selectedTab == index,
                             onClick = { selectedTab = index },
-                            modifier = Modifier.testTag("trips_tab_${label.lowercase()}"),
+                            modifier = Modifier.testTag("trips_tab_${tags[index]}"),
                         ) {
                             Text(label)
                         }
@@ -158,8 +169,8 @@ fun MyTripsScreen(
     bookingPendingCancel?.let { target ->
         AlertDialog(
             onDismissRequest = { bookingPendingCancel = null },
-            title = { Text("Cancel this inquiry?") },
-            text = { Text("Your inquiry for ${target.tourTitle} will be marked as cancelled.") },
+            title = { Text(s.cancelInquiryTitle) },
+            text = { Text(target.tourTitle) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -168,12 +179,12 @@ fun MyTripsScreen(
                     },
                     modifier = Modifier.testTag("confirm_cancel_booking_button"),
                 ) {
-                    Text("Cancel Inquiry", color = MaterialTheme.colorScheme.error)
+                    Text(s.cancelBtn, color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { bookingPendingCancel = null }) {
-                    Text("Keep")
+                    Text(s.keepBtn)
                 }
             },
         )
@@ -182,8 +193,8 @@ fun MyTripsScreen(
     bookingPendingDelete?.let { target ->
         AlertDialog(
             onDismissRequest = { bookingPendingDelete = null },
-            title = { Text("Delete booking record?") },
-            text = { Text("Remove ${target.tourTitle} permanently from your trip history.") },
+            title = { Text(s.deleteRecordTitle) },
+            text = { Text(target.tourTitle) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -192,12 +203,12 @@ fun MyTripsScreen(
                     },
                     modifier = Modifier.testTag("confirm_delete_booking_button"),
                 ) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(s.deleteBtn, color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { bookingPendingDelete = null }) {
-                    Text("Keep")
+                    Text(s.keepBtn)
                 }
             },
         )
@@ -227,17 +238,18 @@ private fun BookingsListContent(
             )
         }
         is UiState.Success -> {
+            val s = appStrings()
             if (state.data.isEmpty()) {
                 EmptyStateView(
                     icon = Icons.Rounded.Luggage,
-                    title = "No bookings yet",
-                    subtitle = "Explore Kedarnath, Nainital, Rishikesh, and more to submit your first inquiry with hello_uttarakhand£.",
+                    title = s.noBookingsTitle,
+                    subtitle = s.noBookingsSubtitle,
                     action = {
                         Button(
                             onClick = onExploreClick,
                             modifier = Modifier.testTag("empty_bookings_explore_button"),
                         ) {
-                            Text("Explore Tours")
+                            Text(s.exploreToursCta)
                         }
                     },
                 )
@@ -425,17 +437,18 @@ private fun SavedTripsContent(
             )
         }
         is UiState.Success -> {
+            val s = appStrings()
             if (state.data.isEmpty()) {
                 EmptyStateView(
                     icon = Icons.Outlined.BookmarkBorder,
-                    title = "Your wishlist is empty",
-                    subtitle = "Tap the heart icon on any Uttarakhand tour to save it for later comparison.",
+                    title = s.wishlistEmptyTitle,
+                    subtitle = s.wishlistEmptySubtitle,
                     action = {
                         Button(
                             onClick = onExploreClick,
                             modifier = Modifier.testTag("empty_saved_explore_button"),
                         ) {
-                            Text("Browse Tours")
+                            Text(s.browseToursCta)
                         }
                     },
                 )

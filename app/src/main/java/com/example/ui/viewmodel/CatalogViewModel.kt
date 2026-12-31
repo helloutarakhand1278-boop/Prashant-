@@ -63,4 +63,8 @@ class CatalogViewModel : ViewModel() {
             state.copy(checkedPackingIds = updated)
         }
     }
+
+    fun clearPackingItems() {
+        _uiState.update { it.copy(checkedPackingIds = emptySet()) }
+    }
 }

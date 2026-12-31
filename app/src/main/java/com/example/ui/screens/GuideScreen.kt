@@ -42,13 +42,16 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.example.data.catalog.UttarakhandCatalog
 import com.example.data.model.TravelTip
+import com.example.ui.i18n.appStrings
 
 @Composable
 fun GuideScreen(
     checkedPackingIds: Set<String>,
+    moreMenu: @Composable () -> Unit = {},
     onTogglePackingItem: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val s = appStrings()
     var expandedTipId by remember { mutableStateOf(UttarakhandCatalog.travelTips.first().id) }
     val packingItems = UttarakhandCatalog.defaultPackingItems
     val progress = if (packingItems.isEmpty()) 0f else {
@@ -66,13 +69,20 @@ fun GuideScreen(
         ) {
             item(key = "header") {
                 Column {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = s.guideTitle,
+                            style = MaterialTheme.typography.displaySmall,
+                            color = MaterialTheme.colorScheme.onBackground,
+                        )
+                        moreMenu()
+                    }
                     Text(
-                        text = "Travel Guide",
-                        style = MaterialTheme.typography.displaySmall,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
-                    Text(
-                        text = "Essential mountain tips & packing list for Uttarakhand",
+                        text = s.guideSubtitle,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -92,7 +102,7 @@ fun GuideScreen(
                         modifier = Modifier.size(20.dp),
                     )
                     Text(
-                        text = "Before You Go",
+                        text = s.beforeYouGo,
                         style = MaterialTheme.typography.headlineSmall,
                     )
                 }
@@ -131,7 +141,7 @@ fun GuideScreen(
                                 modifier = Modifier.size(20.dp),
                             )
                             Text(
-                                text = "Packing Checklist",
+                                text = s.packingChecklist,
                                 style = MaterialTheme.typography.headlineSmall,
                             )
                         }

@@ -82,6 +82,7 @@ import com.example.data.model.ItineraryDay
 import com.example.data.model.TourPackage
 import com.example.data.model.formatTourEstimate
 import com.example.ui.components.TourPhoto
+import com.example.ui.i18n.appStrings
 import com.example.ui.theme.StarGold
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -90,16 +91,19 @@ fun TourDetailScreen(
     tour: TourPackage,
     currency: CurrencyMode,
     isSaved: Boolean,
+    defaultTier: HotelTier = HotelTier.STANDARD,
+    defaultCab: CabOption = CabOption.SHARING,
     snackbarHostState: androidx.compose.material3.SnackbarHostState,
     onBack: () -> Unit,
     onToggleSave: () -> Unit,
     onBookNow: (travelers: Int, tier: HotelTier, cabOption: CabOption, estimatedGbp: Int) -> Unit,
 ) {
     BackHandler(onBack = onBack)
+    val s = appStrings()
 
     var travelers by remember(tour.id) { mutableIntStateOf(1) }
-    var selectedTier by remember(tour.id) { mutableStateOf(HotelTier.STANDARD) }
-    var selectedCab by remember(tour.id) { mutableStateOf(CabOption.SHARING) }
+    var selectedTier by remember(tour.id, defaultTier) { mutableStateOf(defaultTier) }
+    var selectedCab by remember(tour.id, defaultCab) { mutableStateOf(defaultCab) }
     var expandedDay by remember(tour.id) { mutableIntStateOf(1) }
 
     val estimateGbp = remember(tour, travelers, selectedTier, selectedCab) {
@@ -125,7 +129,7 @@ fun TourDetailScreen(
                 ) {
                     Column {
                         Text(
-                            text = "Estimate · $travelers · ${selectedTier.displayName} · ${selectedCab.displayName}",
+                            text = "${s.estimatePrefix} · $travelers · ${s.tierName(selectedTier)} · ${s.cabName(selectedCab)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -144,7 +148,7 @@ fun TourDetailScreen(
                             .testTag("detail_request_booking_button"),
                     ) {
                         Text(
-                            text = stringResource(R.string.request_booking),
+                            text = s.requestBookingCta,
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }
@@ -295,8 +299,8 @@ fun TourDetailScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            MetricTile(Icons.Rounded.Schedule, "Duration", tour.durationLabel, Modifier.weight(1f))
-                            MetricTile(Icons.Rounded.Landscape, "Max Alt.", tour.maxAltitude, Modifier.weight(1f))
+                            MetricTile(Icons.Rounded.Schedule, s.labelDuration, tour.durationLabel, Modifier.weight(1f))
+                            MetricTile(Icons.Rounded.Landscape, s.labelMaxAlt, tour.maxAltitude, Modifier.weight(1f))
                         }
                         if (tour.roadDistanceKm != null || tour.trekDistanceKm != null) {
                             Row(
@@ -306,7 +310,7 @@ fun TourDetailScreen(
                                 if (tour.roadDistanceKm != null) {
                                     MetricTile(
                                         Icons.Rounded.DirectionsCar,
-                                        "गाड़ी से सफर",
+                                        s.labelRoadDist,
                                         tour.roadDistanceKm,
                                         Modifier.weight(1f),
                                     )
@@ -314,7 +318,7 @@ fun TourDetailScreen(
                                 if (tour.trekDistanceKm != null) {
                                     MetricTile(
                                         Icons.Rounded.DirectionsWalk,
-                                        "पैदल ट्रेक",
+                                        s.labelTrekDist,
                                         tour.trekDistanceKm,
                                         Modifier.weight(1f),
                                     )
@@ -325,8 +329,8 @@ fun TourDetailScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            MetricTile(Icons.Rounded.CalendarMonth, "Best Time", tour.bestSeason, Modifier.weight(1f))
-                            MetricTile(Icons.Rounded.Groups, "Group Size", tour.groupSize, Modifier.weight(1f))
+                            MetricTile(Icons.Rounded.CalendarMonth, s.labelBestTime, tour.bestSeason, Modifier.weight(1f))
+                            MetricTile(Icons.Rounded.Groups, s.labelGroupSize, tour.groupSize, Modifier.weight(1f))
                         }
                     }
                 }
@@ -340,7 +344,7 @@ fun TourDetailScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text(
-                            text = "Trip Highlights",
+                            text = s.tripHighlights,
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onBackground,
                         )
@@ -382,7 +386,7 @@ fun TourDetailScreen(
                             verticalArrangement = Arrangement.spacedBy(14.dp),
                         ) {
                             Text(
-                                text = "Trip Cost Estimator",
+                                text = s.costEstimatorTitle,
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.onSurface,
                             )
@@ -392,9 +396,9 @@ fun TourDetailScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Column {
-                                    Text("Travelers", style = MaterialTheme.typography.titleSmall)
+                                    Text(s.labelTravelers, style = MaterialTheme.typography.titleSmall)
                                     Text(
-                                        text = if (travelers >= 4) "Group discount applied!" else "4+ guests save 5–10%",
+                                        text = if (travelers >= 4) s.groupDiscountApplied else s.groupDiscountHint,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = if (travelers >= 4) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
@@ -425,7 +429,7 @@ fun TourDetailScreen(
                             }
 
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("Stay & Vehicle Tier", style = MaterialTheme.typography.titleSmall)
+                                Text(s.stayTierTitle, style = MaterialTheme.typography.titleSmall)
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -434,7 +438,7 @@ fun TourDetailScreen(
                                         FilterChip(
                                             selected = selectedTier == tier,
                                             onClick = { selectedTier = tier },
-                                            label = { Text(tier.displayName) },
+                                            label = { Text(s.tierName(tier)) },
                                             colors = FilterChipDefaults.filterChipColors(
                                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
                                                 selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
@@ -451,7 +455,7 @@ fun TourDetailScreen(
                             }
 
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("Cab Option", style = MaterialTheme.typography.titleSmall)
+                                Text(s.cabOptionTitle, style = MaterialTheme.typography.titleSmall)
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -501,7 +505,7 @@ fun TourDetailScreen(
                                                         modifier = Modifier.size(18.dp),
                                                     )
                                                     Text(
-                                                        text = cab.displayName,
+                                                        text = s.cabName(cab),
                                                         style = MaterialTheme.typography.labelLarge,
                                                         color = if (isSelected) {
                                                             MaterialTheme.colorScheme.onPrimaryContainer
@@ -518,7 +522,7 @@ fun TourDetailScreen(
                                                     fontWeight = FontWeight.Bold,
                                                 )
                                                 Text(
-                                                    text = if (cab == CabOption.SHARING) "Lowest price" else "Private taxi / SUV",
+                                                    text = s.cabShort(cab),
                                                     style = MaterialTheme.typography.labelSmall,
                                                     color = if (isSelected) {
                                                         MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
@@ -531,7 +535,7 @@ fun TourDetailScreen(
                                     }
                                 }
                                 Text(
-                                    text = selectedCab.subtitle,
+                                    text = s.cabSubtitle(selectedCab),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -543,7 +547,7 @@ fun TourDetailScreen(
                 // Day-by-Day Itinerary Header
                 item(key = "itinerary_header") {
                     Text(
-                        text = "Day-by-Day Itinerary",
+                        text = s.dayByDayTitle,
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.padding(horizontal = 16.dp),
@@ -577,7 +581,7 @@ fun TourDetailScreen(
                                 .padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            Text("What's Included", style = MaterialTheme.typography.titleMedium)
+                            Text(s.includedTitle, style = MaterialTheme.typography.titleMedium)
                             tour.inclusions.forEach { item ->
                                 Row(
                                     verticalAlignment = Alignment.Top,
@@ -593,7 +597,7 @@ fun TourDetailScreen(
                                 }
                             }
                             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                            Text("Not Included", style = MaterialTheme.typography.titleMedium)
+                            Text(s.excludedTitle, style = MaterialTheme.typography.titleMedium)
                             tour.exclusions.forEach { item ->
                                 Row(
                                     verticalAlignment = Alignment.Top,

@@ -1725,3 +1725,211 @@ a {
     font-size: 0.72rem;
   }
 }
+
+/* Three-dot Overflow Menu */
+.more-menu-wrap {
+  position: relative;
+}
+
+.more-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 230px;
+  background: var(--surface);
+  border: 1px solid var(--outline-soft);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 8px 0;
+  z-index: 120;
+}
+
+.dropdown-section-label {
+  padding: 6px 16px 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pine);
+}
+
+.dropdown-item {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background: var(--surface-variant);
+}
+
+.dropdown-item small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.lang-check {
+  color: var(--pine);
+  font-weight: 800;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--outline-soft);
+  margin: 6px 0;
+}
+
+/* Settings Modal */
+.settings-modal {
+  padding: 24px 20px 28px;
+  max-width: 560px;
+}
+
+.settings-body {
+  display: grid;
+  gap: 18px;
+}
+
+.settings-group {
+  display: grid;
+  gap: 8px;
+}
+
+.settings-group-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pine);
+  padding: 0 4px;
+}
+
+.settings-card {
+  background: var(--bg);
+  border: 1px solid var(--outline-soft);
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.settings-field {
+  display: grid;
+  gap: 8px;
+}
+
+.settings-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.settings-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.settings-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-pill {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--outline);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.settings-pill.active {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .settings-pill.active {
+  color: #06211B;
+}
+
+.settings-divider {
+  height: 1px;
+  background: var(--outline-soft);
+}
+
+.settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.settings-toggle-row span {
+  display: grid;
+  gap: 2px;
+}
+
+.settings-toggle-row strong {
+  font-size: 0.9rem;
+}
+
+.settings-toggle-row small,
+.settings-about small {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.settings-switch {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--pine);
+  flex-shrink: 0;
+}
+
+.settings-action-row {
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  padding: 6px 2px;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.settings-action-row.danger {
+  color: var(--error);
+}
+
+.settings-about {
+  display: grid;
+  gap: 2px;
+}
+
+/* Accessibility large text & card distance toggle */
+html.large-text {
+  font-size: 112%;
+}
+
+html.hide-distance .dist-tag {
+  display: none;
+}
+

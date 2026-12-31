@@ -50,6 +50,29 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
+        <div class="more-menu-wrap">
+          <button class="icon-btn more-menu-btn" id="moreMenuBtn" aria-label="More options" aria-haspopup="menu" aria-expanded="false" title="Settings &amp; Language">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="12" cy="19" r="2"></circle>
+            </svg>
+          </button>
+          <div class="more-dropdown" id="moreDropdown" role="menu" hidden>
+            <div class="dropdown-section-label" data-i18n="menuLanguage">Language</div>
+            <button type="button" class="dropdown-item" data-set-lang="en" role="menuitem"><span>English</span><span class="lang-check" data-lang-check="en">✓</span></button>
+            <button type="button" class="dropdown-item" data-set-lang="hi" role="menuitem"><span>हिन्दी <small>(Hindi)</small></span><span class="lang-check" data-lang-check="hi"></span></button>
+            <button type="button" class="dropdown-item" data-set-lang="bn" role="menuitem"><span>বাংলা <small>(Bengali)</small></span><span class="lang-check" data-lang-check="bn"></span></button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" id="menuOpenSettings" role="menuitem"><strong data-i18n="menuSettings">⚙ All Settings</strong></button>
+            <button type="button" class="dropdown-item" id="menuToggleCurrency" role="menuitem" data-i18n="menuCurrency">₹ / £ Currency</button>
+            <button type="button" class="dropdown-item" id="menuCycleTheme" role="menuitem" data-i18n="menuTheme">◐ Theme Mode</button>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" id="menuShareBtn" role="menuitem" data-i18n="menuShare">↗ Share Website</button>
+            <a class="dropdown-item" href="tel:+918958952535" role="menuitem" data-i18n="menuCallDesk">📞 Call Support</a>
+            <a class="dropdown-item" href="https://www.instagram.com/hello_uttarakhand_/" target="_blank" rel="noopener noreferrer" role="menuitem" data-i18n="menuInstagram">📷 Instagram</a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -399,6 +422,129 @@
         </div>
         <p class="form-footnote">Your enquiry is also saved in <strong>My Trips</strong> on this device for easy reference.</p>
       </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModalBackdrop" hidden>
+    <div class="modal-sheet settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle" id="settingsModal">
+      <button class="modal-close" id="closeSettingsModal" aria-label="Close settings">&times;</button>
+      <div class="booking-header">
+        <span class="section-kicker" data-i18n="settingsSubtitle">Language, display, cab defaults &amp; preferences</span>
+        <h2 id="settingsModalTitle" class="modal-title" data-i18n="settingsTitle">Settings</h2>
+      </div>
+
+      <div class="settings-body">
+        <div class="settings-group">
+          <div class="settings-group-title" data-i18n="sectionPreferences">Language &amp; Appearance</div>
+          <div class="settings-card">
+            <div class="settings-field">
+              <span class="settings-label" data-i18n="labelLanguage">App Language</span>
+              <div class="settings-chip-row" id="settingsLangRow">
+                <button type="button" class="settings-pill" data-lang-btn="en">English</button>
+                <button type="button" class="settings-pill" data-lang-btn="hi">हिन्दी</button>
+                <button type="button" class="settings-pill" data-lang-btn="bn">বাংলা</button>
+              </div>
+            </div>
+            <div class="settings-divider"></div>
+            <div class="settings-field-row">
+              <span class="settings-label" data-i18n="labelCurrency">Currency</span>
+              <div class="settings-chip-row">
+                <button type="button" class="settings-pill" data-curr-btn="INR">₹ INR</button>
+                <button type="button" class="settings-pill" data-curr-btn="GBP">£ GBP</button>
+              </div>
+            </div>
+            <div class="settings-divider"></div>
+            <div class="settings-field">
+              <span class="settings-label" data-i18n="labelTheme">Theme Mode</span>
+              <div class="settings-chip-row">
+                <button type="button" class="settings-pill" data-theme-btn="system" data-i18n="themeSystem">System</button>
+                <button type="button" class="settings-pill" data-theme-btn="light" data-i18n="themeLight">Light</button>
+                <button type="button" class="settings-pill" data-theme-btn="dark" data-i18n="themeDark">Dark</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title" data-i18n="sectionTripDefaults">Trip &amp; Booking Defaults</div>
+          <div class="settings-card">
+            <div class="settings-field">
+              <span class="settings-label" data-i18n="labelDefaultCab">Default Cab Option</span>
+              <div class="settings-chip-row">
+                <button type="button" class="settings-pill" data-def-cab="SHARING" data-i18n="cabSharingName">Sharing Cab</button>
+                <button type="button" class="settings-pill" data-def-cab="PRIVATE" data-i18n="cabPrivateName">Private Cab</button>
+              </div>
+            </div>
+            <div class="settings-divider"></div>
+            <div class="settings-field">
+              <span class="settings-label" data-i18n="labelDefaultTier">Default Stay Tier</span>
+              <div class="settings-chip-row">
+                <button type="button" class="settings-pill" data-def-tier="STANDARD" data-i18n="tierStandardName">Standard</button>
+                <button type="button" class="settings-pill" data-def-tier="DELUXE" data-i18n="tierDeluxeName">Deluxe</button>
+                <button type="button" class="settings-pill" data-def-tier="BOUTIQUE" data-i18n="tierBoutiqueName">Boutique</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title" data-i18n="sectionDisplay">Display &amp; Alerts</div>
+          <div class="settings-card">
+            <label class="settings-toggle-row">
+              <span>
+                <strong data-i18n="labelLargeText">Large Text</strong>
+                <small data-i18n="descLargeText">Easier reading across all pages</small>
+              </span>
+              <input type="checkbox" id="settingLargeText" class="settings-switch" />
+            </label>
+            <div class="settings-divider"></div>
+            <label class="settings-toggle-row">
+              <span>
+                <strong data-i18n="labelShowDistance">Show km on Cards</strong>
+                <small data-i18n="descShowDistance">Display road &amp; foot trek distance</small>
+              </span>
+              <input type="checkbox" id="settingShowDistance" class="settings-switch" />
+            </label>
+            <div class="settings-divider"></div>
+            <label class="settings-toggle-row">
+              <span>
+                <strong data-i18n="labelAutoWhatsApp">Auto-open WhatsApp</strong>
+                <small data-i18n="descAutoWhatsApp">Open WhatsApp after saving enquiry</small>
+              </span>
+              <input type="checkbox" id="settingAutoWa" class="settings-switch" />
+            </label>
+            <div class="settings-divider"></div>
+            <label class="settings-toggle-row">
+              <span>
+                <strong data-i18n="labelNotifications">Trip Alerts &amp; Offers</strong>
+                <small data-i18n="descNotifications">Updates on yatra season &amp; slots</small>
+              </span>
+              <input type="checkbox" id="settingAlerts" class="settings-switch" />
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="settings-group-title" data-i18n="sectionDataAndSupport">Data &amp; Support</div>
+          <div class="settings-card">
+            <button type="button" class="settings-action-row" id="settingsShareBtn" data-i18n="actionShareApp">↗ Share hello_uttarakhand£</button>
+            <div class="settings-divider"></div>
+            <button type="button" class="settings-action-row" id="settingsResetPackingBtn" data-i18n="actionResetPacking">↻ Reset Packing Checklist</button>
+            <div class="settings-divider"></div>
+            <button type="button" class="settings-action-row danger" id="settingsClearSavedBtn" data-i18n="actionClearSaved">🗑 Clear Saved Tours</button>
+            <div class="settings-divider"></div>
+            <button type="button" class="settings-action-row danger" id="settingsResetAllBtn" data-i18n="actionResetSettings">↺ Reset All Settings</button>
+            <div class="settings-divider"></div>
+            <div class="settings-about">
+              <strong data-i18n="labelAboutApp">About hello_uttarakhand£</strong>
+              <small data-i18n="descAboutApp">Version 1.0 · Devbhoomi Journeys, Rishikesh</small>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="settingsDoneBtn" style="width:100%;" data-i18n="btnDone">Done</button>
+      </div>
     </div>
   </div>
 

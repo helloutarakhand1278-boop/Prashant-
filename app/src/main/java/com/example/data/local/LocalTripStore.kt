@@ -2,6 +2,9 @@ package com.example.data.local
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.example.data.model.AppLanguage
+import com.example.data.model.AppSettings
+import com.example.data.model.AppThemeMode
 import com.example.data.model.Booking
 import com.example.data.model.BookingStatus
 import com.example.data.model.CabOption
@@ -33,6 +36,9 @@ class LocalTripStore(context: Context) {
 
     private val _savedTrips = MutableStateFlow(loadSavedTrips())
     val savedTrips: StateFlow<List<SavedTrip>> = _savedTrips.asStateFlow()
+
+    private val _settings = MutableStateFlow(loadSettings())
+    val settings: StateFlow<AppSettings> = _settings.asStateFlow()
 
     fun signInWithMobile(name: String, phone: String): Result<TravelerProfile> {
         val cleanName = name.trim()
@@ -94,6 +100,23 @@ class LocalTripStore(context: Context) {
         val updated = _savedTrips.value.filterNot { it.tourId == tourId }
         saveSavedTrips(updated)
         _savedTrips.value = updated
+    }
+
+    fun clearSavedTrips() {
+        saveSavedTrips(emptyList())
+        _savedTrips.value = emptyList()
+    }
+
+    fun updateSettings(transform: (AppSettings) -> AppSettings) {
+        val next = transform(_settings.value)
+        saveSettings(next)
+        _settings.value = next
+    }
+
+    fun resetSettings() {
+        val defaults = AppSettings()
+        saveSettings(defaults)
+        _settings.value = defaults
     }
 
     fun createBooking(
@@ -278,12 +301,46 @@ class LocalTripStore(context: Context) {
         prefs.edit().putString(KEY_SAVED_TRIPS, arr.toString()).apply()
     }
 
+    private fun loadSettings(): AppSettings = AppSettings(
+        language = AppLanguage.fromCode(prefs.getString(KEY_LANGUAGE, AppLanguage.ENGLISH.code)),
+        themeMode = AppThemeMode.fromRaw(prefs.getString(KEY_THEME_MODE, AppThemeMode.SYSTEM.name)),
+        defaultCab = CabOption.fromRaw(prefs.getString(KEY_DEFAULT_CAB, CabOption.SHARING.name).orEmpty()),
+        defaultTier = HotelTier.entries.firstOrNull {
+            it.name == prefs.getString(KEY_DEFAULT_TIER, HotelTier.STANDARD.name)
+        } ?: HotelTier.STANDARD,
+        largeText = prefs.getBoolean(KEY_LARGE_TEXT, false),
+        showDistanceKm = prefs.getBoolean(KEY_SHOW_DISTANCE, true),
+        autoOpenWhatsApp = prefs.getBoolean(KEY_AUTO_WHATSAPP, true),
+        notificationsEnabled = prefs.getBoolean(KEY_NOTIFICATIONS, true),
+    )
+
+    private fun saveSettings(settings: AppSettings) {
+        prefs.edit()
+            .putString(KEY_LANGUAGE, settings.language.code)
+            .putString(KEY_THEME_MODE, settings.themeMode.name)
+            .putString(KEY_DEFAULT_CAB, settings.defaultCab.name)
+            .putString(KEY_DEFAULT_TIER, settings.defaultTier.name)
+            .putBoolean(KEY_LARGE_TEXT, settings.largeText)
+            .putBoolean(KEY_SHOW_DISTANCE, settings.showDistanceKm)
+            .putBoolean(KEY_AUTO_WHATSAPP, settings.autoOpenWhatsApp)
+            .putBoolean(KEY_NOTIFICATIONS, settings.notificationsEnabled)
+            .apply()
+    }
+
     private companion object {
         const val PREFS_NAME = "hello_uttarakhand_local_store"
         const val KEY_PROFILE_NAME = "profile_name"
         const val KEY_PROFILE_PHONE = "profile_phone"
         const val KEY_BOOKINGS = "bookings_json"
         const val KEY_SAVED_TRIPS = "saved_trips_json"
+        const val KEY_LANGUAGE = "settings_language"
+        const val KEY_THEME_MODE = "settings_theme_mode"
+        const val KEY_DEFAULT_CAB = "settings_default_cab"
+        const val KEY_DEFAULT_TIER = "settings_default_tier"
+        const val KEY_LARGE_TEXT = "settings_large_text"
+        const val KEY_SHOW_DISTANCE = "settings_show_distance_km"
+        const val KEY_AUTO_WHATSAPP = "settings_auto_whatsapp"
+        const val KEY_NOTIFICATIONS = "settings_notifications"
         const val LOCAL_USER_ID = "local_device"
     }
 }

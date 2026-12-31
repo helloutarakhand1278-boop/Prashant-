@@ -59,6 +59,7 @@ import com.example.data.model.CurrencyMode
 import com.example.data.model.HotelTier
 import com.example.data.model.formatPrice
 import com.example.data.model.formatTourEstimate
+import com.example.ui.i18n.appStrings
 
 data class BookingRequestDraft(
     val existingBookingId: String? = null,
@@ -79,6 +80,7 @@ data class BookingRequestDraft(
 fun BookingSheet(
     draft: BookingRequestDraft,
     currency: CurrencyMode,
+    defaultOpenWhatsApp: Boolean = true,
     isSubmitting: Boolean,
     onDismiss: () -> Unit,
     onSubmit: (
@@ -93,6 +95,7 @@ fun BookingSheet(
         openWhatsApp: Boolean,
     ) -> Unit,
 ) {
+    val s = appStrings()
     val context = LocalContext.current
     val primaryPhone = stringResource(R.string.company_phone_1)
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -160,7 +163,7 @@ fun BookingSheet(
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(
-                text = if (draft.existingBookingId != null) "Update Booking Inquiry" else "Request a Booking",
+                text = if (draft.existingBookingId != null) s.bookingUpdateTitle else s.bookingRequestTitle,
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -183,7 +186,7 @@ fun BookingSheet(
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Text(
-                            text = "$travelers guests · ${tier.displayName} · ${cabOption.displayName}",
+                            text = "$travelers ${s.guestsWord} · ${s.tierName(tier)} · ${s.cabName(cabOption)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                         )
@@ -203,7 +206,7 @@ fun BookingSheet(
                     travelerName = it
                     validationError = null
                 },
-                label = { Text("Lead Traveler Name") },
+                label = { Text(s.fieldFullName) },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -216,7 +219,7 @@ fun BookingSheet(
                     phone = it
                     validationError = null
                 },
-                label = { Text("Mobile / WhatsApp Number") },
+                label = { Text(s.fieldPhone) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                 modifier = Modifier
@@ -230,7 +233,7 @@ fun BookingSheet(
                     travelDate = it
                     validationError = null
                 },
-                label = { Text("Preferred Start Date (e.g. 2027-05-15)") },
+                label = { Text(s.fieldStartDate) },
                 singleLine = true,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -242,7 +245,7 @@ fun BookingSheet(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Number of Travelers", style = MaterialTheme.typography.titleSmall)
+                Text(s.labelTravelers, style = MaterialTheme.typography.titleSmall)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(
                         onClick = { if (travelers > 1) travelers-- },
@@ -263,13 +266,13 @@ fun BookingSheet(
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text("Comfort Tier", style = MaterialTheme.typography.titleSmall)
+                Text(s.stayTierTitle, style = MaterialTheme.typography.titleSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     HotelTier.entries.forEach { option ->
                         FilterChip(
                             selected = tier == option,
                             onClick = { tier = option },
-                            label = { Text(option.displayName) },
+                            label = { Text(s.tierName(option)) },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primary,
                                 selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
@@ -281,7 +284,7 @@ fun BookingSheet(
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Cab Option", style = MaterialTheme.typography.titleSmall)
+                Text(s.cabOptionTitle, style = MaterialTheme.typography.titleSmall)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -337,7 +340,7 @@ fun BookingSheet(
                                         modifier = Modifier.size(16.dp),
                                     )
                                     Text(
-                                        text = cab.displayName,
+                                        text = s.cabName(cab),
                                         style = MaterialTheme.typography.labelLarge,
                                         color = if (isSelected) {
                                             MaterialTheme.colorScheme.onPrimaryContainer
@@ -365,7 +368,7 @@ fun BookingSheet(
                     if (it.length <= 500) notes = it
                     validationError = null
                 },
-                label = { Text("Special Requests / Pickup City (Optional)") },
+                label = { Text(s.fieldNotes) },
                 supportingText = { Text("${notes.length}/500") },
                 minLines = 2,
                 maxLines = 4,
@@ -384,7 +387,7 @@ fun BookingSheet(
 
             Spacer(modifier = Modifier.height(4.dp))
             Button(
-                onClick = { validateAndSubmit(openWhatsApp = draft.existingBookingId == null) },
+                onClick = { validateAndSubmit(openWhatsApp = draft.existingBookingId == null && defaultOpenWhatsApp) },
                 enabled = !isSubmitting,
                 shape = MaterialTheme.shapes.small,
                 modifier = Modifier
@@ -407,9 +410,11 @@ fun BookingSheet(
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = if (draft.existingBookingId != null) {
-                            "Save Changes"
+                            s.saveChangesCta
+                        } else if (defaultOpenWhatsApp) {
+                            "${s.saveAndWhatsAppCta} · $formattedEstimate"
                         } else {
-                            "Save & Send on WhatsApp · $formattedEstimate"
+                            "${s.saveOnlyCta} · $formattedEstimate"
                         },
                         style = MaterialTheme.typography.labelLarge,
                     )
@@ -429,7 +434,7 @@ fun BookingSheet(
                             .heightIn(min = 48.dp)
                             .testTag("save_booking_local_button"),
                     ) {
-                        Text("Save Only")
+                        Text(s.saveOnlyCta)
                     }
                     OutlinedButton(
                         onClick = {
@@ -444,7 +449,7 @@ fun BookingSheet(
                     ) {
                         Icon(Icons.Rounded.Call, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Call Desk")
+                        Text(s.callDeskCta)
                     }
                 }
             }

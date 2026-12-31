@@ -60,12 +60,15 @@ import com.example.ui.components.EmptyStateView
 import com.example.ui.components.FeaturedTourCard
 import com.example.ui.components.TourListCard
 import com.example.ui.components.TourPhoto
+import com.example.ui.i18n.appStrings
 import com.example.ui.viewmodel.CatalogUiState
 
 @Composable
 fun ExploreScreen(
     uiState: CatalogUiState,
     savedTourIds: Set<String>,
+    showDistanceKm: Boolean = true,
+    moreMenu: @Composable () -> Unit = {},
     onSearchChange: (String) -> Unit,
     onCategorySelected: (TourCategory) -> Unit,
     onToggleCurrency: () -> Unit,
@@ -74,6 +77,7 @@ fun ExploreScreen(
     onPlanCustomTrip: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val s = appStrings()
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier = Modifier
@@ -140,10 +144,16 @@ fun ExploreScreen(
                                 )
                             }
                         }
-                        CurrencyTogglePill(
-                            currency = uiState.currency,
-                            onToggle = onToggleCurrency,
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            CurrencyTogglePill(
+                                currency = uiState.currency,
+                                onToggle = onToggleCurrency,
+                            )
+                            moreMenu()
+                        }
                     }
 
                     Column(
@@ -153,18 +163,18 @@ fun ExploreScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(
-                            text = "DEVBHOOMI · HIMALAYAN TOURS",
+                            text = s.heroEyebrow,
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(0xFFFFD39B),
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            text = "Explore Sacred Peaks & Emerald Valleys",
+                            text = s.heroTitle,
                             style = MaterialTheme.typography.displaySmall,
                             color = Color.White,
                         )
                         Text(
-                            text = "Local-led yatras, lake retreats, rafting & bespoke treks crafted by hello_uttarakhand£.",
+                            text = s.heroSubtitle,
                             style = MaterialTheme.typography.bodyMedium,
                             color = Color.White.copy(alpha = 0.88f),
                         )
@@ -180,9 +190,9 @@ fun ExploreScreen(
                         .padding(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    TrustChip(Icons.Rounded.Verified, "Local Experts", Modifier.weight(1f))
-                    TrustChip(Icons.Rounded.SupportAgent, "24/7 Support", Modifier.weight(1f))
-                    TrustChip(Icons.Rounded.AutoAwesome, "Custom Plans", Modifier.weight(1f))
+                    TrustChip(Icons.Rounded.Verified, s.trustLocalExperts, Modifier.weight(1f))
+                    TrustChip(Icons.Rounded.SupportAgent, s.trustSupport247, Modifier.weight(1f))
+                    TrustChip(Icons.Rounded.AutoAwesome, s.trustCustomPlans, Modifier.weight(1f))
                 }
             }
 
@@ -192,7 +202,7 @@ fun ExploreScreen(
                     value = uiState.searchQuery,
                     onValueChange = onSearchChange,
                     placeholder = {
-                        Text("Search Badrinath, Kalpeshwar, Satopanth...")
+                        Text(s.searchPlaceholder)
                     },
                     leadingIcon = {
                         Icon(
@@ -242,7 +252,7 @@ fun ExploreScreen(
                             onClick = { onCategorySelected(category) },
                             label = {
                                 Text(
-                                    text = category.label,
+                                    text = s.categoryLabel(category),
                                     style = MaterialTheme.typography.labelMedium,
                                 )
                             },
@@ -270,12 +280,12 @@ fun ExploreScreen(
                     ) {
                         Column {
                             Text(
-                                text = "Signature Journeys",
+                                text = s.featuredTitle,
                                 style = MaterialTheme.typography.headlineSmall,
                                 color = MaterialTheme.colorScheme.onBackground,
                             )
                             Text(
-                                text = "Most loved departures this season",
+                                text = s.featuredSubtitle,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -311,9 +321,9 @@ fun ExploreScreen(
                 ) {
                     Text(
                         text = if (uiState.selectedCategory == TourCategory.ALL && uiState.searchQuery.isBlank()) {
-                            "All Uttarakhand Tours"
+                            s.allToursTitle
                         } else {
-                            "${uiState.filteredTours.size} Matching Tours"
+                            "${uiState.filteredTours.size} ${s.matchingToursSuffix}"
                         },
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground,
@@ -325,14 +335,14 @@ fun ExploreScreen(
                 item(key = "empty_search") {
                     EmptyStateView(
                         icon = Icons.Rounded.Explore,
-                        title = "No matching tours found",
-                        subtitle = "Try another destination or let us craft a private Uttarakhand route just for you.",
+                        title = s.noToursTitle,
+                        subtitle = s.noToursSubtitle,
                         action = {
                             Button(
                                 onClick = onPlanCustomTrip,
                                 modifier = Modifier.testTag("empty_custom_trip_button"),
                             ) {
-                                Text(stringResource(R.string.custom_trip_cta))
+                                Text(s.customTripCta)
                             }
                         },
                     )
@@ -343,6 +353,7 @@ fun ExploreScreen(
                         tour = tour,
                         currency = uiState.currency,
                         isSaved = tour.id in savedTourIds,
+                        showDistanceKm = showDistanceKm,
                         onClick = { onTourClick(tour) },
                         onToggleSave = { onToggleSave(tour) },
                         modifier = Modifier.padding(horizontal = 16.dp),
@@ -374,12 +385,12 @@ fun ExploreScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
-                            text = "Planning a family yatra or honeymoon?",
+                            text = s.customBannerTitle,
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onPrimary,
                         )
                         Text(
-                            text = "Share your dates, group size, and dream stops. Our Rishikesh team builds custom itineraries within 24 hours.",
+                            text = s.customBannerSubtitle,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.88f),
                         )
@@ -393,7 +404,7 @@ fun ExploreScreen(
                             shape = MaterialTheme.shapes.small,
                             modifier = Modifier.testTag("custom_trip_cta_button"),
                         ) {
-                            Text(stringResource(R.string.custom_trip_cta))
+                            Text(s.customTripCta)
                         }
                     }
                 }

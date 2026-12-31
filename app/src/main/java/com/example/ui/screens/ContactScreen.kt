@@ -52,15 +52,18 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.local.TravelerProfile
 import com.example.ui.components.MobileSignInCard
+import com.example.ui.i18n.appStrings
 
 @Composable
 fun ContactScreen(
     profile: TravelerProfile?,
+    moreMenu: @Composable () -> Unit = {},
     onContinueWithMobile: (name: String, phone: String) -> Result<Unit>,
     onSignOut: () -> Unit,
     onPlanCustomTrip: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val s = appStrings()
     val context = LocalContext.current
     val companyEmail = stringResource(R.string.company_email)
     val companyPhones = listOf(
@@ -81,13 +84,20 @@ fun ContactScreen(
         ) {
             item(key = "title") {
                 Column {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.app_name),
+                            style = MaterialTheme.typography.displaySmall,
+                            color = MaterialTheme.colorScheme.onBackground,
+                        )
+                        moreMenu()
+                    }
                     Text(
-                        text = stringResource(R.string.app_name),
-                        style = MaterialTheme.typography.displaySmall,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
-                    Text(
-                        text = stringResource(R.string.brand_tagline),
+                        text = s.contactTagline,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -131,12 +141,12 @@ fun ContactScreen(
                             )
                         }
                         Text(
-                            text = "Born in the Himalayas, built for effortless travel",
+                            text = s.contactBannerTitle,
                             style = MaterialTheme.typography.titleLarge,
                             color = Color.White,
                         )
                         Text(
-                            text = "From sacred Char Dham pilgrimages to quiet Kumaon lake cabins and adrenaline rafting runs in Rishikesh, hello_uttarakhand£ pairs verified mountain drivers with warm local hospitality.",
+                            text = s.contactBannerBody,
                             style = MaterialTheme.typography.bodyMedium,
                             color = Color.White.copy(alpha = 0.9f),
                         )
@@ -148,7 +158,7 @@ fun ContactScreen(
                                 .heightIn(min = 48.dp)
                                 .testTag("contact_custom_trip_button"),
                         ) {
-                            Text(stringResource(R.string.custom_trip_cta))
+                            Text(s.customTripCta)
                         }
                     }
                 }
@@ -169,14 +179,14 @@ fun ContactScreen(
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         Text(
-                            text = "Reach Our Rishikesh Desk",
+                            text = s.reachDeskTitle,
                             style = MaterialTheme.typography.titleLarge,
                         )
-                        ContactRow(Icons.Rounded.LocationOn, "Office", companyAddress)
-                        ContactRow(Icons.Rounded.Email, "Email", companyEmail)
+                        ContactRow(Icons.Rounded.LocationOn, s.labelOffice, companyAddress)
+                        ContactRow(Icons.Rounded.Email, s.labelEmail, companyEmail)
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
-                                text = "Phone / WhatsApp",
+                                text = s.labelPhoneWa,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -228,7 +238,7 @@ fun ContactScreen(
                                 }
                             }
                         }
-                        ContactRow(Icons.Rounded.Schedule, "Hours", "Daily · 7:00 AM – 10:00 PM IST")
+                        ContactRow(Icons.Rounded.Schedule, s.labelHours, "Daily · 7:00 AM – 10:00 PM IST")
                         Surface(
                             onClick = {
                                 val igIntent = Intent(
@@ -295,7 +305,7 @@ fun ContactScreen(
                             ) {
                                 Icon(Icons.Rounded.Call, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Call Desk")
+                                Text(s.callBtn)
                             }
                             OutlinedButton(
                                 onClick = {
@@ -313,7 +323,7 @@ fun ContactScreen(
                             ) {
                                 Icon(Icons.Rounded.Email, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Email Us")
+                                Text(s.emailUsBtn)
                             }
                         }
                     }
@@ -324,8 +334,8 @@ fun ContactScreen(
             item(key = "account") {
                 if (profile == null) {
                     MobileSignInCard(
-                        title = "Traveler Profile",
-                        subtitle = "Enter your name and mobile number to save favorite yatras and track hello_uttarakhand£ booking inquiries on this phone.",
+                        title = s.travelerProfileTitle,
+                        subtitle = s.travelerProfileSub,
                         onContinueWithMobile = onContinueWithMobile,
                     )
                 } else {
@@ -384,7 +394,7 @@ fun ContactScreen(
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text(stringResource(R.string.sign_out))
+                                Text(s.signOutBtn)
                             }
                         }
                     }

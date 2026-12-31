@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -33,6 +34,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,38 +43,52 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.catalog.UttarakhandCatalog
 import com.example.data.firebase.UiState
 import com.example.data.local.LocalTripStore
+import com.example.data.model.AppLanguage
+import com.example.data.model.AppThemeMode
 import com.example.data.model.TourPackage
 import com.example.data.model.formatPrice
 import com.example.data.model.formatTourEstimate
+import com.example.ui.components.OverflowMenuButton
+import com.example.ui.i18n.AppStrings
+import com.example.ui.i18n.LocalAppStrings
+import com.example.ui.i18n.stringsFor
 import com.example.ui.screens.BookingRequestDraft
 import com.example.ui.screens.BookingSheet
 import com.example.ui.screens.ContactScreen
 import com.example.ui.screens.ExploreScreen
 import com.example.ui.screens.GuideScreen
 import com.example.ui.screens.MyTripsScreen
+import com.example.ui.screens.SettingsSheet
 import com.example.ui.screens.TourDetailScreen
 import com.example.ui.theme.HelloUttarakhandTheme
 import com.example.ui.viewmodel.CatalogViewModel
 import kotlinx.coroutines.launch
 
 enum class AppDestination(
-    val labelRes: Int,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector,
     val testTag: String,
 ) {
-    EXPLORE(R.string.nav_explore, Icons.Rounded.Explore, Icons.Outlined.Explore, "nav_explore"),
-    TRIPS(R.string.nav_trips, Icons.Rounded.Luggage, Icons.Outlined.Luggage, "nav_trips"),
-    GUIDE(R.string.nav_guide, Icons.Rounded.MenuBook, Icons.Outlined.MenuBook, "nav_guide"),
-    CONTACT(R.string.nav_contact, Icons.Rounded.SupportAgent, Icons.Outlined.SupportAgent, "nav_contact"),
+    EXPLORE(Icons.Rounded.Explore, Icons.Outlined.Explore, "nav_explore"),
+    TRIPS(Icons.Rounded.Luggage, Icons.Outlined.Luggage, "nav_trips"),
+    GUIDE(Icons.Rounded.MenuBook, Icons.Outlined.MenuBook, "nav_guide"),
+    CONTACT(Icons.Rounded.SupportAgent, Icons.Outlined.SupportAgent, "nav_contact");
+
+    fun label(s: AppStrings): String = when (this) {
+        EXPLORE -> s.navExplore
+        TRIPS -> s.navTrips
+        GUIDE -> s.navGuide
+        CONTACT -> s.navContact
+    }
 }
 
 class MainActivity : ComponentActivity() {
@@ -80,8 +96,31 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            HelloUttarakhandTheme {
-                HelloUttarakhandApp()
+            val context = LocalContext.current
+            val tripStore = remember(context) { LocalTripStore(context) }
+            val settings by tripStore.settings.collectAsStateWithLifecycle()
+            val systemDark = isSystemInDarkTheme()
+            val useDarkTheme = when (settings.themeMode) {
+                AppThemeMode.SYSTEM -> systemDark
+                AppThemeMode.LIGHT -> false
+                AppThemeMode.DARK -> true
+            }
+            val currentDensity = LocalDensity.current
+            val effectiveDensity = remember(currentDensity, settings.largeText) {
+                Density(
+                    density = currentDensity.density,
+                    fontScale = currentDensity.fontScale * if (settings.largeText) 1.15f else 1.0f,
+                )
+            }
+            val localizedStrings = remember(settings.language) { stringsFor(settings.language) }
+
+            CompositionLocalProvider(
+                LocalAppStrings provides localizedStrings,
+                LocalDensity provides effectiveDensity,
+            ) {
+                HelloUttarakhandTheme(darkTheme = useDarkTheme) {
+                    HelloUttarakhandApp(tripStore = tripStore)
+                }
             }
         }
     }
@@ -89,17 +128,19 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun HelloUttarakhandApp(
+    tripStore: LocalTripStore,
     catalogViewModel: CatalogViewModel = viewModel(),
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
-    val tripStore = remember(context) { LocalTripStore(context) }
+    val s = LocalAppStrings.current
 
     val catalogState by catalogViewModel.uiState.collectAsStateWithLifecycle()
     val profile by tripStore.profile.collectAsStateWithLifecycle()
     val bookings by tripStore.bookings.collectAsStateWithLifecycle()
     val savedTrips by tripStore.savedTrips.collectAsStateWithLifecycle()
+    val settings by tripStore.settings.collectAsStateWithLifecycle()
 
     val savedTourIds = remember(savedTrips) {
         savedTrips.map { it.tourId }.toSet()
@@ -108,9 +149,61 @@ fun HelloUttarakhandApp(
     var currentDestination by remember { mutableStateOf(AppDestination.EXPLORE) }
     var selectedTour by remember { mutableStateOf<TourPackage?>(null) }
     var bookingDraft by remember { mutableStateOf<BookingRequestDraft?>(null) }
+    var showSettingsSheet by remember { mutableStateOf(false) }
 
     val showMessage: (String) -> Unit = { message ->
         scope.launch { snackbarHostState.showSnackbar(message) }
+    }
+
+    val selectLanguage: (AppLanguage) -> Unit = { lang ->
+        tripStore.updateSettings { it.copy(language = lang) }
+        showMessage(stringsFor(lang).msgLanguageUpdated)
+    }
+
+    val cycleTheme: () -> Unit = {
+        val next = when (settings.themeMode) {
+            AppThemeMode.SYSTEM -> AppThemeMode.LIGHT
+            AppThemeMode.LIGHT -> AppThemeMode.DARK
+            AppThemeMode.DARK -> AppThemeMode.SYSTEM
+        }
+        tripStore.updateSettings { it.copy(themeMode = next) }
+    }
+
+    val shareApp: () -> Unit = {
+        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, s.msgShareText)
+        }
+        runCatching { context.startActivity(Intent.createChooser(shareIntent, s.menuShare)) }
+    }
+
+    val callDesk: () -> Unit = {
+        val dialUri = Uri.parse("tel:+918958952535")
+        runCatching { context.startActivity(Intent(Intent.ACTION_DIAL, dialUri)) }
+    }
+
+    val openInstagram: () -> Unit = {
+        val igIntent = Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("https://www.instagram.com/hello_uttarakhand_/"),
+        )
+        runCatching { context.startActivity(igIntent) }
+    }
+
+    val menuButton: @Composable (Boolean) -> Unit = { onDarkBackdrop ->
+        OverflowMenuButton(
+            currentLanguage = settings.language,
+            currency = catalogState.currency,
+            themeMode = settings.themeMode,
+            onSelectLanguage = selectLanguage,
+            onToggleCurrency = catalogViewModel::toggleCurrency,
+            onCycleTheme = cycleTheme,
+            onOpenSettings = { showSettingsSheet = true },
+            onShareApp = shareApp,
+            onCallDesk = callDesk,
+            onOpenInstagram = openInstagram,
+            onDarkBackdrop = onDarkBackdrop,
+        )
     }
 
     val handleMobileSignIn: (String, String) -> Result<Unit> = { name, phone ->
@@ -126,6 +219,8 @@ fun HelloUttarakhandApp(
             basePriceGbp = 260,
             initialTravelerName = profile?.name.orEmpty(),
             initialPhone = profile?.phone.orEmpty(),
+            initialTier = settings.defaultTier,
+            initialCab = settings.defaultCab,
             initialNotes = "Tell us the destinations & pace you'd love (e.g., Badrinath + Kalpeshwar + Satopanth).",
         )
     }
@@ -141,6 +236,8 @@ fun HelloUttarakhandApp(
             tour = activeTour,
             currency = catalogState.currency,
             isSaved = activeTour.id in savedTourIds,
+            defaultTier = settings.defaultTier,
+            defaultCab = settings.defaultCab,
             snackbarHostState = snackbarHostState,
             onBack = { selectedTour = null },
             onToggleSave = { toggleSaveTour(activeTour) },
@@ -172,16 +269,17 @@ fun HelloUttarakhandApp(
                         ) {
                             AppDestination.entries.forEach { dest ->
                                 val selected = dest == currentDestination
+                                val label = dest.label(s)
                                 NavigationBarItem(
                                     selected = selected,
                                     onClick = { currentDestination = dest },
                                     icon = {
                                         Icon(
                                             imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                            contentDescription = stringResource(dest.labelRes),
+                                            contentDescription = label,
                                         )
                                     },
-                                    label = { Text(stringResource(dest.labelRes)) },
+                                    label = { Text(label) },
                                     modifier = Modifier.testTag(dest.testTag),
                                 )
                             }
@@ -200,16 +298,17 @@ fun HelloUttarakhandApp(
                         ) {
                             AppDestination.entries.forEach { dest ->
                                 val selected = dest == currentDestination
+                                val label = dest.label(s)
                                 NavigationRailItem(
                                     selected = selected,
                                     onClick = { currentDestination = dest },
                                     icon = {
                                         Icon(
                                             imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
-                                            contentDescription = stringResource(dest.labelRes),
+                                            contentDescription = label,
                                         )
                                     },
-                                    label = { Text(stringResource(dest.labelRes)) },
+                                    label = { Text(label) },
                                     modifier = Modifier.testTag(dest.testTag),
                                 )
                             }
@@ -225,6 +324,8 @@ fun HelloUttarakhandApp(
                             AppDestination.EXPLORE -> ExploreScreen(
                                 uiState = catalogState,
                                 savedTourIds = savedTourIds,
+                                showDistanceKm = settings.showDistanceKm,
+                                moreMenu = { menuButton(true) },
                                 onSearchChange = catalogViewModel::updateSearchQuery,
                                 onCategorySelected = catalogViewModel::selectCategory,
                                 onToggleCurrency = catalogViewModel::toggleCurrency,
@@ -238,6 +339,7 @@ fun HelloUttarakhandApp(
                                 currency = catalogState.currency,
                                 bookingsState = UiState.Success(bookings),
                                 savedTripsState = UiState.Success(savedTrips),
+                                moreMenu = { menuButton(false) },
                                 onContinueWithMobile = handleMobileSignIn,
                                 onExploreClick = { currentDestination = AppDestination.EXPLORE },
                                 onTourClick = { selectedTour = it },
@@ -274,11 +376,13 @@ fun HelloUttarakhandApp(
 
                             AppDestination.GUIDE -> GuideScreen(
                                 checkedPackingIds = catalogState.checkedPackingIds,
+                                moreMenu = { menuButton(false) },
                                 onTogglePackingItem = catalogViewModel::togglePackingItem,
                             )
 
                             AppDestination.CONTACT -> ContactScreen(
                                 profile = profile,
+                                moreMenu = { menuButton(false) },
                                 onContinueWithMobile = handleMobileSignIn,
                                 onSignOut = {
                                     tripStore.signOut()
@@ -293,14 +397,44 @@ fun HelloUttarakhandApp(
         }
     }
 
+    if (showSettingsSheet) {
+        SettingsSheet(
+            settings = settings,
+            currency = catalogState.currency,
+            onDismiss = { showSettingsSheet = false },
+            onUpdateSettings = { transform ->
+                val prevLang = settings.language
+                tripStore.updateSettings(transform)
+                val newLang = tripStore.settings.value.language
+                if (newLang != prevLang) {
+                    showMessage(stringsFor(newLang).msgLanguageUpdated)
+                }
+            },
+            onToggleCurrency = catalogViewModel::toggleCurrency,
+            onClearSaved = {
+                tripStore.clearSavedTrips()
+                showMessage(s.msgSavedCleared)
+            },
+            onResetPacking = {
+                catalogViewModel.clearPackingItems()
+                showMessage(s.msgPackingReset)
+            },
+            onResetAllSettings = {
+                tripStore.resetSettings()
+                showMessage(stringsFor(AppLanguage.ENGLISH).msgSettingsReset)
+            },
+            onShareApp = shareApp,
+        )
+    }
+
     bookingDraft?.let { draft ->
         BookingSheet(
             draft = draft,
             currency = catalogState.currency,
+            defaultOpenWhatsApp = settings.autoOpenWhatsApp,
             isSubmitting = false,
             onDismiss = { bookingDraft = null },
             onSubmit = { name, phone, travelDate, travelers, tier, cabOption, estimatedGbp, notes, openWhatsApp ->
-                // Save traveler mobile profile automatically on first inquiry
                 if (profile == null) {
                     tripStore.signInWithMobile(name, phone)
                 }

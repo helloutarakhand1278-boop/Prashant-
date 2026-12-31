@@ -51,6 +51,7 @@ import com.example.data.model.BookingStatus
 import com.example.data.model.CurrencyMode
 import com.example.data.model.TourPackage
 import com.example.data.model.formatTourPrice
+import com.example.ui.i18n.appStrings
 import com.example.ui.theme.StarGold
 import com.example.ui.theme.StatusCancelled
 import com.example.ui.theme.StatusConfirmed
@@ -120,6 +121,7 @@ fun FeaturedTourCard(
     onToggleSave: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val s = appStrings()
     Card(
         modifier = modifier
             .width(276.dp)
@@ -250,7 +252,7 @@ fun FeaturedTourCard(
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    text = " / Sharing",
+                    text = s.perSharingSuffix,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -264,10 +266,12 @@ fun TourListCard(
     tour: TourPackage,
     currency: CurrencyMode,
     isSaved: Boolean,
+    showDistanceKm: Boolean = true,
     onClick: () -> Unit,
     onToggleSave: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val s = appStrings()
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -371,13 +375,26 @@ fun TourListCard(
                     overflow = TextOverflow.Ellipsis,
                 )
 
+                if (showDistanceKm && (tour.roadDistanceKm != null || tour.trekDistanceKm != null)) {
+                    Text(
+                        text = listOfNotNull(
+                            tour.roadDistanceKm?.let { "🚗 $it" },
+                            tour.trekDistanceKm?.let { "🥾 $it" },
+                        ).joinToString(" · "),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = "From ${formatTourPrice(tour, currency)} · Sharing",
+                        text = "${s.fromLabel} ${formatTourPrice(tour, currency)} · ${s.sharingShort}",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )
