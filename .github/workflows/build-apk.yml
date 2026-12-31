@@ -25,7 +25,9 @@ jobs:
           if [ -f app/google-services.json ]; then
             echo "Found app/google-services.json"
           else
-            echo "::warning::app/google-services.json is missing in this repository."
+            echo "::warning::app/google-services.json is missing in GitHub; generating CI-only fallback resource so the APK builds cleanly."
+            mkdir -p app/src/main/res/values
+            printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="default_web_client_id" translatable="false"></string>\n</resources>\n' > app/src/main/res/values/ci_google_services_fallback.xml
           fi
 
       - name: Accept Android SDK licenses

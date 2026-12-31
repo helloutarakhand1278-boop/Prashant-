@@ -71,9 +71,11 @@ import com.example.ui.theme.HelloUttarakhandTheme
 import com.example.ui.viewmodel.CatalogViewModel
 import com.example.ui.viewmodel.UserTripsViewModel
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 
 enum class AppDestination(
@@ -109,16 +111,21 @@ fun HelloUttarakhandApp(
     val credentialManager = remember(context) { CredentialManager.create(context) }
     val snackbarHostState = remember { SnackbarHostState() }
 
-    val auth = remember { Firebase.auth }
-    val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
+    val auth = remember(context) {
+        if (FirebaseApp.getApps(context).isNotEmpty()) Firebase.auth else null
+    }
+    val currentUser by (auth?.authStateFlow() ?: flowOf(null))
+        .collectAsStateWithLifecycle(initialValue = auth?.currentUser)
 
     // Attempt silent auto sign-in once on startup without blocking catalog browsing
-    LaunchedEffect(Unit) {
-        attemptAutoSignIn(
-            context = context,
-            credentialManager = credentialManager,
-            scope = scope,
-        )
+    LaunchedEffect(auth) {
+        if (auth != null) {
+            attemptAutoSignIn(
+                context = context,
+                credentialManager = credentialManager,
+                scope = scope,
+            )
+        }
     }
 
     val user = currentUser
