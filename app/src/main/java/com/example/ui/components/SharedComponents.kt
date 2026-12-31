@@ -50,7 +50,7 @@ import coil.compose.AsyncImage
 import com.example.data.model.BookingStatus
 import com.example.data.model.CurrencyMode
 import com.example.data.model.TourPackage
-import com.example.data.model.formatPrice
+import com.example.data.model.formatTourPrice
 import com.example.ui.theme.StarGold
 import com.example.ui.theme.StatusCancelled
 import com.example.ui.theme.StatusConfirmed
@@ -244,13 +244,13 @@ fun FeaturedTourCard(
             }
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(
-                    text = formatPrice(tour.startingPriceGbp, currency),
+                    text = formatTourPrice(tour, currency),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    text = " / person",
+                    text = " / Sharing",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -377,7 +377,7 @@ fun TourListCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = "From ${formatPrice(tour.startingPriceGbp, currency)}",
+                        text = "From ${formatTourPrice(tour, currency)} · Sharing",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )

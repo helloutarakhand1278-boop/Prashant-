@@ -51,6 +51,7 @@ import com.example.data.firebase.UiState
 import com.example.data.local.LocalTripStore
 import com.example.data.model.TourPackage
 import com.example.data.model.formatPrice
+import com.example.data.model.formatTourEstimate
 import com.example.ui.screens.BookingRequestDraft
 import com.example.ui.screens.BookingSheet
 import com.example.ui.screens.ContactScreen
@@ -143,7 +144,7 @@ fun HelloUttarakhandApp(
             snackbarHostState = snackbarHostState,
             onBack = { selectedTour = null },
             onToggleSave = { toggleSaveTour(activeTour) },
-            onBookNow = { travelers, tier, _ ->
+            onBookNow = { travelers, tier, cabOption, _ ->
                 bookingDraft = BookingRequestDraft(
                     tourId = activeTour.id,
                     tourTitle = activeTour.title,
@@ -152,6 +153,7 @@ fun HelloUttarakhandApp(
                     initialPhone = profile?.phone.orEmpty(),
                     initialTravelers = travelers,
                     initialTier = tier,
+                    initialCab = cabOption,
                 )
             },
         )
@@ -252,6 +254,7 @@ fun HelloUttarakhandApp(
                                         initialTravelDate = booking.travelDate,
                                         initialTravelers = booking.travelers.toInt().coerceIn(1, 20),
                                         initialTier = booking.tierEnum,
+                                        initialCab = booking.cabEnum,
                                         initialNotes = booking.notes,
                                     )
                                 },
@@ -296,7 +299,7 @@ fun HelloUttarakhandApp(
             currency = catalogState.currency,
             isSubmitting = false,
             onDismiss = { bookingDraft = null },
-            onSubmit = { name, phone, travelDate, travelers, tier, estimatedGbp, notes, openWhatsApp ->
+            onSubmit = { name, phone, travelDate, travelers, tier, cabOption, estimatedGbp, notes, openWhatsApp ->
                 // Save traveler mobile profile automatically on first inquiry
                 if (profile == null) {
                     tripStore.signInWithMobile(name, phone)
@@ -312,6 +315,7 @@ fun HelloUttarakhandApp(
                         tier = tier,
                         estimatedGbp = estimatedGbp,
                         notes = notes,
+                        cabOption = cabOption,
                     )
                     bookingDraft = null
                     showMessage("Booking inquiry updated!")
@@ -326,11 +330,18 @@ fun HelloUttarakhandApp(
                         tier = tier,
                         estimatedGbp = estimatedGbp,
                         notes = notes,
+                        cabOption = cabOption,
                     )
                     bookingDraft = null
                     selectedTour = null
                     currentDestination = AppDestination.TRIPS
                     if (openWhatsApp) {
+                        val matchedTour = UttarakhandCatalog.findById(draft.tourId)
+                        val estLabel = if (matchedTour != null) {
+                            formatTourEstimate(matchedTour, travelers, tier, catalogState.currency, cabOption)
+                        } else {
+                            formatPrice(estimatedGbp, catalogState.currency)
+                        }
                         val waMsg = buildString {
                             appendLine("Hello hello_uttarakhand! I want to book:")
                             appendLine("Tour: ${draft.tourTitle}")
@@ -339,7 +350,8 @@ fun HelloUttarakhandApp(
                             appendLine("Start Date: $travelDate")
                             appendLine("Travelers: $travelers")
                             appendLine("Tier: ${tier.displayName}")
-                            appendLine("Est. Total: ${formatPrice(estimatedGbp, catalogState.currency)}")
+                            appendLine("Cab: ${cabOption.displayName}")
+                            appendLine("Est. Total: $estLabel")
                             if (notes.isNotBlank()) appendLine("Notes: $notes")
                         }
                         val waUri = Uri.parse("https://wa.me/918958952535?text=${Uri.encode(waMsg)}")

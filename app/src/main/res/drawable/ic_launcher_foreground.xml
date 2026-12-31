@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/img_app_icon_fg_1798645181461"
+        android:drawable="@drawable/img_hello_uttarakhand_logo"
         android:gravity="center" />
 </layer-list>

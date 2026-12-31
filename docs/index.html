@@ -257,6 +257,10 @@
               <a class="info-value link" href="mailto:helloutarakhand1278@gmail.com">helloutarakhand1278@gmail.com</a>
             </div>
             <div class="info-item">
+              <span class="info-label">Instagram</span>
+              <a class="info-value link" href="https://www.instagram.com/hello_uttarakhand_/" target="_blank" rel="noopener noreferrer">@hello_uttarakhand_</a>
+            </div>
+            <div class="info-item">
               <span class="info-label">Office Address</span>
               <p class="info-value">Tapovan, Badrinath Road, Rishikesh, Uttarakhand 249192</p>
             </div>
@@ -286,6 +290,7 @@
       <div class="footer-links">
         <a href="tel:+918958952535">+91 89589 52535</a>
         <a href="mailto:helloutarakhand1278@gmail.com">helloutarakhand1278@gmail.com</a>
+        <a href="https://www.instagram.com/hello_uttarakhand_/" target="_blank" rel="noopener noreferrer">@hello_uttarakhand_</a>
         <a href="https://github.com/helloutarakhand1278-boop/Prashant-/releases/latest/download/hello_uttarakhand.apk" target="_blank" rel="noopener noreferrer">Android APK</a>
       </div>
     </div>
@@ -359,16 +364,23 @@
         <div class="form-row-2">
           <div class="form-row">
             <label for="bookingTravelers">Travelers</label>
-            <input type="number" id="bookingTravelers" min="1" max="30" value="2" required />
+            <input type="number" id="bookingTravelers" min="1" max="30" value="1" required />
           </div>
           <div class="form-row">
             <label for="bookingTier">Stay Category</label>
             <select id="bookingTier">
-              <option value="STANDARD">Standard — Cozy homestays &amp; sedan</option>
-              <option value="DELUXE" selected>Deluxe — 3-star hotels &amp; Innova</option>
+              <option value="STANDARD" selected>Standard — Cozy homestays &amp; sedan</option>
+              <option value="DELUXE">Deluxe — 3-star hotels &amp; Innova</option>
               <option value="BOUTIQUE">Boutique — Heritage resorts &amp; SUV</option>
             </select>
           </div>
+        </div>
+        <div class="form-row">
+          <label for="bookingCabOption">Cab Option</label>
+          <select id="bookingCabOption">
+            <option value="SHARING" selected>Sharing Cab — Lowest price (shared group vehicle)</option>
+            <option value="PRIVATE">Private Cab — Dedicated private taxi / SUV (+35%)</option>
+          </select>
         </div>
         <div class="estimate-banner" id="bookingEstimateBanner">
           <div>

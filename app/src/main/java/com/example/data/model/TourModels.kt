@@ -26,6 +26,20 @@ enum class HotelTier(
     BOUTIQUE("Boutique", "Heritage resorts & private SUV", 1.8),
 }
 
+enum class CabOption(
+    val displayName: String,
+    val subtitle: String,
+    val multiplier: Double,
+) {
+    SHARING("Sharing Cab", "Shared group vehicle · Lowest price", 1.0),
+    PRIVATE("Private Cab", "Dedicated private taxi / SUV · Comfortable", 1.35);
+
+    companion object {
+        fun fromRaw(raw: String): CabOption =
+            entries.firstOrNull { it.name == raw } ?: SHARING
+    }
+}
+
 enum class CurrencyMode(val symbol: String, val label: String) {
     GBP("£", "GBP"),
     INR("₹", "INR"),
@@ -69,19 +83,42 @@ data class TourPackage(
     val itinerary: List<ItineraryDay>,
     val inclusions: List<String>,
     val exclusions: List<String>,
+    val startingPriceInr: Int? = null,
+    val roadDistanceKm: String? = null,
+    val trekDistanceKm: String? = null,
 ) {
     val durationLabel: String
         get() = "${durationDays}D / ${durationNights}N"
 
-    fun estimateTotalGbp(travelers: Int, tier: HotelTier): Int {
+    fun estimateTotalGbp(
+        travelers: Int,
+        tier: HotelTier,
+        cabOption: CabOption = CabOption.SHARING,
+    ): Int {
         val groupDiscount = when {
             travelers >= 6 -> 0.90
             travelers >= 4 -> 0.95
             else -> 1.0
         }
-        return (startingPriceGbp * travelers * tier.multiplier * groupDiscount)
+        return (startingPriceGbp * travelers * tier.multiplier * cabOption.multiplier * groupDiscount)
             .toInt()
             .coerceIn(50, 50000)
+    }
+
+    fun estimateTotalInr(
+        travelers: Int,
+        tier: HotelTier,
+        cabOption: CabOption = CabOption.SHARING,
+    ): Int {
+        val baseInr = startingPriceInr ?: (startingPriceGbp * 108)
+        val groupDiscount = when {
+            travelers >= 6 -> 0.90
+            travelers >= 4 -> 0.95
+            else -> 1.0
+        }
+        return (baseInr * travelers * tier.multiplier * cabOption.multiplier * groupDiscount)
+            .toInt()
+            .coerceAtLeast(1000)
     }
 }
 
@@ -109,7 +146,8 @@ data class Booking(
     val phone: String = "",
     val travelDate: String = "",
     val travelers: Long = 1L,
-    val tier: String = HotelTier.DELUXE.name,
+    val tier: String = HotelTier.STANDARD.name,
+    val cabOption: String = CabOption.SHARING.name,
     val estimatedGbp: Long = 0L,
     val notes: String = "",
     val status: String = BookingStatus.PENDING.name,
@@ -120,7 +158,10 @@ data class Booking(
         get() = BookingStatus.fromRaw(status)
 
     val tierEnum: HotelTier
-        get() = HotelTier.entries.firstOrNull { it.name == tier } ?: HotelTier.DELUXE
+        get() = HotelTier.entries.firstOrNull { it.name == tier } ?: HotelTier.STANDARD
+
+    val cabEnum: CabOption
+        get() = CabOption.fromRaw(cabOption)
 }
 
 @Keep
@@ -139,12 +180,29 @@ data class SavedTrip(
 fun formatPrice(amountGbp: Int, currency: CurrencyMode): String {
     return when (currency) {
         CurrencyMode.GBP -> "£%,d".format(amountGbp)
-        CurrencyMode.INR -> {
-            val inrAmount = amountGbp * 108L
-            val formatter = java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("en-IN"))
-            "₹${formatter.format(inrAmount)}"
-        }
+        CurrencyMode.INR -> formatInr(amountGbp * 108L)
     }
+}
+
+fun formatInr(amountInr: Long): String {
+    val formatter = java.text.NumberFormat.getIntegerInstance(java.util.Locale.forLanguageTag("en-IN"))
+    return "₹${formatter.format(amountInr.coerceAtLeast(0L))}"
+}
+
+fun formatTourPrice(tour: TourPackage, currency: CurrencyMode): String = when (currency) {
+    CurrencyMode.GBP -> "£%,d".format(tour.startingPriceGbp)
+    CurrencyMode.INR -> formatInr((tour.startingPriceInr ?: (tour.startingPriceGbp * 108)).toLong())
+}
+
+fun formatTourEstimate(
+    tour: TourPackage,
+    travelers: Int,
+    tier: HotelTier,
+    currency: CurrencyMode,
+    cabOption: CabOption = CabOption.SHARING,
+): String = when (currency) {
+    CurrencyMode.GBP -> formatPrice(tour.estimateTotalGbp(travelers, tier, cabOption), CurrencyMode.GBP)
+    CurrencyMode.INR -> formatInr(tour.estimateTotalInr(travelers, tier, cabOption).toLong())
 }
 
 fun formatPrice(amountGbp: Long, currency: CurrencyMode): String =

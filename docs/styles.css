@@ -1410,6 +1410,62 @@ a {
   color: var(--on-pine-container);
 }
 
+.cab-section-label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.cab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cab-btn {
+  border: 1.5px solid var(--outline-soft);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 11px 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.cab-btn strong {
+  display: block;
+  font-size: 0.88rem;
+  color: inherit;
+}
+
+.cab-btn-price {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--pine);
+  margin-top: 2px;
+}
+
+.cab-btn-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.cab-btn.active {
+  border-color: var(--pine);
+  background: var(--pine-container);
+  color: var(--on-pine-container);
+}
+
+.cab-btn.active .cab-btn-sub {
+  color: var(--on-pine-container);
+  opacity: 0.85;
+}
+
 .estimate-banner {
   display: flex;
   align-items: center;

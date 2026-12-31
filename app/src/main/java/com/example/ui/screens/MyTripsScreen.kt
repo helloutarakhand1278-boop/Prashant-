@@ -334,7 +334,7 @@ private fun BookingCard(
                         modifier = Modifier.size(14.dp),
                     )
                     Text(
-                        "${booking.travelers} · ${booking.tierEnum.displayName}",
+                        "${booking.travelers} · ${booking.tierEnum.displayName} · ${booking.cabEnum.displayName}",
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }

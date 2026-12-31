@@ -22,16 +22,24 @@
     BOUTIQUE: { name: 'Boutique', subtitle: 'Heritage resorts & SUV', multiplier: 1.8 },
   };
 
+  const CAB_OPTIONS = {
+    SHARING: { name: 'Sharing Cab', subtitle: 'Shared group vehicle · Lowest price', multiplier: 1.0 },
+    PRIVATE: { name: 'Private Cab', subtitle: 'Dedicated private taxi / SUV · Comfortable', multiplier: 1.35 },
+  };
+
   const TOURS = [
     {
       id: 'kedarnath-yatra',
       title: 'Kedarnath Sacred Yatra',
-      subtitle: 'Pilgrimage through Devprayag, Rudraprayag & the Mandakini valley',
+      subtitle: '5-Day Yatra: हरिद्वार — देवप्रयाग — गुप्तकाशी — सोनप्रयाग — केदारनाथ धाम (~460 किमी गाड़ी | ~32 किमी पैदल ट्रेक)',
       region: 'Garhwal Himalayas',
       category: 'SPIRITUAL',
       durationDays: 5,
       durationNights: 4,
-      startingPriceGbp: 310,
+      startingPriceGbp: 220,
+      startingPriceInr: 23999,
+      roadDistanceKm: '~460 किमी',
+      trekDistanceKm: '~32 किमी',
       rating: 4.9,
       reviewCount: 418,
       maxAltitude: '3,583 m',
@@ -40,39 +48,42 @@
       image: 'images/kedarnath-valley.jpg',
       featured: true,
       highlights: [
-        'Evening Aarti at Kedarnath',
-        'Devprayag Sangam',
+        '32 km Foot Trek / Heli Assistance',
+        'Kedarnath Temple Evening Aarti',
+        'Devprayag & Rudraprayag Sangam',
         'Guptkashi Heritage Stay',
-        'Helipad Shuttle Assistance',
       ],
       itinerary: [
-        { day: 1, title: 'Haridwar to Guptkashi', summary: 'Scenic drive along the Alaknanda river via Devprayag and Rudraprayag confluences.', stay: 'Guptkashi' },
-        { day: 2, title: 'Sonprayag & Trek to Kedarnath', summary: 'Morning drive to Gaurikund followed by the 16 km alpine trek or optional helicopter transfer.', stay: 'Kedarnath' },
-        { day: 3, title: 'Morning Darshan & Descent', summary: 'Sunrise prayers beneath Kedarnath peak, explore Bhairavnath temple, then descend to Sitapur.', stay: 'Sitapur' },
-        { day: 4, title: 'Triyuginarayan & Rishikesh', summary: 'Visit the ancient wedding temple of Shiva-Parvati and drive down toward Rishikesh foothills.', stay: 'Rishikesh' },
-        { day: 5, title: 'Ganga Aarti & Departure', summary: 'Morning riverside walk, Triveni Ghat blessings, and drop-off at Dehradun airport or station.', stay: 'Departure' },
+        { day: 1, title: 'हरिद्वार से गुप्तकाशी (गाड़ी से ~205 किमी)', summary: 'देवप्रयाग व रुद्रप्रयाग संगम होते हुए मंदाकिनी घाटी गुप्तकाशी आगमन। शाम को विश्राम।', stay: 'होटल (गुप्तकाशी)' },
+        { day: 2, title: 'सोनप्रयाग व केदारनाथ ट्रेक (गाड़ी ~30 किमी + पैदल ट्रेक 16 किमी)', summary: 'सोनप्रयाग/गौरीकुंड तक गाड़ी से यात्रा, फिर 16 किमी पैदल पवित्र केदारनाथ धाम चढ़ाई। शाम को मंदिर दर्शन व संध्या आरती।', stay: 'होटल / कैंप (केदारनाथ)' },
+        { day: 3, title: 'केदारनाथ दर्शन व वापसी (पैदल ट्रेक 16 किमी + गाड़ी ~30 किमी)', summary: 'प्रातः बाबा केदारनाथ के दर्शन, फिर 16 किमी पैदल उतरकर गौरीकुंड आगमन एवं सीतापुर/गुप्तकाशी वाहन से स्थानांतरण।', stay: 'होटल (सीतापुर)' },
+        { day: 4, title: 'गुप्तकाशी से त्रियुगीनारायण व ऋषिकेश (गाड़ी से ~195 किमी)', summary: 'भगवान शिव-पार्वती के विवाह स्थल त्रियुगीनारायण मंदिर दर्शन एवं ऋषिकेश की ओर पहाड़ी सफर।', stay: 'होटल (ऋषिकेश)' },
+        { day: 5, title: 'ऋषिकेश गंगा आरती व हरिद्वार ड्रॉप (गाड़ी से ~30 किमी)', summary: 'त्रिवेणी घाट दर्शन, राम झूला भ्रमण और हरिद्वार रेलवे स्टेशन / देहरादून एयरपोर्ट ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Private mountain-certified driver & vehicle',
-        'Handpicked stays with breakfast & dinner',
-        'Yatra biometric registration assistance',
-        '24/7 local Uttarakhand trip captain support',
+        'परिवहन: हरिद्वार-सोनप्रयाग-हरिद्वार प्राइवेट पहाड़ी वाहन व अनुभवी ड्राइवर (~460 किमी)',
+        'आवास: गुप्तकाशी व ऋषिकेश होटल + केदारनाथ में 1 रात होटल/कैंप स्टे',
+        'भोजन: सुबह का नाश्ता व रात का सात्विक भोजन',
+        'रजिस्ट्रेशन: उत्तराखंड चारधाम बायोमेट्रिक पंजीकरण सहायता',
       ],
       exclusions: [
-        'Helicopter / pony / palki charges',
-        'Personal lunches & snacks',
-        'Travel or medical insurance',
+        'हेलीकॉप्टर / घोड़ा / पालकी का व्यक्तिगत शुल्क',
+        'दोपहर का भोजन व व्यक्तिगत खरीदारी',
+        'यात्रा व मेडिकल बीमा',
       ],
     },
     {
       id: 'nainital-escape',
       title: 'Nainital & Kumaon Lakes',
-      subtitle: 'Emerald lakes, pine-lined promenades & heritage hilltop tea estates',
+      subtitle: '4-Day Holiday: काठगोदाम — नैनीताल — भीमताल — सातताल (~180 किमी गाड़ी | ~6 किमी पैदल वॉक)',
       region: 'Kumaon Hills',
       category: 'LAKES_HILLS',
       durationDays: 4,
       durationNights: 3,
-      startingPriceGbp: 245,
+      startingPriceGbp: 155,
+      startingPriceInr: 16999,
+      roadDistanceKm: '~180 किमी',
+      trekDistanceKm: '~6 किमी',
       rating: 4.8,
       reviewCount: 312,
       maxAltitude: '2,270 m',
@@ -82,37 +93,40 @@
       featured: true,
       highlights: [
         'Sunset Boating on Naini Lake',
-        'Bhimtal & Sattal Tour',
-        'Naina Devi Temple',
-        'Snow View Ropeway',
+        'Bhimtal & Sattal Lake Tour',
+        'Naina Devi Temple Darshan',
+        'Snow View Point & Mall Road Walk',
       ],
       itinerary: [
-        { day: 1, title: 'Kathgodam to Nainital', summary: "Climb into Kumaon's misty hills, check into your lake-view stay, and enjoy an evening Mall Road stroll.", stay: 'Nainital' },
-        { day: 2, title: 'Nainital Heights & Boating', summary: 'Take the aerial ropeway to Snow View Point, visit Eco Cave Gardens, and row across Naini Lake at dusk.', stay: 'Nainital' },
-        { day: 3, title: 'Emerald Lake Circuit', summary: 'Full-day loop covering Bhimtal island temple, tranquil Sattal pines, and Naukuchiatal viewpoints.', stay: 'Bhimtal' },
-        { day: 4, title: 'Mukteshwar Cafe & Farewell', summary: 'Optional sunrise detour past apple orchards before dropping off at Kathgodam railway station.', stay: 'Departure' },
+        { day: 1, title: 'काठगोदाम से नैनीताल (गाड़ी से ~35 किमी)', summary: 'कुमाऊँ की हसीन वादियों में चढ़ाई, होटल चेक-इन और शाम को माल रोड व नैनी झील किनारे पैदल सैर।', stay: 'होटल (नैनीताल)' },
+        { day: 2, title: 'नैनीताल लोकल साइटसीइंग (गाड़ी ~25 किमी + पैदल ~3 किमी)', summary: 'स्नो व्यू पॉइंट, इको केव गार्डन और शाम को नैनी झील में बोटिंग का आनंद।', stay: 'होटल (नैनीताल)' },
+        { day: 3, title: 'भीमताल, सातताल व नौकुचियाताल लेक टूर (गाड़ी से ~85 किमी)', summary: 'कुमाऊँ के प्रमुख तालों का मनोरम भ्रमण, आइलैंड मंदिर दर्शन व कयाकिंग।', stay: 'होटल (भीमताल)' },
+        { day: 4, title: 'मुक्तेश्वर व्यू व काठगोदाम ड्रॉप (गाड़ी से ~35 किमी)', summary: 'सेब के बागानों के मनोरम दृश्य एवं काठगोदाम स्टेशन पर ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Lake-view or pine-hill accommodation',
-        'Daily breakfast & one Kumaoni dinner',
-        'Private AC cab for all transfers & sightseeing',
-        'Evening Naini Lake boat ride tickets',
+        'परिवहन: काठगोदाम से पिकअप व समस्त लेक टूर प्राइवेट कैब (~180 किमी)',
+        'आवास: लेक-व्यू व पाइन-हिल होटल 3 रात स्टे',
+        'भोजन: प्रतिदिन नाश्ता व एक पारंपरिक कुमाऊंनी डिनर',
+        'नैनी झील नौकाविहार टिकट्स सम्मिलित',
       ],
       exclusions: [
-        'Train or flight tickets to Kathgodam',
-        'Ropeway tickets & lunch expenses',
-        'Personal shopping & gratuities',
+        'काठगोदाम तक ट्रेन / फ्लाइट टिकट',
+        'रोपवे टिकट्स व दोपहर का भोजन',
+        'व्यक्तिगत खर्च व शॉपिंग',
       ],
     },
     {
       id: 'rishikesh-adventure',
       title: 'Rishikesh Ganga & Yoga',
-      subtitle: 'White-water rapids, cliffside cafes, forest retreats & sunrise yoga',
+      subtitle: '3-Day Adventure: तपोवन — शिवपुरी — नीर गढ़ (~90 किमी गाड़ी | 16 किमी राफ्टिंग + 4 किमी ट्रेक)',
       region: 'Tehri Foothills',
       category: 'ADVENTURE',
       durationDays: 3,
       durationNights: 2,
-      startingPriceGbp: 175,
+      startingPriceGbp: 115,
+      startingPriceInr: 12499,
+      roadDistanceKm: '~90 किमी',
+      trekDistanceKm: '16 किमी राफ्टिंग + 4 किमी ट्रेक',
       rating: 4.9,
       reviewCount: 524,
       maxAltitude: '372 m',
@@ -122,36 +136,39 @@
       featured: true,
       highlights: [
         '16 km Ganga River Rafting',
-        'Parmarth Niketan Aarti',
-        'Sunrise Hatha Yoga',
+        'Parmarth Niketan Ganga Aarti',
         'Neer Garh Waterfall Hike',
+        'Riverside Campfire & Yoga',
       ],
       itinerary: [
-        { day: 1, title: 'Tapovan Arrival & Ganga Aarti', summary: 'Check into your riverside retreat, cross Ram Jhula, and attend the soul-stirring dusk Aarti.', stay: 'Rishikesh' },
-        { day: 2, title: 'White-Water Rafting & Campfire', summary: "Run Shivpuri's turquoise Grade III rapids, enjoy riverside Maggi, and unwind by a bonfire under stars.", stay: 'Shivpuri' },
-        { day: 3, title: 'Beatles Ashram & Departure', summary: 'Morning yoga session, guided walk through Chaurasi Kutia art murals, and cafe brunch before departure.', stay: 'Departure' },
+        { day: 1, title: 'तपोवन आगमन व त्रिवेणी घाट आरती (गाड़ी से ~25 किमी)', summary: 'रिवरसाइड कैंप या होटल चेक-इन, राम झूला व गंगा जी की दिव्य संध्या आरती।', stay: 'होटल/कैंप (तपोवन)' },
+        { day: 2, title: '16 किमी गंगा राफ्टिंग व कैंपफायर (गाड़ी ~25 किमी + राफ्टिंग 16 किमी)', summary: 'शिवपुरी से तपोवन तक थ्रिलिंग ग्रेड III रैपिड्स, क्लिफ जंपिंग और शाम को बॉनफायर।', stay: 'रिवरसाइड कैंप (शिवपुरी)' },
+        { day: 3, title: 'नीर गढ़ झरना ट्रेक व बीटल्स आश्रम (पैदल ट्रेक 4 किमी + गाड़ी ~40 किमी)', summary: 'प्रातः योग, नीर गढ़ वाटरफॉल पैदल ट्रेक, बीटल्स आश्रम भ्रमण व विदाई।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Certified river rafting gear & safety kayaker',
-        'Boutique riverside camp or Tapovan hotel',
-        'All breakfasts & evening campfire snacks',
-        'Guided yoga session & waterfall trek',
+        '16 किमी राफ्टिंग प्रमाणित गाइड, लाइफ-जैकेट व सेफ्टी कयाक',
+        'तपोवन/शिवपुरी रिवरसाइड कैंप 2 रात स्टे',
+        'सभी नाश्ते व शाम को कैंपफायर स्नैक्स',
+        'गाइडेड योग सेशन व नीर गढ़ वाटरफॉल ट्रेक',
       ],
       exclusions: [
-        'Bungee jumping / giant swing add-ons',
-        'GoPro rafting footage package',
-        'Alcohol & personal purchases',
+        'बंजी जंपिंग / जाइंट स्विंग शुल्क',
+        'गोप्रो राफ्टिंग वीडियो पैकेज',
+        'व्यक्तिगत खर्च व ड्रिंक्स',
       ],
     },
     {
       id: 'valley-of-flowers',
       title: 'Valley of Flowers & Hemkund',
-      subtitle: 'UNESCO alpine meadows bursting with 500+ Himalayan wildflowers',
+      subtitle: '6-Day UNESCO Trek: ऋषिकेश — जोशीमठ — घांघरिया — फूलों की घाटी — हेमकुंड (~560 किमी गाड़ी | ~38 किमी पैदल ट्रेक)',
       region: 'Chamoli Garhwal',
       category: 'TREKS',
       durationDays: 6,
       durationNights: 5,
-      startingPriceGbp: 390,
+      startingPriceGbp: 230,
+      startingPriceInr: 24999,
+      roadDistanceKm: '~560 किमी',
+      trekDistanceKm: '~38 किमी',
       rating: 4.9,
       reviewCount: 205,
       maxAltitude: '4,329 m',
@@ -160,40 +177,43 @@
       image: 'images/hero-uttarakhand.jpg',
       featured: false,
       highlights: [
-        'UNESCO Biosphere Trail',
-        'Hemkund Sahib Glacial Lake',
-        'Ghangaria Base Camp',
-        'Badrinath & Mana Village',
+        'UNESCO 38 km Alpine Trek',
+        '500+ Wildflower Species & Brahma Kamal',
+        'Hemkund Sahib Glacial Lake (4,329 m)',
+        'Badrinath & Mana Village Excursion',
       ],
       itinerary: [
-        { day: 1, title: 'Rishikesh to Joshimath', summary: 'Drive beside five sacred confluences along winding Himalayan cliff roads.', stay: 'Joshimath' },
-        { day: 2, title: 'Govindghat to Ghangaria', summary: 'Short drive to Pulna followed by a lush 9 km hike beside Pushpawati stream.', stay: 'Ghangaria' },
-        { day: 3, title: 'Valley of Flowers Day Trek', summary: 'Enter the blooming glacial valley framed by towering snow peaks and rare Brahma Kamal flora.', stay: 'Ghangaria' },
-        { day: 4, title: 'Hemkund Sahib Ascent', summary: 'Steep inspiring climb to the high-altitude emerald tarn surrounded by seven peaks.', stay: 'Ghangaria' },
-        { day: 5, title: 'Return to Badrinath', summary: "Descend to Pulna and drive to Badrinath temple and Mana—India's scenic last village.", stay: 'Badrinath' },
-        { day: 6, title: 'Return to Rishikesh', summary: 'Leisurely mountain descent with photo stops at Karnaprayag.', stay: 'Departure' },
+        { day: 1, title: 'ऋषिकेश से जोशीमठ (गाड़ी से ~255 किमी)', summary: 'अलकनंदा के पंच प्रयाग पार करते हुए जोशीमठ की ओर खूबसूरत पहाड़ी सफर।', stay: 'होटल (जोशीमठ)' },
+        { day: 2, title: 'पुलना से घांघरिया बेस कैंप (गाड़ी ~25 किमी + पैदल ट्रेक 9 किमी)', summary: 'पुलना तक गाड़ी से, फिर पुष्पावती नदी किनारे 9 किमी पैदल चढ़ाई घांघरिया तक।', stay: 'लॉज (घांघरिया)' },
+        { day: 3, title: 'फूलों की घाटी बायोस्फीयर ट्रेक (पैदल ट्रेक 8 किमी)', summary: 'रंग-बिरंगे 500+ हिमाली फूलों की घाटी में 8 किमी पैदल ट्रेक ও ब्रह्माकमल दर्शन।', stay: 'लॉज (घांघरिया)' },
+        { day: 4, title: 'हेमकुंड साहिब व लक्ष्मण लोकपाल (पैदल ट्रेक 12 किमी)', summary: '4,329 मीटर पर स्थित पवित्र हेमकुंड साहिब झील व गुरुद्वारे की 12 किमी पैदल यात्रा।', stay: 'लॉज (घांघरिया)' },
+        { day: 5, title: 'घांघरिया से पुलना व बद्रीनाथ (पैदल ट्रेक 9 किमी + गाड़ी ~35 किमी)', summary: '9 किमी पैदल उतरकर बद्रीनाथ धाम दर्शन व भारत का पहला गाँव माना भ्रमण।', stay: 'होटल (बद्रीनाथ)' },
+        { day: 6, title: 'बद्रीनाथ से ऋषिकेश वापसी (गाड़ी से ~290 किमी)', summary: 'पहाड़ों की खूबसूरत यादों के साथ ऋषिकेश/हरिद्वार ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Certified trek leader & wilderness first-aid kit',
-        'All forest park entry permits',
-        'Mountain lodges with hearty hot meals',
-        'Surface transport from Rishikesh & back',
+        'परिवहन: ऋषिकेश से पुलना व वापसी प्राइवेट पहाड़ी वाहन (~560 किमी)',
+        'आवास: जोशीमठ व बद्रीनाथ होटल + घांघरिया में 3 रात माउंटेन लॉज',
+        'भोजन: ट्रेक के दौरान पौष्टिक गर्म भोजन (नाश्ता, लंच, डिनर)',
+        'परमिट व सुरक्षा: नेशनल पार्क एंट्री परमिट, अनुभवी ट्रेक लीडर व मेडिकल किट',
       ],
       exclusions: [
-        'Mule / porter / backpack offloading',
-        'Personal trekking boots & rain gear',
-        'Emergency evacuation costs',
+        'खच्चर / पोर्टर / पिट्ठू का व्यक्तिगत खर्च',
+        'व्यक्तिगत ट्रेकिंग शूज व रेनकोट',
+        'इमरजेंसी मेडिकल या हेलीकॉप्टर रेस्क्यू',
       ],
     },
     {
       id: 'char-dham-circuit',
       title: 'Complete Char Dham Circuit',
-      subtitle: 'Yamunotri, Gangotri, Kedarnath & Badrinath guided luxury yatra',
+      subtitle: '10-Day Yatra: यमुनोत्री — गंगोत्री — केदारनाथ — बद्रीनाथ (~1,550 किमी गाड़ी | ~44 किमी पैदल ट्रेक)',
       region: 'Garhwal Circuit',
       category: 'SPIRITUAL',
       durationDays: 10,
       durationNights: 9,
-      startingPriceGbp: 695,
+      startingPriceGbp: 460,
+      startingPriceInr: 49999,
+      roadDistanceKm: '~1,550 किमी',
+      trekDistanceKm: '~44 किमी',
       rating: 4.9,
       reviewCount: 289,
       maxAltitude: '3,583 m',
@@ -202,44 +222,47 @@
       image: 'images/kedarnath-valley.jpg',
       featured: false,
       highlights: [
-        'All 4 Sacred Shrines',
-        'Harsil Apple Valley',
-        'Mana Village & Vasudhara',
-        'Dedicated Yatra Coordinator',
+        'All 4 Sacred Himalayan Shrines',
+        '44 km Total Foot Trek (Yamunotri + Kedarnath)',
+        'Harsil Apple Valley & Mana Village',
+        'Complete Biometric Yatra Assistance',
       ],
       itinerary: [
-        { day: 1, title: 'Haridwar to Barkot', summary: 'Drive via Mussoorie hills and Kempty valley to serene Barkot.', stay: 'Barkot' },
-        { day: 2, title: 'Yamunotri Shrine', summary: 'Trek from Janki Chatti to sacred thermal springs and Yamuna temple.', stay: 'Barkot' },
-        { day: 3, title: 'Barkot to Uttarkashi', summary: 'Cross peaceful cedar valleys and visit Vishwanath temple.', stay: 'Uttarkashi' },
-        { day: 4, title: 'Gangotri & Harsil Valley', summary: 'Follow the Bhagirathi gorge past wooden bridges to Gangotri glacier shrine.', stay: 'Uttarkashi' },
-        { day: 5, title: 'Uttarkashi to Guptkashi', summary: 'Scenic ridge drive passing Tehri Lake viewpoints.', stay: 'Guptkashi' },
-        { day: 6, title: 'Kedarnath Jyotirlinga', summary: 'Trek or heli-shuttle to the high stone temple beneath Kedar Dome.', stay: 'Kedarnath' },
-        { day: 7, title: 'Descent to Rudraprayag', summary: 'Morning darshan and smooth descent to the confluence town.', stay: 'Rudraprayag' },
-        { day: 8, title: 'Badrinath Darshan', summary: 'Cross Joshimath to seek blessings at Badrinath Dham.', stay: 'Badrinath' },
-        { day: 9, title: 'Mana & Return Foothills', summary: 'Morning visit to Saraswati river origin before driving toward Srinagar.', stay: 'Srinagar' },
-        { day: 10, title: 'Haridwar Drop-Off', summary: 'Final blessings at Rishikesh Ram Jhula and return transfer.', stay: 'Departure' },
+        { day: 1, title: 'हरिद्वार से बड़कोट (गाड़ी से ~210 किमी)', summary: 'मसूरी व केंपटी फॉल मार्ग होते हुए यमुना घाटी बड़कोट आगमन।', stay: 'होटल (बड़कोट)' },
+        { day: 2, title: 'जानकीचट्टी से यमुनोत्री धाम ट्रेक (गाड़ी ~45 किमी + पैदल ट्रेक 12 किमी)', summary: 'सूर्य कुंड में स्नान, यमुनोत्री मंदिर दर्शन व बड़कोट वापसी।', stay: 'होटल (बड़कोट)' },
+        { day: 3, title: 'बड़कोट से उत्तरकाशी (गाड़ी से ~100 किमी)', summary: 'देवदार जंगलों से होते हुए काशी विश्वनाथ मंदिर उत्तरकाशी आगमन।', stay: 'होटल (उत्तरकाशी)' },
+        { day: 4, title: 'उत्तरकाशी से गंगोत्री धाम व हर्षिल (गाड़ी से ~200 किमी)', summary: 'भागीरथी नदी किनारे सेब घाटी हर्षिल होते हुए गंगोत्री मंदिर दर्शन।', stay: 'होटल (उत्तरकाशी)' },
+        { day: 5, title: 'उत्तरकाशी से गुप्तकाशी (गाड़ी से ~220 किमी)', summary: 'टिहरी झील के विहंगम दृश्य देखते हुए मंदाकिनी घाटी गुप्तकाशी आगमन।', stay: 'होटल (गुप्तकाशी)' },
+        { day: 6, title: 'गौरीकुंड से केदारनाथ धाम ट्रेक (गाड़ी ~30 किमी + पैदल ट्रेक 16 किमी)', summary: 'पवित्र 16 किमी पैदल चढ़ाई कर केदारनाथ ज्योतिर्लिंग दर्शन व संध्या आरती।', stay: 'होटल / टेंट (केदारनाथ)' },
+        { day: 7, title: 'केदारनाथ से उतरकर रुद्रप्रयाग (पैदल ट्रेक 16 किमी + गाड़ी ~70 किमी)', summary: '16 किमी पैदल उतरकर रुद्रप्रयाग संगम नगर की ओर प्रस्थान।', stay: 'होटल (रुद्रप्रयाग)' },
+        { day: 8, title: 'रुद्रप्रयाग से बद्रीनाथ धाम (गाड़ी से ~160 किमी)', summary: 'जोशीमठ पार करते हुए तप्त कुंड स्नान व बद्रीनाथ जी के संध्या दर्शन।', stay: 'होटल (बद्रीनाथ)' },
+        { day: 9, title: 'माना गाँव व श्रीनगर गढ़वाल (गाड़ी से ~190 किमी)', summary: 'भारत के प्रथम गाँव माना, व्यास गुफा, सरस्वती उद्गम होते हुए श्रीनगर गढ़वाल।', stay: 'होटल (श्रीनगर)' },
+        { day: 10, title: 'ऋषिकेश होते हुए हरिद्वार ड्रॉप (गाड़ी से ~125 किमी)', summary: 'देवप्रयाग व ऋषिकेश राम झूला होते हुए हरिद्वार सकुशल ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Dedicated private SUV / Tempo Traveller',
-        'Clean vetted hotels with breakfast & dinner',
-        'All tolls, state taxes & driver allowances',
-        'Complete Uttarakhand Char Dham registration',
+        'परिवहन: समर्पित प्राइवेट SUV / टेम्पो ट्रैवलर 10 दिनों हेतु (~1,550 किमी)',
+        'आवास: 9 रात होटल/रिसॉर्ट स्टे नाश्ता व रात के भोजन सहित',
+        'टोल, पार्किंग, स्टेट टैक्स व ड्राइवर का सम्पूर्ण भत्ता',
+        'उत्तराखंड चारधाम बायोमेट्रिक पंजीकरण व यात्रा सहायता',
       ],
       exclusions: [
-        'Helicopter tickets & pony charges',
-        'VIP darshan receipts & personal tips',
-        'Lunches en route',
+        'हेलीकॉप्टर व पालकी/घोड़ा शुल्क',
+        'वीआईपी दर्शन पर्ची व दोपहर का भोजन',
+        'व्यक्तिगत खर्च व दान',
       ],
     },
     {
       id: 'jim-corbett-safari',
       title: 'Jim Corbett Tiger Safari',
-      subtitle: 'Open-gypsy dawn safaris across golden grasslands & riverbeds',
+      subtitle: '3-Day Safari: रामनगर — बिजरानी/झिरना — गर्जिया (~140 किमी रोड | 60 किमी 4x4 जिप्सी + 5 किमी पैदल वॉक)',
       region: 'Terai Wilderness',
       category: 'WILDLIFE',
       durationDays: 3,
       durationNights: 2,
-      startingPriceGbp: 235,
+      startingPriceGbp: 149,
+      startingPriceInr: 15999,
+      roadDistanceKm: '~140 किमी',
+      trekDistanceKm: '60 किमी जिप्सी + 5 किमी पैदल वॉक',
       rating: 4.7,
       reviewCount: 194,
       maxAltitude: '400 m',
@@ -248,37 +271,40 @@
       image: 'images/hero-uttarakhand.jpg',
       featured: false,
       highlights: [
-        '2 Private Gypsy Safaris',
-        'Kosi River Nature Walk',
-        'Garjiya Devi Temple',
-        'Luxury Jungle Resort',
+        '2 Private 4x4 Gypsy Tiger Safaris',
+        'Bijrani / Jhirna Wilderness Zones',
+        'Kosi River Guided Nature Walk',
+        'Garjiya Devi Iconic Rock Temple',
       ],
       itinerary: [
-        { day: 1, title: 'Ramnagar Jungle Resort', summary: 'Arrive by afternoon, unwind by the pool beneath sal forests, and join a guided birding walk.', stay: 'Corbett' },
-        { day: 2, title: 'Dawn & Dusk Gypsy Safaris', summary: 'Track Bengal tigers, Asiatic elephants, and gharials through Bijrani or Jhirna buffer zones.', stay: 'Corbett' },
-        { day: 3, title: 'Garjiya Shrine & Departure', summary: 'Visit the iconic rock temple rising from Kosi river before heading back to Ramnagar or Delhi.', stay: 'Departure' },
+        { day: 1, title: 'रामनगर आगमन व कोसी रिवर वॉक (गाड़ी से ~25 किमी + पैदल ~3 किमी)', summary: 'जंगल रिसॉर्ट चेक-इन, साल के वनों में पक्षी दर्शन व कोसी नदी किनारे पैदल भ्रमण।', stay: 'रिसॉर्ट (कॉर्बेट)' },
+        { day: 2, title: 'बिजरानी / झिरना ओपन-जिप्सी सफारी (4x4 जिप्सी ट्रैक 60 किमी)', summary: 'प्रातःकालीन व सांझ की खुली 4x4 जिप्सी में बंगाल टाइगर व हाथी सफारी।', stay: 'रिसॉर्ट (कॉर्बेट)' },
+        { day: 3, title: 'गर्जिया देवी मंदिर व रामनगर ड्रॉप (गाड़ी से ~35 किमी + पैदल ~2 किमी)', summary: 'कोसी नदी के विशाल शिलाखंड पर स्थित गर्जिया देवी मंदिर दर्शन व विदाई।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Two private 4x4 open-gypsy zone permits',
-        'Experienced naturalist guide',
-        '2 nights resort stay with all meals',
-        'Pickup & drop-off at Ramnagar station',
+        '2 प्राइवेट 4x4 ओपन-जिप्सी जोन सफारी व फॉरेस्ट परमिट',
+        'प्रमाणित कॉर्बेट नेचुरलिस्ट गाइड',
+        'जंगल रिसॉर्ट 2 रात स्टे समस्त भोजन (नाश्ता, लंच, डिनर) सहित',
+        'रामनगर रेलवे स्टेशन से पिकअप व ड्रॉप',
       ],
       exclusions: [
-        'Foreign national camera surcharge if applicable',
-        'Extra safari zones',
-        'Personal beverages & tips',
+        'विदेशी नागरिकों का अतिरिक्त कैमरा शुल्क',
+        'अतिरिक्त सफारी राउंड्स',
+        'व्यक्तिगत बेवरेजेस व टिप्स',
       ],
     },
     {
       id: 'mussoorie-landour',
       title: 'Mussoorie & Landour Retreat',
-      subtitle: 'Deodar forest walks, colonial bakeries & panoramic Doon sunsets',
+      subtitle: '3-Day Queen of Hills: देहरादून — मसूरी — लंढौर — क्लाउड्स एंड (~110 किमी गाड़ी | ~8 किमी पैदल वॉक)',
       region: 'Queen of Hills',
       category: 'LAKES_HILLS',
       durationDays: 3,
       durationNights: 2,
-      startingPriceGbp: 215,
+      startingPriceGbp: 139,
+      startingPriceInr: 14999,
+      roadDistanceKm: '~110 किमी',
+      trekDistanceKm: '~8 किमी',
       rating: 4.8,
       reviewCount: 276,
       maxAltitude: '2,276 m',
@@ -287,37 +313,40 @@
       image: 'images/nainital-lake.jpg',
       featured: false,
       highlights: [
-        'Landour Bakehouse Trail',
-        'Lal Tibba Peak Views',
-        'Kempty & Bhatta Falls',
-        "Cloud's End Forest Walk",
+        'Landour Bakehouse & Char Dukan Trail',
+        'Lal Tibba 360° Himalayan View',
+        'Cloud\'s End Forest Walk',
+        'Kempty Falls & Mall Road Stroll',
       ],
       itinerary: [
-        { day: 1, title: 'Dehradun to Mussoorie', summary: 'Wind up the foothills past shimmering Doon views and stroll the lively Mall Road.', stay: 'Mussoorie' },
-        { day: 2, title: "Landour Loop & Cloud's End", summary: "Morning heritage walk past Char Dukan and Sister's Bazaar, ending at a quiet golden sunset ridge.", stay: 'Mussoorie' },
-        { day: 3, title: 'Company Garden & Departure', summary: 'Relaxed mountain breakfast and scenic drop-off at Dehradun airport or railway station.', stay: 'Departure' },
+        { day: 1, title: 'देहरादून से मसूरी (गाड़ी से ~35 किमी + पैदल ~2 किमी)', summary: 'दून घाटी के नजारों के बीच मसूरी चढ़ाई, माल रोड की सैर व सूर्यास्त।', stay: 'होटल (मसूरी)' },
+        { day: 2, title: 'लंढौर हेरिटेज वॉक व क्लाउड्स एंड (गाड़ी ~25 किमी + पैदल ~5 किमी)', summary: 'चार दुकान, सिस्टर्स बाजार, लाल टिब्बा व्यू एवं देवदार के घने जंगलों में पैदल ट्रेक।', stay: 'होटल (मसूरी)' },
+        { day: 3, title: 'कंपनी गार्डन व देहरादून ड्रॉप (गाड़ी से ~45 किमी + पैदल ~1 किमी)', summary: 'झरनों व सुंदर बागों का भ्रमण, फिर देहरादून एयरपोर्ट/स्टेशन ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Boutique hilltop stay with valley views',
-        'Daily breakfast',
-        'Private cab throughout the trip',
-        'Guided Landour heritage walk map',
+        'हिलटॉप बुटीक होटल 2 रात स्टे नाश्ते सहित',
+        'देहरादून से पिकअप, समस्त साइटसीइंग व ड्रॉप प्राइवेट कैब',
+        'लंढौर हेरिटेज वॉक व व्यूप्वाइंट्स भ्रमण',
+        'टोल, पार्किंग व ड्राइवर का भत्ता',
       ],
       exclusions: [
-        'Meals at Landour cafes',
-        'Cable car tickets',
-        'Train / airfare to Dehradun',
+        'लंढौर कैफे में खान-पान',
+        'केबल कार / रोपवे टिकट',
+        'देहरादून तक ट्रेन या हवाई किराया',
       ],
     },
     {
       id: 'badrinath-yatra',
       title: 'Badrinath Dham Yatra',
-      subtitle: 'Sacred Vishnu darshan, Tapt Kund hot springs & Mana village',
+      subtitle: '4-Day Yatra: हरिद्वार — जोशीमठ — बद्रीनाथ धाम — माना गाँव (~620 किमी गाड़ी | ~6 किमी पैदल वॉक)',
       region: 'Chamoli Garhwal',
       category: 'SPIRITUAL',
       durationDays: 4,
       durationNights: 3,
-      startingPriceGbp: 210,
+      startingPriceGbp: 165,
+      startingPriceInr: 17999,
+      roadDistanceKm: '~620 किमी',
+      trekDistanceKm: '~6 किमी',
       rating: 4.9,
       reviewCount: 462,
       maxAltitude: '3,133 m',
@@ -326,38 +355,41 @@
       image: 'images/kedarnath-valley.jpg',
       featured: true,
       highlights: [
-        'Badrinath Evening Aarti',
+        'Badrinath Temple Evening Aarti',
         'Tapt Kund Geothermal Bath',
-        'Mana Village & Bhim Pul',
-        'Vasudhara Waterfall Walk',
+        'Mana Village, Vyas Gufa & Bhim Pul',
+        'Panch Prayag Confluence Route',
       ],
       itinerary: [
-        { day: 1, title: 'Haridwar to Joshimath', summary: 'Drive along the Alaknanda river passing Devprayag, Rudraprayag & Karnaprayag confluences.', stay: 'Joshimath' },
-        { day: 2, title: 'Badrinath Darshan', summary: 'Morning drive past Vishnuprayag, holy dip in Tapt Kund, and evening darshan at Badrinath temple.', stay: 'Badrinath' },
-        { day: 3, title: 'Mana Village & Vasudhara', summary: "Explore India's scenic last village, Vyas Gufa, Saraswati origin, and optional hike to Vasudhara Falls.", stay: 'Pipalkoti' },
-        { day: 4, title: 'Return to Haridwar', summary: 'Scenic mountain descent through Srinagar valley with drop-off at Haridwar or Rishikesh.', stay: 'Departure' },
+        { day: 1, title: 'हरिद्वार से जोशीमठ (गाड़ी से ~255 किमी)', summary: 'अलकनंदा घाटी के देवप्रयाग, रुद्रप्रयाग व कर्णप्रयाग संगम होते हुए जोशीमठ आगमन।', stay: 'होटल (जोशीमठ)' },
+        { day: 2, title: 'बद्रीनाथ धाम आगमन व संध्या दर्शन (गाड़ी से ~45 किमी)', summary: 'विष्णुप्रयाग दर्शन, तप्त कुंड के गर्म जल में स्नान और बद्री विशाल की आरती।', stay: 'होटल (बद्रीनाथ)' },
+        { day: 3, title: 'माना गाँव, व्यास गुफा व पीपलकोटी (पैदल ~6 किमी + गाड़ी ~75 किमी)', summary: 'भारत का अंतिम गाँव माना, भीम पुल, सरस्वती उद्गम दर्शन एवं पीपलकोटी वापसी।', stay: 'होटल (पीपलकोटी)' },
+        { day: 4, title: 'ऋषिकेश होते हुए हरिद्वार ड्रॉप (गाड़ी से ~245 किमी)', summary: 'श्रीनगर व ऋषिकेश होते हुए हरिद्वार / देहरादून सुरक्षित ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Private mountain cab with experienced hill driver',
-        'Clean vetted hotels with breakfast & dinner',
-        'Uttarakhand Yatra registration assistance',
-        'All tolls, parking & state taxes',
+        'प्राइवेट पहाड़ी कैब व अनुभवी हिल ड्राइवर (~620 किमी)',
+        'स्वच्छ होटल 3 रात स्टे नाश्ता व रात के भोजन सहित',
+        'उत्तराखंड चारधाम यात्रा रजिस्ट्रेशन सहायता',
+        'सभी रोड टोल, पार्किंग व राज्य टैक्स',
       ],
       exclusions: [
-        'VIP darshan receipts & temple offerings',
-        'Lunches & personal snacks',
-        'Travel or medical insurance',
+        'वीआईपी दर्शन रसीद व मंदिर दान',
+        'दोपहर का भोजन व स्नैक्स',
+        'यात्रा व मेडिकल बीमा',
       ],
     },
     {
       id: 'kalpeshwar-mahadev',
       title: 'Kalpeshwar Mahadev Yatra',
-      subtitle: 'The only Panch Kedar temple open year-round in lush Urgam Valley',
+      subtitle: '3-Day Panch Kedar: ऋषिकेश — हेलंग — उर्गम घाटी — कल्पेश्वर (~510 किमी गाड़ी | ~4 किमी पैदल ट्रेक)',
       region: 'Urgam Valley, Chamoli',
       category: 'SPIRITUAL',
       durationDays: 3,
       durationNights: 2,
-      startingPriceGbp: 135,
+      startingPriceGbp: 110,
+      startingPriceInr: 11999,
+      roadDistanceKm: '~510 किमी',
+      trekDistanceKm: '~4 किमी',
       rating: 4.9,
       reviewCount: 178,
       maxAltitude: '2,200 m',
@@ -366,79 +398,87 @@
       image: 'images/hero-uttarakhand.jpg',
       featured: false,
       highlights: [
-        'Fifth Panch Kedar Shrine',
-        'Urgam Valley Apple Terraces',
-        'Helang & Kalpganga Gorge',
-        'Peaceful Village Homestays',
+        '5th Panch Kedar Open Year-Round',
+        '4 km Gentle Walking Trek in Cedar Groves',
+        'Urgam Valley Terraced Apple Orchards',
+        'Authentic Homestay Hospitality',
       ],
       itinerary: [
-        { day: 1, title: 'Rishikesh to Helang / Urgam', summary: 'Follow the Alaknanda gorge past Devprayag and Karnaprayag into the quiet terraced Urgam Valley.', stay: 'Urgam' },
-        { day: 2, title: 'Kalpeshwar Cave Temple', summary: "Gentle walk through pine groves and wheat fields to seek blessings at Shiva's matted-hair cave shrine.", stay: 'Joshimath' },
-        { day: 3, title: 'Narsingh Temple & Return', summary: "Morning visit to Joshimath's ancient Narsingh temple before driving back to Rishikesh or Haridwar.", stay: 'Departure' },
+        { day: 1, title: 'ऋषिकेश से उर्गम घाटी (गाड़ी से ~245 किमी)', summary: 'अलकनंदा संगमों को पार कर हेलंग से हरी-भरी शांत उर्गम घाटी में प्रवेश।', stay: 'होमस्टे (उर्गम)' },
+        { day: 2, title: 'कल्पेश्वर गुफा मंदिर ट्रेक (पैदल ट्रेक 4 किमी + गाड़ी ~25 किमी)', summary: 'सेब के बागानों से 4 किमी पैदल चलकर भगवान शिव की जटाओं के कल्पेश्वर मंदिर दर्शन।', stay: 'होटल (जोशीमठ)' },
+        { day: 3, title: 'नरसिंह मंदिर व ऋषिकेश ड्रॉप (गाड़ी से ~240 किमी)', summary: 'जोशीमठ के प्राचीन नरसिंह मंदिर दर्शन और ऋषिकेश/हरिद्वार सकुशल ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Private hill vehicle & local driver',
-        'Cozy Urgam / Joshimath stays with breakfast & dinner',
-        'Local temple guide & route support',
-        'All tolls & driver allowances',
+        'प्राइवेट पहाड़ी वाहन व स्थानीय चालक (~510 किमी)',
+        'उर्गम घाटी होमस्टे व जोशीमठ होटल स्टे भोजन सहित',
+        'स्थानीय मंदिर गाइड व रूट सहायता',
+        'सभी टोल, टैक्स व ड्राइवर का खर्च',
       ],
       exclusions: [
-        'Personal lunches & warm clothing',
-        'Temple donations & offerings',
-        'Personal travel insurance',
+        'व्यक्तिगत दोपहर का भोजन',
+        'मंदिर दान व चढ़ावा',
+        'व्यक्तिगत यात्रा बीमा',
       ],
     },
     {
       id: 'satopanth-swargarohini',
       title: 'Satopanth & Swargarohini Trek',
-      subtitle: 'Mythic high-altitude triangular glacial lake beneath Chaukhamba peaks',
-      region: 'Mana & Badrinath',
+      subtitle: '8-Day Route: हरिद्वार — बद्रीनाथ — लक्ष्मीवन — चक्रतीर्थ — सतोपंथ — स्वर्गारोहिणी (~630 किमी गाड़ी | 48 किमी पैदल ट्रेक)',
+      region: 'Haridwar · Badrinath · Mana',
       category: 'TREKS',
-      durationDays: 6,
-      durationNights: 5,
-      startingPriceGbp: 320,
+      durationDays: 8,
+      durationNights: 7,
+      startingPriceGbp: 139,
+      startingPriceInr: 14999,
+      roadDistanceKm: '~630 किमी',
+      trekDistanceKm: '48 किमी',
       rating: 4.9,
-      reviewCount: 164,
+      reviewCount: 198,
       maxAltitude: '4,600 m',
       bestSeason: 'Jun – Sep',
-      groupSize: '4 – 10 guests',
+      groupSize: '4 – 12 guests',
       image: 'images/kedarnath-valley.jpg',
       featured: true,
       highlights: [
-        'Satopanth Emerald Lake',
-        'Swargarohini Glacier Views',
-        'Chakratirtha Alpine Camp',
-        'Vasudhara & Laxmi Van',
+        '48 km High-Altitude Trek on Foot',
+        'Satopanth Emerald Lake (4,600 m)',
+        'Swargarohini, Surya & Chandra Kund',
+        'Laxmivan & Chakratirtha Alpine Camps',
       ],
       itinerary: [
-        { day: 1, title: 'Rishikesh to Badrinath', summary: 'Scenic mountain transfer via Joshimath to acclimatize at Badrinath town.', stay: 'Badrinath' },
-        { day: 2, title: 'Mana to Laxmi Van', summary: 'Cross Bhim Pul and trek past Vasudhara Falls into serene birch forests at Laxmi Van.', stay: 'Laxmi Van' },
-        { day: 3, title: 'Laxmi Van to Chakratirtha', summary: 'Traverse Sahasradhara cascades and moraine ridges to the amphitheater camp of Chakratirtha.', stay: 'Chakratirtha' },
-        { day: 4, title: 'Satopanth Lake Summit', summary: 'Early climb to sacred triangular Satopanth Tal framed by Chaukhamba, Neelkanth & Swargarohini; return to Chakratirtha.', stay: 'Chakratirtha' },
-        { day: 5, title: 'Descent to Badrinath', summary: 'Descend along Alaknanda glacial valley back to Mana village and warm hotel stay at Badrinath.', stay: 'Badrinath' },
-        { day: 6, title: 'Return to Rishikesh', summary: 'Leisurely return drive to Rishikesh / Haridwar with valley viewpoint stops.', stay: 'Departure' },
+        { day: 1, title: 'हरिद्वार से बद्रीनाथ (गाड़ी से ~315 किमी)', summary: 'हरिद्वार से पिकअप और बद्रीनाथ के लिए प्रस्थान। संध्या मंदिर दर्शन व आराम।', stay: 'होटल (बद्रीनाथ)' },
+        { day: 2, title: 'बद्रीनाथ से लक्ष्मीवन (पैदल ट्रेक 8 किमी)', summary: 'बद्रीनाथ से माना गाँव व वसुधारा जलप्रपात होते हुए लक्ष्मीवन।', stay: 'टेंट स्टे (लक्ष्मीवन)' },
+        { day: 3, title: 'लक्ष्मीवन से चक्रतीर्थ (पैदल ट्रेक 7.5 किमी)', summary: 'लक्ष्मीवन से ग्लेशियर मोरेन मार्ग द्वारा चक्रतीर्थ।', stay: 'टेंट स्टे (चक्रतीर्थ)' },
+        { day: 4, title: 'चक्रतीर्थ से पवित्र सतोपंथ झील (पैदल ट्रेक 5.5 किमी)', summary: 'चक्रतीर्थ से पवित्र सतोपंथ झील (4,600 मीटर) कैंप।', stay: 'टेंट स्टे (सतोपंथ)' },
+        { day: 5, title: 'सतोपंथ से स्वर्गारोहिणी व वापसी (पैदल ट्रेक 6 किमी)', summary: 'सतोपंथ से स्वर्गारोहिणी (सूर्य कुंड, चंद्र कुंड) एवं वापसी सतोपंथ।', stay: 'टेंट स्टे (सतोपंथ)' },
+        { day: 6, title: 'सतोपंथ से लक्ष्मीवन वापसी (पैदल ट्रेक 13 किमी)', summary: 'सतोपंथ से चक्रतीर्थ होते हुए लक्ष्मीवन वापसी।', stay: 'टेंट स्टे (लक्ष्मीवन)' },
+        { day: 7, title: 'लक्ष्मीवन से बद्रीनाथ (पैदल ट्रेक 8 किमी)', summary: 'लक्ष्मीवन से माना गाँव होते हुए बद्रीनाथ वापसी।', stay: 'होटल (बद्रीनाथ)' },
+        { day: 8, title: 'बद्रीनाथ से हरिद्वार ड्रॉप (गाड़ी से ~315 किमी)', summary: 'बद्रीनाथ से ऋषिकेश होते हुए हरिद्वार ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Certified high-altitude trek leader & kitchen team',
-        'Alpine tents, sleeping bags & safety oximeter',
-        'All forest permits & hot nutritious meals on trek',
-        'Surface transport from Rishikesh & back',
+        'परिवहन: हरिद्वार-बद्रीनाथ-हरिद्वार प्राइवेट टैक्सी (~630 किमी)',
+        'आवास: बद्रीनाथ में 2 रात होटल + ट्रेक के 5 रात 4-सीजन टेंट, स्लीपिंग बैग व मैट्रेस',
+        'भोजन व टीम: ट्रेक पर नाश्ता, लंच व डिनर; अनुभवी गाइड, कुक व पोर्टर/खच्चर सपोर्ट',
+        'परमिट व सुरक्षा: वन/प्रशासनिक परमिट, फर्स्ट-एड किट, ऑक्सीमीटर व आपातकालीन ऑक्सीजन',
       ],
       exclusions: [
-        'Porter / mule for personal backpack',
-        'Personal trekking boots & down jacket',
-        'Emergency evacuation or helicopter costs',
+        'सीजनल रेंज: ₹14,499 – ₹17,999/व्यक्ति (₹14,999 मानक दर)',
+        'शारीरिक फिटनेस व स्टेमिना अनिवार्य',
+        'थर्मल इनर, वाटरप्रूफ जैकेट, ट्रेकिंग जूते व दस्ताने आवश्यक',
       ],
     },
     {
       id: 'bhavishya-badri',
       title: 'Bhavishya Badri Yatra',
-      subtitle: 'Sacred Panch Badri sanctuary above Tapovan overlooking Nanda Devi',
+      subtitle: '3-Day Panch Badri: हरिद्वार — जोशीमठ — तपोवन — भविष्य बद्री (~540 किमी गाड़ी | ~6 किमी पैदल ट्रेक)',
       region: 'Subhain, Joshimath',
       category: 'SPIRITUAL',
       durationDays: 3,
       durationNights: 2,
-      startingPriceGbp: 145,
+      startingPriceGbp: 120,
+      startingPriceInr: 12999,
+      roadDistanceKm: '~540 किमी',
+      trekDistanceKm: '~6 किमी',
       rating: 4.8,
       reviewCount: 139,
       maxAltitude: '2,744 m',
@@ -447,37 +487,40 @@
       image: 'images/hero-uttarakhand.jpg',
       featured: false,
       highlights: [
-        'Future Badrinath Shrine',
-        'Tapovan Hot Water Springs',
-        'Dhauli Ganga Valley Views',
-        'Subhain Cedar Forest Walk',
+        'Future Badrinath Sanctuary',
+        '6 km Cedar Forest Foot Trek',
+        'Tapovan Geothermal Springs',
+        'Dhauli Ganga Valley & Nanda Devi Views',
       ],
       itinerary: [
-        { day: 1, title: 'Haridwar to Joshimath', summary: 'Drive beside the Alaknanda past Panch Prayag towns to Joshimath ridge.', stay: 'Joshimath' },
-        { day: 2, title: 'Tapovan & Bhavishya Badri', summary: 'Morning drive to Saldhar followed by a peaceful 3 km forested trek to Bhavishya Badri shrine & Tapovan springs.', stay: 'Joshimath' },
-        { day: 3, title: 'Auli Viewpoint & Return', summary: 'Optional quick morning view of Nanda Devi peak before returning to Rishikesh or Haridwar.', stay: 'Departure' },
+        { day: 1, title: 'हरिद्वार से जोशीमठ (गाड़ी से ~255 किमी)', summary: 'पंच प्रयागों के मनोरम दृश्यों के साथ धौलीगंगा घाटी के पास जोशीमठ आगमन।', stay: 'होटल (जोशीमठ)' },
+        { day: 2, title: 'सलधार से भविष्य बद्री ट्रेक (गाड़ी ~30 किमी + पैदल ट्रेक 6 किमी)', summary: 'तपोवन गर्म कुंड दर्शन, फिर सुभैन के देवदार जंगलों में 6 किमी पैदल ट्रेक द्वारा भविष्य बद्री।', stay: 'होटल (जोशीमठ)' },
+        { day: 3, title: 'औली व्यू व ऋषिकेश ड्रॉप (गाड़ी से ~255 किमी)', summary: 'नंदा देवी पर्वत के दर्शन और ऋषिकेश/हरिद्वार सकुशल ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Private hill cab & experienced local driver',
-        '2 nights stay with breakfast & dinner',
-        'Guided temple walk in Subhain forest',
-        'All road tolls & state taxes',
+        'प्राइवेट पहाड़ी कैब व स्थानीय अनुभवी ड्राइवर (~540 किमी)',
+        '2 रात होटल स्टे नाश्ता व रात के भोजन सहित',
+        'सुभैन देवदार वन ट्रेक गाइड सहायता',
+        'सभी रोड टोल, पार्किंग व राज्य टैक्स',
       ],
       exclusions: [
-        'Auli ropeway / chairlift tickets',
-        'Lunches & personal refreshments',
-        'Travel insurance & temple donations',
+        'औली रोपवे / चेयरलिफ्ट टिकट',
+        'दोपहर का भोजन व रिफ्रेशमेंट्स',
+        'व्यक्तिगत यात्रा बीमा व मंदिर दान',
       ],
     },
     {
       id: 'tungnath-chandrashila',
       title: 'Tungnath & Chandrashila Yatra',
-      subtitle: "World's highest Shiva temple & 360° Himalayan sunrise summit",
+      subtitle: '3-Day Summit Trek: ऋषिकेश — चोपता — तुंगनाथ — चंद्रशिला — देवरियाताल (~420 किमी गाड़ी | ~11 किमी पैदल ट्रेक)',
       region: 'Chopta, Rudraprayag',
       category: 'TREKS',
       durationDays: 3,
       durationNights: 2,
-      startingPriceGbp: 130,
+      startingPriceGbp: 105,
+      startingPriceInr: 11499,
+      roadDistanceKm: '~420 किमी',
+      trekDistanceKm: '~11 किमी',
       rating: 4.9,
       reviewCount: 384,
       maxAltitude: '4,000 m',
@@ -486,37 +529,40 @@
       image: 'images/hero-uttarakhand.jpg',
       featured: false,
       highlights: [
-        'Highest Shiva Temple (3,680 m)',
-        'Chandrashila Sunrise Summit',
-        'Chopta Bugyal Meadows',
-        'Deoriatal Mirror Lake',
+        'World\'s Highest Shiva Temple (3,680 m)',
+        '11 km Total Trek (Tungnath, Chandrashila, Deoriatal)',
+        '360° Himalayan Sunrise Summit (4,000 m)',
+        'Chopta Bugyal Alpine Meadows',
       ],
       itinerary: [
-        { day: 1, title: 'Rishikesh to Chopta', summary: "Drive through Devprayag & Ukhimath to the pine meadows of Chopta ('Mini Switzerland').", stay: 'Chopta' },
-        { day: 2, title: 'Tungnath & Chandrashila', summary: 'Pre-dawn hike to Tungnath temple and Chandrashila peak for breathtaking Nanda Devi & Chaukhamba views.', stay: 'Sari' },
-        { day: 3, title: 'Deoriatal Lake & Return', summary: 'Short morning hike to emerald Deoriatal reflecting Chaukhamba peaks before returning to Rishikesh.', stay: 'Departure' },
+        { day: 1, title: 'ऋषिकेश से चोपता बुग्याल (गाड़ी से ~200 किमी)', summary: 'देवप्रयाग व ऊखीमठ होते हुए \'मिनी स्विट्जरलैंड\' चोपता के हरे-भरे घास के मैदानों में आगमन।', stay: 'कैंप (चोपता)' },
+        { day: 2, title: 'तुंगनाथ व चंद्रशिला पीक ट्रेक (पैदल ट्रेक 7 किमी + गाड़ी ~25 किमी)', summary: 'विश्व के सबसे ऊंचे शिव मंदिर (3,680 मी) व चंद्रशिला (4,000 मी) शिखर तक 7 किमी पैदल चढ़ाई।', stay: 'होमस्टे (सारी)' },
+        { day: 3, title: 'देवरियाताल ट्रेक व ऋषिकेश वापसी (पैदल ट्रेक 4 किमी + गाड़ी ~195 किमी)', summary: 'चौखंबा प्रतिबिंब वाली देवरियाताल झील तक 4 किमी पैदल ट्रेक व ऋषिकेश ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Private vehicle & hill driver from Rishikesh',
-        'Cozy Swiss camps / guesthouses with meals',
-        'Local trek guide & forest entry permits',
-        'Morning tea & sunrise summit coordination',
+        'ऋषिकेश से चोपता व सारी राउंड-ट्रिप प्राइवेट वाहन (~420 किमी)',
+        'चोपता स्विस कैंप व सारी विलेज होमस्टे भोजन सहित',
+        'स्थानीय अनुभवी ट्रेक गाइड व वन परमिट',
+        'प्रातः चाय व सूर्योदय समिट कॉर्डिनेशन',
       ],
       exclusions: [
-        'Personal trekking poles & winter jackets',
-        'Midday snacks & mineral water',
-        'Mule / porter charges',
+        'व्यक्तिगत ट्रेकिंग पोल व गर्म कपड़े',
+        'दोपहर का भोजन व मिनरल वाटर',
+        'खच्चर / पोर्टर शुल्क',
       ],
     },
     {
       id: 'panch-kedar-circuit',
       title: 'Panch Kedar Sacred Circuit',
-      subtitle: 'All 5 sacred Shiva shrines: Kedarnath, Madhyamaheshwar, Tungnath, Rudranath & Kalpeshwar',
+      subtitle: '12-Day Maha Parikrama: केदारनाथ — मदमहेश्वर — तुंगनाथ — रुद्रनाथ — कल्पेश्वर (~980 किमी गाड़ी | ~82 किमी पैदल ट्रेक)',
       region: 'Garhwal Himalayas',
       category: 'SPIRITUAL',
       durationDays: 12,
       durationNights: 11,
-      startingPriceGbp: 680,
+      startingPriceGbp: 450,
+      startingPriceInr: 48999,
+      roadDistanceKm: '~980 किमी',
+      trekDistanceKm: '~82 किमी',
       rating: 4.9,
       reviewCount: 152,
       maxAltitude: '3,689 m',
@@ -525,46 +571,49 @@
       image: 'images/kedarnath-valley.jpg',
       featured: false,
       highlights: [
-        'Complete 5 Kedar Pilgrimage',
-        'Rudranath Alpine Meadows',
-        'Madhyamaheshwar Chaukhamba',
-        'Expert Mountain Trek Captain',
+        'Complete 5 Shiva Shrines Pilgrimage',
+        '82 km High-Altitude Trekking on Foot',
+        'Rudranath Alpine Bugyal & Panar',
+        'Expert Garhwal Mountain Trek Captain',
       ],
       itinerary: [
-        { day: 1, title: 'Haridwar to Guptkashi', summary: 'Scenic Garhwal valley drive along the Mandakini river.', stay: 'Guptkashi' },
-        { day: 2, title: 'Kedarnath Jyotirlinga', summary: 'Trek or heli-shuttle from Gaurikund to Kedarnath temple.', stay: 'Kedarnath' },
-        { day: 3, title: 'Descent to Ransi', summary: 'Morning darshan and drive toward Ransi base village.', stay: 'Ransi' },
-        { day: 4, title: 'Madhyamaheshwar Trek', summary: 'Hike via Gaundhar through lush valleys to Madhyamaheshwar.', stay: 'Madhyamaheshwar' },
-        { day: 5, title: 'Return to Chopta', summary: 'Descend to Ransi and transfer to Chopta bugyal.', stay: 'Chopta' },
-        { day: 6, title: 'Tungnath & Mandal', summary: "Darshan at world's highest Shiva temple and drive to Mandal.", stay: 'Mandal' },
-        { day: 7, title: 'Anusuya Devi to Panar', summary: 'Steep scenic climb past meadows toward Panar Bugyal.', stay: 'Panar' },
-        { day: 8, title: 'Rudranath Darshan', summary: "Seek blessings at Shiva's face shrine; descend to Dumak/Sagar.", stay: 'Sagar' },
-        { day: 9, title: 'Transfer to Urgam Valley', summary: 'Scenic road transfer to Helang and quiet Urgam Valley.', stay: 'Urgam' },
-        { day: 10, title: 'Kalpeshwar Mahadev', summary: 'Fifth and final Kedar shrine darshan amidst cedar groves.', stay: 'Joshimath' },
-        { day: 11, title: 'Joshimath to Rishikesh', summary: 'Leisurely descent along the five sacred confluences.', stay: 'Rishikesh' },
-        { day: 12, title: 'Haridwar Departure', summary: 'Morning Ganga blessings and drop-off at station or airport.', stay: 'Departure' },
+        { day: 1, title: 'हरिद्वार से गुप्तकाशी (गाड़ी से ~205 किमी)', summary: 'मंदाकिनी घाटी के सुरम्य मार्ग से गुप्तकाशी आगमन।', stay: 'होटल (गुप्तकाशी)' },
+        { day: 2, title: 'केदारनाथ ज्योतिर्लिंग ट्रेक (गाड़ी ~30 किमी + पैदल ट्रेक 16 किमी)', summary: 'प्रथम केदार भगवान केदारनाथ धाम की 16 किमी पैदल चढ़ाई।', stay: 'होटल (केदारनाथ)' },
+        { day: 3, title: 'उतरकर रांसी बेस विलेज (पैदल ट्रेक 16 किमी + गाड़ी ~45 किमी)', summary: '16 किमी पैदल उतरकर द्वितीय केदार के बेस गाँव रांसी आगमन।', stay: 'होमस्टे (रांसी)' },
+        { day: 4, title: 'गौंडार होते हुए मदमहेश्वर ट्रेक (पैदल ट्रेक 16 किमी)', summary: 'द्वितीय केदार मदमहेश्वर धाम की 16 किमी सुरम्य पैदल चढ़ाई।', stay: 'टेंट/लॉज (मदमहेश्वर)' },
+        { day: 5, title: 'रांसी वापसी व चोपता ट्रांसफर (पैदल ट्रेक 16 किमी + गाड़ी ~40 किमी)', summary: '16 किमी पैदल उतरकर चोपता बुग्याल के लिए वाहन से प्रस्थान।', stay: 'कैंप (चोपता)' },
+        { day: 6, title: 'तुंगनाथ ट्रेक व मंडल गढ़वाल (पैदल ट्रेक 7 किमी + गाड़ी ~35 किमी)', summary: 'तृतीय केदार तुंगनाथ जी के दर्शन (7 किमी पैदल ट्रेक) व मंडल आगमन।', stay: 'होमस्टे (मंडल)' },
+        { day: 7, title: 'अनुसूया देवी होते हुए पनार बुग्याल (पैदल ट्रेक 12 किमी)', summary: 'चतुर्थ केदार मार्ग पर बुग्यालों में 12 किमी खड़ी चढ़ाई।', stay: 'हट्स (पनार)' },
+        { day: 8, title: 'रुद्रनाथ मुख मंदिर दर्शन व सागर विलेज (पैदल ट्रेक 15 किमी)', summary: 'भगवान शिव के मुखारविंद रुद्रनाथ दर्शन व 15 किमी उतरकर सागर गाँव।', stay: 'होटल (सागर)' },
+        { day: 9, title: 'उर्गम घाटी हेलंग ट्रांसफर (गाड़ी से ~65 किमी)', summary: 'पंचम केदार हेतु शांत देवदार से घिरी उर्गम घाटी आगमन।', stay: 'होमस्टे (उर्गम)' },
+        { day: 10, title: 'कल्पेश्वर महादेव दर्शन (पैदल ट्रेक 4 किमी + गाड़ी ~25 किमी)', summary: 'पंचम केदार कल्पेश्वर महादेव की जटाओं के दर्शन (4 किमी पैदल ट्रेक)।', stay: 'होटल (जोशीमठ)' },
+        { day: 11, title: 'जोशीमठ से ऋषिकेश वापसी (गाड़ी से ~250 किमी)', summary: 'पंच प्रयागों के संगम दर्शन के साथ ऋषिकेश आगमन।', stay: 'होटल (ऋषिकेश)' },
+        { day: 12, title: 'हरिद्वार गंगा दर्शन व विदाई (गाड़ी से ~30 किमी)', summary: 'पवित्र गंगा स्नान व हरिद्वार स्टेशन / एयरपोर्ट ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Experienced Panch Kedar trek leader & guide',
-        'Private mountain SUV throughout the circuit',
-        'Clean village lodges / camps with breakfast & dinner',
-        'All forest permits & registration assistance',
+        'समर्पित प्राइवेट SUV वाहन 12 दिनों के लिए (~980 किमी)',
+        'अनुभवी पंच केदार ट्रेक कैप्टन व गाइड टीम',
+        'साफ-सुथरे विलेज लॉज / कैंप स्टे नाश्ता व रात के भोजन सहित',
+        'सभी वन विभाग परमिट व रजिस्ट्रेशन',
       ],
       exclusions: [
-        'Helicopter, pony & palki charges',
-        'Personal porters for backpacks',
-        'Lunches, snacks & travel insurance',
+        'हेलीकॉप्टर, घोड़ा व पालकी का खर्च',
+        'व्यक्तिगत पिट्ठू / पोर्टर शुल्क',
+        'दोपहर का भोजन व मेडिकल बीमा',
       ],
     },
     {
       id: 'panch-badri-darshan',
       title: 'Panch Badri Darshan Yatra',
-      subtitle: 'Badrinath, Yogdhyan, Bhavishya, Vridha & Adi Badri in one serene journey',
+      subtitle: '6-Day Sacred Circuit: बद्रीनाथ — योगध्यान — भविष्य — वृद्ध — आदि बद्री (~660 किमी गाड़ी | ~8 किमी पैदल वॉक)',
       region: 'Chamoli Garhwal',
       category: 'SPIRITUAL',
       durationDays: 6,
       durationNights: 5,
-      startingPriceGbp: 295,
+      startingPriceGbp: 205,
+      startingPriceInr: 21999,
+      roadDistanceKm: '~660 किमी',
+      trekDistanceKm: '~8 किमी',
       rating: 4.9,
       reviewCount: 128,
       maxAltitude: '3,133 m',
@@ -573,40 +622,43 @@
       image: 'images/kedarnath-valley.jpg',
       featured: false,
       highlights: [
-        'All 5 Sacred Badri Shrines',
+        'All 5 Sacred Badri Temples Covered',
         'Pandukeshwar Yogdhyan Badri',
-        'Ancient Adi Badri Group',
-        'Subhain Bhavishya Badri Walk',
+        'Ancient 16-Temple Adi Badri Complex',
+        'Subhain Forest Walk to Bhavishya Badri',
       ],
       itinerary: [
-        { day: 1, title: 'Haridwar to Karnaprayag', summary: 'Scenic riverside drive via Devprayag and Rudraprayag.', stay: 'Karnaprayag' },
-        { day: 2, title: 'Adi Badri & Vridha Badri', summary: "Visit the ancient 16-temple Adi Badri complex and Animath's Vridha Badri en route to Joshimath.", stay: 'Joshimath' },
-        { day: 3, title: 'Bhavishya Badri Shrine', summary: 'Excursion to Tapovan & gentle trek into Subhain forest to visit Bhavishya Badri.', stay: 'Joshimath' },
-        { day: 4, title: 'Yogdhyan & Badrinath', summary: "Stop at Pandukeshwar's Yogdhyan Badri before arriving for evening Aarti at Badrinath Dham.", stay: 'Badrinath' },
-        { day: 5, title: 'Mana Village & Pipalkoti', summary: 'Morning blessings, explore Mana village, and drive down toward Pipalkoti.', stay: 'Pipalkoti' },
-        { day: 6, title: 'Return to Haridwar', summary: 'Smooth descent and drop-off at Haridwar / Dehradun airport.', stay: 'Departure' },
+        { day: 1, title: 'हरिद्वार से कर्णप्रयाग (गाड़ी से ~175 किमी)', summary: 'देवप्रयाग व रुद्रप्रयाग होते हुए कर्णप्रयाग संगम आगमन।', stay: 'होटल (कर्णप्रयाग)' },
+        { day: 2, title: 'आदि बद्री व वृद्ध बद्री दर्शन (गाड़ी ~110 किमी + पैदल ~2 किमी)', summary: 'प्राचीन 16-मंदिर समूह आदि बद्री एवं अणिमठ में वृद्ध बद्री दर्शन।', stay: 'होटल (जोशीमठ)' },
+        { day: 3, title: 'भविष्य बद्री व तपोवन ट्रेक (गाड़ी ~35 किमी + पैदल ट्रेक 6 किमी)', summary: 'सुभैन जंगल में पैदल 6 किमी ट्रेक द्वारा भविष्य बद्री मंदिर दर्शन।', stay: 'होटल (जोशीमठ)' },
+        { day: 4, title: 'योगध्यान बद्री व बद्रीनाथ धाम (गाड़ी से ~50 किमी)', summary: 'पांडुकेश्वर में योगध्यान बद्री व बद्रीनाथ जी की संध्या आरती।', stay: 'होटल (बद्रीनाथ)' },
+        { day: 5, title: 'माना गाँव व पीपलकोटी वापसी (पैदल ~2 किमी + गाड़ी ~75 किमी)', summary: 'सरस्वती उद्गम दर्शन, व्यास गुफा और पीपलकोटी की ओर वापसी।', stay: 'होटल (पीपलकोटी)' },
+        { day: 6, title: 'ऋषिकेश होते हुए हरिद्वार ड्रॉप (गाड़ी से ~215 किमी)', summary: 'हरिद्वार / देहरादून एयरपोर्ट सुरक्षित ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Private AC hill vehicle & verified driver',
-        'Comfortable hotels with breakfast & dinner',
-        'Temple route coordination & registration help',
-        'All tolls, parking & driver allowances',
+        'प्राइवेट AC पहाड़ी वाहन व अनुभवी चालक (~660 किमी)',
+        '5 रात होटल स्टे नाश्ता व रात के भोजन सहित',
+        'मंदिर दर्शन रूट समन्वय व रजिस्ट्रेशन सहायता',
+        'सभी टोल, पार्किंग व ड्राइवर का भत्ता',
       ],
       exclusions: [
-        'VIP darshan receipts & personal donations',
-        'Lunches & refreshments en route',
-        'Medical / travel insurance',
+        'वीआईपी दर्शन रसीद व मंदिर चढ़ावा',
+        'दोपहर का भोजन व रास्ते के स्नैक्स',
+        'व्यक्तिगत यात्रा बीमा',
       ],
     },
     {
       id: 'adi-kailash-om-parvat',
       title: 'Adi Kailash & Om Parvat Yatra',
-      subtitle: 'Sacred Kumaon frontier pilgrimage to Parvati Sarovar & snow-carved Om',
+      subtitle: '8-Day Frontier Yatra: धारचूला — गुंजी — जोलिंगकांग — आदि कैलाश — ओम पर्वत (~720 किमी 4x4 रोड | ~12 किमी पैदल ट्रेक)',
       region: 'Pithoragarh, Kumaon',
       category: 'SPIRITUAL',
       durationDays: 8,
       durationNights: 7,
-      startingPriceGbp: 520,
+      startingPriceGbp: 320,
+      startingPriceInr: 34999,
+      roadDistanceKm: '~720 किमी 4x4',
+      trekDistanceKm: '~12 किमी',
       rating: 4.9,
       reviewCount: 186,
       maxAltitude: '4,770 m',
@@ -615,42 +667,45 @@
       image: 'images/hero-uttarakhand.jpg',
       featured: false,
       highlights: [
-        'Adi Kailash & Parvati Sarovar',
-        'Sacred Om Parvat Viewpoint',
-        'Jolingkong & Kali Temple',
-        'Inner Line Permit Handled',
+        'Adi Kailash & Sacred Parvati Sarovar',
+        'Miraculous Snow-Formed Om Parvat View',
+        '12 km Foot Trek to Glacial Lakes',
+        'Complete Inner Line Permit Processing',
       ],
       itinerary: [
-        { day: 1, title: 'Kathgodam to Pithoragarh', summary: 'Enter Kumaon hills past Bhimtal & Almora toward Pithoragarh valley.', stay: 'Pithoragarh' },
-        { day: 2, title: 'Pithoragarh to Dharchula', summary: 'Drive beside the roaring Kali river to border town Dharchula.', stay: 'Dharchula' },
-        { day: 3, title: 'Dharchula to Gunji', summary: 'High-altitude 4x4 drive via Chhiyalekh & Garbyang villages into Vyas Valley.', stay: 'Gunji' },
-        { day: 4, title: 'Adi Kailash Darshan', summary: 'Early morning drive to Jolingkong for Parvati Sarovar, Gauri Kund & majestic Adi Kailash peak.', stay: 'Gunji' },
-        { day: 5, title: 'Om Parvat & Nabhidhang', summary: 'Witness the miraculous natural Om snow formation at Nabhidhang before returning to Gunji.', stay: 'Gunji' },
-        { day: 6, title: 'Return to Dharchula', summary: 'Descend through scenic cedar gorges back to Dharchula.', stay: 'Dharchula' },
-        { day: 7, title: 'Dharchula to Pithoragarh', summary: 'Relaxed mountain drive with Patal Bhuvaneshwar optional stop.', stay: 'Pithoragarh' },
-        { day: 8, title: 'Drop at Kathgodam', summary: 'Scenic departure drive to Kathgodam railway station.', stay: 'Departure' },
+        { day: 1, title: 'काठगोदाम से पिथौरागढ़ (गाड़ी से ~195 किमी)', summary: 'अल्मोड़ा होते हुए सोर घाटी पिथौरागढ़ आगमन।', stay: 'होटल (पिथौरागढ़)' },
+        { day: 2, title: 'पिथौरागढ़ से धारचूला (गाड़ी से ~95 किमी)', summary: 'काली नदी के साथ-साथ भारत-नेपाल सीमांत धारचूला आगमन व इनर लाइन परमिट।', stay: 'होटल (धारचूला)' },
+        { day: 3, title: 'धारचूला से गुंजी 4x4 ड्राइव (4x4 गाड़ी से ~80 किमी)', summary: 'छियालेख बुग्याल व गर्ब्यांग होते हुए व्यास घाटी गुंजी आगमन।', stay: 'होमस्टे (गुंजी)' },
+        { day: 4, title: 'आदि कैलाश व पार्वती सरोवर (4x4 गाड़ी ~40 किमी + पैदल ट्रेक 6 किमी)', summary: 'जोलिंगकांग से 6 किमी पैदल चलकर पवित्र पार्वती सरोवर व आदि कैलाश दर्शन।', stay: 'होमस्टे (गुंजी)' },
+        { day: 5, title: 'ओम पर्वत व नाभीढांग (4x4 गाड़ी ~35 किमी + पैदल ट्रेक 4 किमी)', summary: 'कुदरती बर्फ से बने चमत्कारिक ॐ पर्वत व काली मंदिर के साक्षात दर्शन।', stay: 'होमस्टे (गुंजी)' },
+        { day: 6, title: 'गुंजी से धारचूला वापसी (4x4 गाड़ी से ~80 किमी)', summary: 'काली नदी की घाटियों से नीचे उतरकर धारचूला वापसी।', stay: 'होटल (धारचूला)' },
+        { day: 7, title: 'धारचूला से पिथौरागढ़ (गाड़ी से ~95 किमी)', summary: 'पाताल भुवनेश्वर गुफा दर्शन (ऐच्छिक) व पिथौरागढ़ विश्राम।', stay: 'होटल (पिथौरागढ़)' },
+        { day: 8, title: 'काठगोदाम रेलवे स्टेशन ड्रॉप (गाड़ी से ~195 किमी)', summary: 'कुमाऊँ पहाड़ों की पावन यादों के साथ विदाई।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Inner Line Permit processing & documentation',
-        'Dedicated 4x4 Bolero / SUV mountain fleet',
-        'Vetted homestays & hotels with breakfast & dinner',
-        'Trip captain & oxygen cylinder support',
+        'इनर लाइन परमिट (ILP) व दस्तावेजीकरण सहायता',
+        'समर्पित 4x4 बोलेरो / SUV माउंटेन फ्लीट (~720 किमी)',
+        'गुंजी व धारचूला होमस्टे/होटल स्टे भोजन सहित',
+        'ट्रिप कैप्टन व आपातकालीन ऑक्सीजन सिलेंडर सपोर्ट',
       ],
       exclusions: [
-        'Medical fitness certificate fees',
-        'Train / airfare to Kathgodam',
-        'Lunches & personal winter gear',
+        'मेडिकल फिटनेस प्रमाण पत्र का खर्च',
+        'काठगोदाम तक ट्रेन / हवाई किराया',
+        'व्यक्तिगत भारी गर्म कपड़े व दोपहर का भोजन',
       ],
     },
     {
       id: 'gangotri-gaumukh',
       title: 'Gangotri & Gaumukh Glacier',
-      subtitle: 'Walk along the Bhagirathi valley to the sacred glacial source of the Ganga',
+      subtitle: '6-Day Glacier Trek: हरिद्वार — उत्तरकाशी — गंगोत्री — भोजवासा — गोमुख (~520 किमी गाड़ी | ~36 किमी पैदल ट्रेक)',
       region: 'Uttarkashi Garhwal',
       category: 'TREKS',
       durationDays: 6,
       durationNights: 5,
-      startingPriceGbp: 270,
+      startingPriceGbp: 185,
+      startingPriceInr: 19999,
+      roadDistanceKm: '~520 किमी',
+      trekDistanceKm: '~36 किमी',
       rating: 4.8,
       reviewCount: 219,
       maxAltitude: '4,023 m',
@@ -659,29 +714,29 @@
       image: 'images/rishikesh-river.jpg',
       featured: false,
       highlights: [
-        'Gangotri Temple Aarti',
-        'Gaumukh Glacier Snout',
-        'Harsil Apple Valley',
-        'Bhojbasa Himalayan Camp',
+        '36 km Foot Trek to Ganga Glacier Origin',
+        'Gaumukh Glacier Snout & Bhagirathi Peaks',
+        'Gangotri Temple Aarti & Harsil Apple Valley',
+        'Bhojbasa Alpine Wilderness Camp',
       ],
       itinerary: [
-        { day: 1, title: 'Haridwar to Uttarkashi', summary: 'Scenic drive past Tehri Lake views to sacred Uttarkashi.', stay: 'Uttarkashi' },
-        { day: 2, title: 'Harsil & Gangotri', summary: 'Cross wooden bridges through Harsil apple orchards to Gangotri shrine.', stay: 'Gangotri' },
-        { day: 3, title: 'Gangotri to Bhojbasa', summary: 'Trek 14 km beside the turquoise Bhagirathi river inside Gangotri National Park.', stay: 'Bhojbasa' },
-        { day: 4, title: 'Gaumukh & Back to Gangotri', summary: 'Morning hike to Gaumukh snout beneath Bhagirathi peaks; return down to Gangotri.', stay: 'Gangotri' },
-        { day: 5, title: 'Return to Uttarkashi', summary: 'Leisurely drive with tea stop at Harsil & hot springs at Gangnani.', stay: 'Uttarkashi' },
-        { day: 6, title: 'Return to Haridwar', summary: 'Morning descent to Haridwar or Dehradun airport.', stay: 'Departure' },
+        { day: 1, title: 'हरिद्वार से उत्तरकाशी (गाड़ी से ~190 किमी)', summary: 'टिहरी झील के विहंगम दृश्यों के साथ उत्तरकाशी आगमन व काशी विश्वनाथ दर्शन।', stay: 'होटल (उत्तरकाशी)' },
+        { day: 2, title: 'हर्षिल घाटी होते हुए गंगोत्री (गाड़ी से ~100 किमी)', summary: 'सेब के बागानों से घिरे हर्षिल होते हुए पवित्र गंगोत्री मंदिर दर्शन व आरती।', stay: 'होटल (गंगोत्री)' },
+        { day: 3, title: 'गंगोत्री से भोजवासा ट्रेक (पैदल ट्रेक 14 किमी)', summary: 'गंगोत्री नेशनल पार्क में भागीरथी किनारे 14 किमी पैदल चलकर भोजवासा कैंप आगमन।', stay: 'कैंप/आश्रम (भोजवासा)' },
+        { day: 4, title: 'भोजवासा से गोमुख ग्लेशियर व वापसी (पैदल ट्रेक 22 किमी)', summary: 'गंगा जी के पवित्र उद्गम गोमुख ग्लेशियर (4 किमी) दर्शन और गंगोत्री नीचे वापसी (18 किमी)।', stay: 'होटल (गंगोत्री)' },
+        { day: 5, title: 'गंगोत्री से उत्तरकाशी वापसी (गाड़ी से ~100 किमी)', summary: 'गंगनानी गर्म जल कुंड में स्नान व उत्तरकाशी विश्राम।', stay: 'होटल (उत्तरकाशी)' },
+        { day: 6, title: 'ऋषिकेश होते हुए हरिद्वार ड्रॉप (गाड़ी से ~190 किमी)', summary: 'हरिद्वार स्टेशन / देहरादून एयरपोर्ट सुरक्षित ड्रॉप।', stay: 'प्रस्थान' },
       ],
       inclusions: [
-        'Certified trek guide & Gangotri park entry permits',
-        'Private hill transport from Haridwar & back',
-        'Hotels & Bhojbasa camp stays with meals',
-        'First-aid & altitude safety support',
+        'प्रमाणित ट्रेक गाइड व गंगोत्री नेशनल पार्क परमिट',
+        'हरिद्वार से गंगोत्री राउंड-ट्रिप प्राइवेट वाहन (~520 किमी)',
+        'होटल व भोजवासा कैंप स्टे भोजन सहित',
+        'फर्स्ट-एड किट व हाई-एल्टीट्यूड सुरक्षा सहयोग',
       ],
       exclusions: [
-        'Porter / mule charges on trek',
-        'Personal trekking shoes & rain gear',
-        'Lunches & personal tips',
+        'ट्रेक पर खच्चर / पोर्टर शुल्क',
+        'व्यक्तिगत ट्रेकिंग शूज व रेनकोट',
+        'दोपहर का भोजन व व्यक्तिगत दान',
       ],
     },
   ];
@@ -758,8 +813,9 @@
     bookings: readStorage(STORAGE_KEYS.bookings, []),
     packing: readStorage(STORAGE_KEYS.packing, DEFAULT_PACKING),
     activeTourId: null,
-    estTravelers: 2,
-    estTier: 'DELUXE',
+    estTravelers: 1,
+    estTier: 'STANDARD',
+    estCab: 'SHARING',
     bookingTourId: null,
   };
 
@@ -773,19 +829,57 @@
       .replace(/'/g, '&#39;');
   }
 
+  function formatInr(amountInr) {
+    const clean = Math.max(0, Math.round(Number(amountInr) || 0));
+    return '₹' + new Intl.NumberFormat('en-IN').format(clean);
+  }
+
   function formatPrice(amountGbp, currency = state.currency) {
     const clean = Math.max(0, Math.round(Number(amountGbp) || 0));
     if (currency === 'GBP') {
       return '£' + new Intl.NumberFormat('en-GB').format(clean);
     }
-    return '₹' + new Intl.NumberFormat('en-IN').format(clean * 108);
+    return formatInr(clean * 108);
   }
 
-  function estimateTotalGbp(basePriceGbp, travelers, tierKey) {
-    const tier = HOTEL_TIERS[tierKey] || HOTEL_TIERS.DELUXE;
+  function formatTourPrice(tour, currency = state.currency) {
+    if (currency === 'GBP') {
+      return formatPrice(tour.startingPriceGbp, 'GBP');
+    }
+    const inr = tour.startingPriceInr != null ? tour.startingPriceInr : tour.startingPriceGbp * 108;
+    return formatInr(inr);
+  }
+
+  function estimateTotalGbp(basePriceGbp, travelers, tierKey, cabKey = 'SHARING') {
+    const tier = HOTEL_TIERS[tierKey] || HOTEL_TIERS.STANDARD;
+    const cab = CAB_OPTIONS[cabKey] || CAB_OPTIONS.SHARING;
     const count = Math.max(1, Math.min(30, Number(travelers) || 1));
     const discount = count >= 6 ? 0.90 : count >= 4 ? 0.95 : 1.0;
-    return Math.max(50, Math.min(50000, Math.floor(basePriceGbp * count * tier.multiplier * discount)));
+    return Math.max(50, Math.min(50000, Math.floor(basePriceGbp * count * tier.multiplier * cab.multiplier * discount)));
+  }
+
+  function estimateTotalInr(tour, travelers, tierKey, cabKey = 'SHARING') {
+    const tier = HOTEL_TIERS[tierKey] || HOTEL_TIERS.STANDARD;
+    const cab = CAB_OPTIONS[cabKey] || CAB_OPTIONS.SHARING;
+    const baseInr = tour.startingPriceInr != null ? tour.startingPriceInr : tour.startingPriceGbp * 108;
+    const count = Math.max(1, Math.min(30, Number(travelers) || 1));
+    const discount = count >= 6 ? 0.90 : count >= 4 ? 0.95 : 1.0;
+    return Math.max(1000, Math.floor(baseInr * count * tier.multiplier * cab.multiplier * discount));
+  }
+
+  function formatTourEstimate(tour, travelers, tierKey, cabKey = 'SHARING', currency = state.currency) {
+    if (currency === 'GBP') {
+      return formatPrice(estimateTotalGbp(tour.startingPriceGbp, travelers, tierKey, cabKey), 'GBP');
+    }
+    return formatInr(estimateTotalInr(tour, travelers, tierKey, cabKey));
+  }
+
+  function formatBookingEstimate(booking, currency = state.currency) {
+    const matchedTour = findTour(booking.tourId);
+    if (matchedTour && matchedTour.startingPriceInr != null) {
+      return formatTourEstimate(matchedTour, booking.travelers, booking.tier, booking.cabOption || 'SHARING', currency);
+    }
+    return formatPrice(booking.estimatedGbp, currency);
   }
 
   function getDiscountLabel(travelers) {
@@ -920,13 +1014,15 @@
           <h3 class="tour-title">${esc(tour.title)}</h3>
           <p class="tour-subtitle">${esc(tour.subtitle)}</p>
           <div class="tour-facts">
+            ${tour.roadDistanceKm ? `<span class="fact-tag">🚗 ${esc(tour.roadDistanceKm)}</span>` : ''}
+            ${tour.trekDistanceKm ? `<span class="fact-tag">🥾 ${esc(tour.trekDistanceKm)}</span>` : ''}
             <span class="fact-tag">${esc(tour.bestSeason)}</span>
             <span class="fact-tag">${esc(tour.maxAltitude)}</span>
           </div>
           <div class="tour-footer">
             <div>
-              <span class="price-from">Starting per guest</span>
-              <span class="price-amount">${formatPrice(tour.startingPriceGbp)}</span>
+              <span class="price-from">Starting (Sharing Cab)</span>
+              <span class="price-amount">${formatTourPrice(tour)}</span>
             </div>
             <span class="btn btn-soft btn-sm">View Plan</span>
           </div>
@@ -1001,8 +1097,9 @@
     const tour = findTour(tourId);
     if (!tour) return;
     state.activeTourId = tourId;
-    state.estTravelers = 2;
-    state.estTier = 'DELUXE';
+    state.estTravelers = 1;
+    state.estTier = 'STANDARD';
+    state.estCab = 'SHARING';
     renderTourModalContent(tourId);
     document.getElementById('tourModalBackdrop').hidden = false;
     document.body.style.overflow = 'hidden';
@@ -1018,7 +1115,7 @@
     const tour = findTour(tourId);
     if (!tour) return;
     const isSaved = state.savedIds.includes(tour.id);
-    const estGbp = estimateTotalGbp(tour.startingPriceGbp, state.estTravelers, state.estTier);
+    const estLabel = formatTourEstimate(tour, state.estTravelers, state.estTier, state.estCab);
     const body = document.getElementById('tourModalBody');
 
     body.innerHTML = `
@@ -1036,6 +1133,8 @@
         <div class="detail-stats">
           <div class="detail-stat"><span>Duration</span><strong>${tour.durationDays} Days / ${tour.durationNights} Nights</strong></div>
           <div class="detail-stat"><span>Max Altitude</span><strong>${esc(tour.maxAltitude)}</strong></div>
+          ${tour.roadDistanceKm ? `<div class="detail-stat"><span>गाड़ी से सफर</span><strong>${esc(tour.roadDistanceKm)}</strong></div>` : ''}
+          ${tour.trekDistanceKm ? `<div class="detail-stat"><span>पैदल ट्रेक</span><strong>${esc(tour.trekDistanceKm)}</strong></div>` : ''}
           <div class="detail-stat"><span>Best Season</span><strong>${esc(tour.bestSeason)}</strong></div>
           <div class="detail-stat"><span>Group Size</span><strong>${esc(tour.groupSize)}</strong></div>
         </div>
@@ -1061,12 +1160,25 @@
               )
               .join('')}
           </div>
+          <span class="cab-section-label">Cab Option</span>
+          <div class="cab-grid">
+            ${Object.entries(CAB_OPTIONS)
+              .map(
+                ([key, cab]) => `
+                <button type="button" class="cab-btn ${state.estCab === key ? 'active' : ''}" data-cab="${key}">
+                  <strong>${key === 'SHARING' ? '🚐 ' : '🚗 '}${esc(cab.name)}</strong>
+                  <span class="cab-btn-price">${formatTourEstimate(tour, state.estTravelers, state.estTier, key)}</span>
+                  <span class="cab-btn-sub">${key === 'SHARING' ? 'Lowest price' : 'Private taxi / SUV'}</span>
+                </button>`
+              )
+              .join('')}
+          </div>
           <div class="estimate-banner">
             <div>
-              <span class="estimate-label">Estimated Total (${state.estTravelers} ${state.estTravelers === 1 ? 'guest' : 'guests'})</span>
-              <span class="estimate-hint">${esc(HOTEL_TIERS[state.estTier].subtitle)}</span>
+              <span class="estimate-label">Estimated Total (${state.estTravelers} ${state.estTravelers === 1 ? 'guest' : 'guests'} · ${esc((CAB_OPTIONS[state.estCab] || CAB_OPTIONS.SHARING).name)})</span>
+              <span class="estimate-hint">${esc(HOTEL_TIERS[state.estTier].subtitle)} · ${esc((CAB_OPTIONS[state.estCab] || CAB_OPTIONS.SHARING).subtitle)}</span>
             </div>
-            <strong class="estimate-value">${formatPrice(estGbp)}</strong>
+            <strong class="estimate-value">${estLabel}</strong>
           </div>
         </div>
 
@@ -1128,6 +1240,12 @@
         renderTourModalContent(tourId);
       });
     });
+    body.querySelectorAll('[data-cab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.estCab = btn.getAttribute('data-cab');
+        renderTourModalContent(tourId);
+      });
+    });
     document.getElementById('detailSaveBtn').addEventListener('click', () => {
       toggleSaveTour(tourId);
       renderTourModalContent(tourId);
@@ -1135,13 +1253,14 @@
     document.getElementById('detailBookBtn').addEventListener('click', () => {
       const travelers = state.estTravelers;
       const tier = state.estTier;
+      const cab = state.estCab;
       closeTourModal();
-      openBookingModal(tour.id, tour.title, travelers, tier);
+      openBookingModal(tour.id, tour.title, travelers, tier, cab);
     });
   }
 
   /* Booking Modal */
-  function openBookingModal(tourId = CUSTOM_TOUR_ID, tourTitle = CUSTOM_TOUR_TITLE, travelers = 2, tier = 'DELUXE') {
+  function openBookingModal(tourId = CUSTOM_TOUR_ID, tourTitle = CUSTOM_TOUR_TITLE, travelers = 1, tier = 'STANDARD', cab = 'SHARING') {
     state.bookingTourId = tourId;
     document.getElementById('bookingTourId').value = tourId;
     document.getElementById('bookingTourTitle').value = tourTitle;
@@ -1149,6 +1268,7 @@
     document.getElementById('bookingTourSubtitle').textContent = tourTitle;
     document.getElementById('bookingTravelers').value = String(travelers);
     document.getElementById('bookingTier').value = tier;
+    document.getElementById('bookingCabOption').value = cab;
 
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 14);
@@ -1171,12 +1291,14 @@
     const tour = findTour(document.getElementById('bookingTourId').value);
     const baseGbp = tour ? tour.startingPriceGbp : 260;
     const travelers = Number(document.getElementById('bookingTravelers').value) || 1;
-    const tier = document.getElementById('bookingTier').value || 'DELUXE';
-    const estGbp = estimateTotalGbp(baseGbp, travelers, tier);
+    const tier = document.getElementById('bookingTier').value || 'STANDARD';
+    const cab = document.getElementById('bookingCabOption').value || 'SHARING';
+    const estGbp = estimateTotalGbp(baseGbp, travelers, tier, cab);
+    const estLabel = tour ? formatTourEstimate(tour, travelers, tier, cab) : formatPrice(estGbp);
 
     document.getElementById('bookingEstimateValue').textContent =
-      tour ? formatPrice(estGbp) : `From ${formatPrice(estGbp)}`;
-    document.getElementById('bookingDiscountHint').textContent = getDiscountLabel(travelers);
+      tour ? estLabel : `From ${estLabel}`;
+    document.getElementById('bookingDiscountHint').textContent = `${(CAB_OPTIONS[cab] || CAB_OPTIONS.SHARING).name} · ${getDiscountLabel(travelers)}`;
     return estGbp;
   }
 
@@ -1187,7 +1309,8 @@
     const phone = document.getElementById('travelerPhone').value.trim();
     const travelDate = document.getElementById('travelDate').value;
     const travelers = Math.max(1, Number(document.getElementById('bookingTravelers').value) || 1);
-    const tier = document.getElementById('bookingTier').value || 'DELUXE';
+    const tier = document.getElementById('bookingTier').value || 'STANDARD';
+    const cabOption = document.getElementById('bookingCabOption').value || 'SHARING';
     const notes = document.getElementById('bookingNotes').value.trim();
     const estimatedGbp = updateBookingEstimate();
 
@@ -1205,6 +1328,7 @@
       travelDate,
       travelers,
       tier,
+      cabOption,
       estimatedGbp,
       notes,
       status: 'Sent',
@@ -1213,7 +1337,8 @@
   }
 
   function buildBookingMessage(p) {
-    const tierName = (HOTEL_TIERS[p.tier] || HOTEL_TIERS.DELUXE).name;
+    const tierName = (HOTEL_TIERS[p.tier] || HOTEL_TIERS.STANDARD).name;
+    const cabName = (CAB_OPTIONS[p.cabOption] || CAB_OPTIONS.SHARING).name;
     return [
       `Hello hello_uttarakhand! I'd like to request a tour booking:`,
       `Tour: ${p.tourTitle}`,
@@ -1222,7 +1347,8 @@
       `Start Date: ${p.travelDate}`,
       `Travelers: ${p.travelers}`,
       `Stay Category: ${tierName}`,
-      `Est. Budget: ${formatPrice(p.estimatedGbp)}`,
+      `Cab Option: ${cabName}`,
+      `Est. Budget: ${formatBookingEstimate(p)}`,
       p.notes ? `Notes: ${p.notes}` : '',
     ]
       .filter(Boolean)
@@ -1288,8 +1414,9 @@
             <div class="booking-meta">
               <span>Date: <strong>${esc(b.travelDate)}</strong></span>
               <span>Guests: <strong>${esc(b.travelers)}</strong></span>
-              <span>Tier: <strong>${esc((HOTEL_TIERS[b.tier] || HOTEL_TIERS.DELUXE).name)}</strong></span>
-              <span>Est: <strong>${formatPrice(b.estimatedGbp)}</strong></span>
+              <span>Tier: <strong>${esc((HOTEL_TIERS[b.tier] || HOTEL_TIERS.STANDARD).name)}</strong></span>
+              <span>Cab: <strong>${esc((CAB_OPTIONS[b.cabOption] || CAB_OPTIONS.SHARING).name)}</strong></span>
+              <span>Est: <strong>${formatBookingEstimate(b)}</strong></span>
             </div>
             ${b.notes ? `<p style="margin:0; font-size:0.86rem; color:var(--muted);">${esc(b.notes)}</p>` : ''}
             <div class="booking-actions-row">
@@ -1471,6 +1598,7 @@
     // Live booking estimate
     document.getElementById('bookingTravelers').addEventListener('input', updateBookingEstimate);
     document.getElementById('bookingTier').addEventListener('change', updateBookingEstimate);
+    document.getElementById('bookingCabOption').addEventListener('change', updateBookingEstimate);
 
     // Submit booking via WhatsApp / Email
     document.getElementById('bookingForm').addEventListener('submit', (e) => {

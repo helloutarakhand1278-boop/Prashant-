@@ -34,6 +34,8 @@ import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.DirectionsWalk
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Favorite
@@ -73,11 +75,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.model.CabOption
 import com.example.data.model.CurrencyMode
 import com.example.data.model.HotelTier
 import com.example.data.model.ItineraryDay
 import com.example.data.model.TourPackage
-import com.example.data.model.formatPrice
+import com.example.data.model.formatTourEstimate
 import com.example.ui.components.TourPhoto
 import com.example.ui.theme.StarGold
 
@@ -90,16 +93,17 @@ fun TourDetailScreen(
     snackbarHostState: androidx.compose.material3.SnackbarHostState,
     onBack: () -> Unit,
     onToggleSave: () -> Unit,
-    onBookNow: (travelers: Int, tier: HotelTier, estimatedGbp: Int) -> Unit,
+    onBookNow: (travelers: Int, tier: HotelTier, cabOption: CabOption, estimatedGbp: Int) -> Unit,
 ) {
     BackHandler(onBack = onBack)
 
-    var travelers by remember(tour.id) { mutableIntStateOf(2) }
-    var selectedTier by remember(tour.id) { mutableStateOf(HotelTier.DELUXE) }
+    var travelers by remember(tour.id) { mutableIntStateOf(1) }
+    var selectedTier by remember(tour.id) { mutableStateOf(HotelTier.STANDARD) }
+    var selectedCab by remember(tour.id) { mutableStateOf(CabOption.SHARING) }
     var expandedDay by remember(tour.id) { mutableIntStateOf(1) }
 
-    val estimateGbp = remember(tour, travelers, selectedTier) {
-        tour.estimateTotalGbp(travelers, selectedTier)
+    val estimateGbp = remember(tour, travelers, selectedTier, selectedCab) {
+        tour.estimateTotalGbp(travelers, selectedTier, selectedCab)
     }
 
     Scaffold(
@@ -121,19 +125,19 @@ fun TourDetailScreen(
                 ) {
                     Column {
                         Text(
-                            text = "Estimate for $travelers · ${selectedTier.displayName}",
+                            text = "Estimate · $travelers · ${selectedTier.displayName} · ${selectedCab.displayName}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         Text(
-                            text = formatPrice(estimateGbp, currency),
+                            text = formatTourEstimate(tour, travelers, selectedTier, currency, selectedCab),
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold,
                         )
                     }
                     Button(
-                        onClick = { onBookNow(travelers, selectedTier, estimateGbp) },
+                        onClick = { onBookNow(travelers, selectedTier, selectedCab, estimateGbp) },
                         shape = MaterialTheme.shapes.small,
                         modifier = Modifier
                             .heightIn(min = 50.dp)
@@ -294,6 +298,29 @@ fun TourDetailScreen(
                             MetricTile(Icons.Rounded.Schedule, "Duration", tour.durationLabel, Modifier.weight(1f))
                             MetricTile(Icons.Rounded.Landscape, "Max Alt.", tour.maxAltitude, Modifier.weight(1f))
                         }
+                        if (tour.roadDistanceKm != null || tour.trekDistanceKm != null) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            ) {
+                                if (tour.roadDistanceKm != null) {
+                                    MetricTile(
+                                        Icons.Rounded.DirectionsCar,
+                                        "गाड़ी से सफर",
+                                        tour.roadDistanceKm,
+                                        Modifier.weight(1f),
+                                    )
+                                }
+                                if (tour.trekDistanceKm != null) {
+                                    MetricTile(
+                                        Icons.Rounded.DirectionsWalk,
+                                        "पैदल ट्रेक",
+                                        tour.trekDistanceKm,
+                                        Modifier.weight(1f),
+                                    )
+                                }
+                            }
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -418,6 +445,93 @@ fun TourDetailScreen(
                                 }
                                 Text(
                                     text = selectedTier.subtitle,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("Cab Option", style = MaterialTheme.typography.titleSmall)
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                ) {
+                                    CabOption.entries.forEach { cab ->
+                                        val isSelected = selectedCab == cab
+                                        Surface(
+                                            onClick = { selectedCab = cab },
+                                            shape = RoundedCornerShape(12.dp),
+                                            color = if (isSelected) {
+                                                MaterialTheme.colorScheme.primaryContainer
+                                            } else {
+                                                MaterialTheme.colorScheme.surface
+                                            },
+                                            border = BorderStroke(
+                                                width = if (isSelected) 2.dp else 1.dp,
+                                                color = if (isSelected) {
+                                                    MaterialTheme.colorScheme.primary
+                                                } else {
+                                                    MaterialTheme.colorScheme.outlineVariant
+                                                },
+                                            ),
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .testTag("cab_option_${cab.name}"),
+                                        ) {
+                                            Column(
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                                            ) {
+                                                Row(
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                                ) {
+                                                    Icon(
+                                                        imageVector = if (cab == CabOption.SHARING) {
+                                                            Icons.Rounded.Groups
+                                                        } else {
+                                                            Icons.Rounded.DirectionsCar
+                                                        },
+                                                        contentDescription = null,
+                                                        tint = if (isSelected) {
+                                                            MaterialTheme.colorScheme.primary
+                                                        } else {
+                                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                                        },
+                                                        modifier = Modifier.size(18.dp),
+                                                    )
+                                                    Text(
+                                                        text = cab.displayName,
+                                                        style = MaterialTheme.typography.labelLarge,
+                                                        color = if (isSelected) {
+                                                            MaterialTheme.colorScheme.onPrimaryContainer
+                                                        } else {
+                                                            MaterialTheme.colorScheme.onSurface
+                                                        },
+                                                        fontWeight = FontWeight.SemiBold,
+                                                    )
+                                                }
+                                                Text(
+                                                    text = formatTourEstimate(tour, travelers, selectedTier, currency, cab),
+                                                    style = MaterialTheme.typography.titleMedium,
+                                                    color = MaterialTheme.colorScheme.primary,
+                                                    fontWeight = FontWeight.Bold,
+                                                )
+                                                Text(
+                                                    text = if (cab == CabOption.SHARING) "Lowest price" else "Private taxi / SUV",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = if (isSelected) {
+                                                        MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                                                    } else {
+                                                        MaterialTheme.colorScheme.onSurfaceVariant
+                                                    },
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+                                Text(
+                                    text = selectedCab.subtitle,
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )

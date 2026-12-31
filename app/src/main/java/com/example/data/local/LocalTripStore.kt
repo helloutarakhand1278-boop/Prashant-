@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import com.example.data.model.Booking
 import com.example.data.model.BookingStatus
+import com.example.data.model.CabOption
 import com.example.data.model.HotelTier
 import com.example.data.model.SavedTrip
 import com.example.data.model.TourPackage
@@ -105,6 +106,7 @@ class LocalTripStore(context: Context) {
         tier: HotelTier,
         estimatedGbp: Int,
         notes: String,
+        cabOption: CabOption = CabOption.SHARING,
     ): Booking {
         val booking = Booking(
             id = "bk_${UUID.randomUUID().toString().take(8)}",
@@ -116,6 +118,7 @@ class LocalTripStore(context: Context) {
             travelDate = travelDate.trim(),
             travelers = travelers.toLong().coerceIn(1L, 30L),
             tier = tier.name,
+            cabOption = cabOption.name,
             estimatedGbp = estimatedGbp.toLong().coerceAtLeast(50L),
             notes = notes.trim(),
             status = BookingStatus.PENDING.name,
@@ -135,6 +138,7 @@ class LocalTripStore(context: Context) {
         tier: HotelTier,
         estimatedGbp: Int,
         notes: String,
+        cabOption: CabOption = CabOption.SHARING,
     ) {
         val updated = _bookings.value.map { existing ->
             if (existing.id == bookingId) {
@@ -144,6 +148,7 @@ class LocalTripStore(context: Context) {
                     travelDate = travelDate.trim(),
                     travelers = travelers.toLong().coerceIn(1L, 30L),
                     tier = tier.name,
+                    cabOption = cabOption.name,
                     estimatedGbp = estimatedGbp.toLong().coerceAtLeast(50L),
                     notes = notes.trim(),
                 )
@@ -196,7 +201,8 @@ class LocalTripStore(context: Context) {
                             phone = obj.optString("phone"),
                             travelDate = obj.optString("travelDate"),
                             travelers = obj.optLong("travelers", 1L),
-                            tier = obj.optString("tier", HotelTier.DELUXE.name),
+                            tier = obj.optString("tier", HotelTier.STANDARD.name),
+                            cabOption = obj.optString("cabOption", CabOption.SHARING.name),
                             estimatedGbp = obj.optLong("estimatedGbp", 0L),
                             notes = obj.optString("notes"),
                             status = obj.optString("status", BookingStatus.PENDING.name),
@@ -221,6 +227,7 @@ class LocalTripStore(context: Context) {
                     put("travelDate", b.travelDate)
                     put("travelers", b.travelers)
                     put("tier", b.tier)
+                    put("cabOption", b.cabOption)
                     put("estimatedGbp", b.estimatedGbp)
                     put("notes", b.notes)
                     put("status", b.status)

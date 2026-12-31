@@ -21,6 +21,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Chat
+import androidx.compose.material.icons.rounded.DirectionsCar
+import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -52,9 +54,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.catalog.UttarakhandCatalog
+import com.example.data.model.CabOption
 import com.example.data.model.CurrencyMode
 import com.example.data.model.HotelTier
 import com.example.data.model.formatPrice
+import com.example.data.model.formatTourEstimate
 
 data class BookingRequestDraft(
     val existingBookingId: String? = null,
@@ -64,8 +68,9 @@ data class BookingRequestDraft(
     val initialTravelerName: String = "",
     val initialPhone: String = "",
     val initialTravelDate: String = "2027-05-15",
-    val initialTravelers: Int = 2,
-    val initialTier: HotelTier = HotelTier.DELUXE,
+    val initialTravelers: Int = 1,
+    val initialTier: HotelTier = HotelTier.STANDARD,
+    val initialCab: CabOption = CabOption.SHARING,
     val initialNotes: String = "",
 )
 
@@ -82,6 +87,7 @@ fun BookingSheet(
         travelDate: String,
         travelers: Int,
         tier: HotelTier,
+        cabOption: CabOption,
         estimatedGbp: Int,
         notes: String,
         openWhatsApp: Boolean,
@@ -96,13 +102,21 @@ fun BookingSheet(
     var travelDate by remember(draft) { mutableStateOf(draft.initialTravelDate) }
     var travelers by remember(draft) { mutableIntStateOf(draft.initialTravelers.coerceIn(1, 20)) }
     var tier by remember(draft) { mutableStateOf(draft.initialTier) }
+    var cabOption by remember(draft) { mutableStateOf(draft.initialCab) }
     var notes by remember(draft) { mutableStateOf(draft.initialNotes) }
     var validationError by remember(draft) { mutableStateOf<String?>(null) }
 
-    val estimatedGbp = remember(draft.basePriceGbp, draft.tourId, travelers, tier) {
-        val tour = UttarakhandCatalog.findById(draft.tourId)
-        tour?.estimateTotalGbp(travelers, tier)
-            ?: (draft.basePriceGbp * travelers * tier.multiplier).toInt().coerceIn(50, 50000)
+    val matchedTour = remember(draft.tourId) { UttarakhandCatalog.findById(draft.tourId) }
+    val estimatedGbp = remember(draft.basePriceGbp, matchedTour, travelers, tier, cabOption) {
+        matchedTour?.estimateTotalGbp(travelers, tier, cabOption)
+            ?: (draft.basePriceGbp * travelers * tier.multiplier * cabOption.multiplier).toInt().coerceIn(50, 50000)
+    }
+    val formattedEstimate = remember(matchedTour, estimatedGbp, travelers, tier, cabOption, currency) {
+        if (matchedTour != null) {
+            formatTourEstimate(matchedTour, travelers, tier, currency, cabOption)
+        } else {
+            formatPrice(estimatedGbp, currency)
+        }
     }
 
     fun validateAndSubmit(openWhatsApp: Boolean) {
@@ -123,6 +137,7 @@ fun BookingSheet(
                 dateClean,
                 travelers,
                 tier,
+                cabOption,
                 estimatedGbp,
                 notes.trim(),
                 openWhatsApp,
@@ -168,13 +183,13 @@ fun BookingSheet(
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
                         Text(
-                            text = "$travelers guests · ${tier.displayName}",
+                            text = "$travelers guests · ${tier.displayName} · ${cabOption.displayName}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                         )
                     }
                     Text(
-                        text = formatPrice(estimatedGbp, currency),
+                        text = formattedEstimate,
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold,
@@ -265,6 +280,85 @@ fun BookingSheet(
                 }
             }
 
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Cab Option", style = MaterialTheme.typography.titleSmall)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    CabOption.entries.forEach { cab ->
+                        val isSelected = cabOption == cab
+                        val optionEstimate = if (matchedTour != null) {
+                            formatTourEstimate(matchedTour, travelers, tier, currency, cab)
+                        } else {
+                            val est = (draft.basePriceGbp * travelers * tier.multiplier * cab.multiplier).toInt().coerceIn(50, 50000)
+                            formatPrice(est, currency)
+                        }
+                        Surface(
+                            onClick = { cabOption = cab },
+                            shape = RoundedCornerShape(12.dp),
+                            color = if (isSelected) {
+                                MaterialTheme.colorScheme.primaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surface
+                            },
+                            border = androidx.compose.foundation.BorderStroke(
+                                width = if (isSelected) 2.dp else 1.dp,
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.outlineVariant
+                                },
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("booking_cab_${cab.name}"),
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalArrangement = Arrangement.spacedBy(3.dp),
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = if (cab == CabOption.SHARING) {
+                                            Icons.Rounded.Groups
+                                        } else {
+                                            Icons.Rounded.DirectionsCar
+                                        },
+                                        contentDescription = null,
+                                        tint = if (isSelected) {
+                                            MaterialTheme.colorScheme.primary
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        },
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                    Text(
+                                        text = cab.displayName,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = if (isSelected) {
+                                            MaterialTheme.colorScheme.onPrimaryContainer
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurface
+                                        },
+                                        fontWeight = FontWeight.SemiBold,
+                                    )
+                                }
+                                Text(
+                                    text = optionEstimate,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             OutlinedTextField(
                 value = notes,
                 onValueChange = {
@@ -315,7 +409,7 @@ fun BookingSheet(
                         text = if (draft.existingBookingId != null) {
                             "Save Changes"
                         } else {
-                            "Save & Send on WhatsApp · ${formatPrice(estimatedGbp, currency)}"
+                            "Save & Send on WhatsApp · $formattedEstimate"
                         },
                         style = MaterialTheme.typography.labelLarge,
                     )
