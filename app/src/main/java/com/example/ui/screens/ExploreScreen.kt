@@ -190,7 +190,7 @@ fun ExploreScreen(
                     value = uiState.searchQuery,
                     onValueChange = onSearchChange,
                     placeholder = {
-                        Text("Search Kedarnath, Nainital, treks...")
+                        Text("Search Badrinath, Kalpeshwar, Satopanth...")
                     },
                     leadingIcon = {
                         Icon(

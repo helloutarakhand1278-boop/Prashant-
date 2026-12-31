@@ -58,20 +58,20 @@ import com.example.data.model.BookingStatus
 import com.example.data.model.CurrencyMode
 import com.example.data.model.SavedTrip
 import com.example.data.model.TourPackage
+import com.example.data.local.TravelerProfile
 import com.example.data.model.formatPrice
-import com.example.ui.components.AuthPromptCard
 import com.example.ui.components.EmptyStateView
+import com.example.ui.components.MobileSignInCard
 import com.example.ui.components.StatusBadge
 import com.example.ui.components.TourPhoto
 
 @Composable
 fun MyTripsScreen(
-    isSignedIn: Boolean,
+    profile: TravelerProfile?,
     currency: CurrencyMode,
     bookingsState: UiState<List<Booking>>,
     savedTripsState: UiState<List<SavedTrip>>,
-    onAuthSuccess: () -> Unit,
-    onAuthError: (String) -> Unit,
+    onContinueWithMobile: (name: String, phone: String) -> Result<Unit>,
     onExploreClick: () -> Unit,
     onTourClick: (TourPackage) -> Unit,
     onEditBooking: (Booking) -> Unit,
@@ -98,19 +98,22 @@ fun MyTripsScreen(
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Text(
-                text = "Your cloud-synced booking inquiries & saved Uttarakhand tours",
+                text = if (profile != null) {
+                    "${profile.name} · ${profile.phone}"
+                } else {
+                    "Your booking inquiries & saved Uttarakhand tours on this phone"
+                },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(16.dp))
 
-            if (!isSignedIn) {
-                AuthPromptCard(
-                    title = "Sync Your Journeys",
-                    subtitle = "Sign in with Google to view your booking inquiries, save favorite treks, and pick up where you left off on any device.",
-                    onAuthSuccess = onAuthSuccess,
-                    onAuthError = onAuthError,
-                    modifier = Modifier.padding(top = 12.dp),
+            if (profile == null) {
+                MobileSignInCard(
+                    title = "Continue with Mobile Number",
+                    subtitle = "Enter your name and mobile number to save favorite yatras and manage your booking inquiries — no Google login or password needed.",
+                    onContinueWithMobile = onContinueWithMobile,
+                    modifier = Modifier.padding(top = 8.dp),
                 )
             } else {
                 SingleChoiceSegmentedButtonRow(

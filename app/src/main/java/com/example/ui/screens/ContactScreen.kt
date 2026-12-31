@@ -48,14 +48,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.R
-import com.example.ui.components.AuthPromptCard
-import com.google.firebase.auth.FirebaseUser
+import com.example.data.local.TravelerProfile
+import com.example.ui.components.MobileSignInCard
 
 @Composable
 fun ContactScreen(
-    currentUser: FirebaseUser?,
-    onAuthSuccess: () -> Unit,
-    onAuthError: (String) -> Unit,
+    profile: TravelerProfile?,
+    onContinueWithMobile: (name: String, phone: String) -> Result<Unit>,
     onSignOut: () -> Unit,
     onPlanCustomTrip: () -> Unit,
     modifier: Modifier = Modifier,
@@ -275,12 +274,11 @@ fun ContactScreen(
 
             // Account section
             item(key = "account") {
-                if (currentUser == null) {
-                    AuthPromptCard(
-                        title = "Traveler Account",
-                        subtitle = "Sign in with Google to save favorites and keep your hello_uttarakhand£ inquiries synced.",
-                        onAuthSuccess = onAuthSuccess,
-                        onAuthError = onAuthError,
+                if (profile == null) {
+                    MobileSignInCard(
+                        title = "Traveler Profile",
+                        subtitle = "Enter your name and mobile number to save favorite yatras and track hello_uttarakhand£ booking inquiries on this phone.",
+                        onContinueWithMobile = onContinueWithMobile,
                     )
                 } else {
                     Card(
@@ -314,11 +312,11 @@ fun ContactScreen(
                                 }
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = currentUser.displayName?.takeIf { it.isNotBlank() } ?: "Traveler",
+                                        text = profile.name,
                                         style = MaterialTheme.typography.titleMedium,
                                     )
                                     Text(
-                                        text = currentUser.email ?: "Signed in with Google",
+                                        text = profile.phone,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )

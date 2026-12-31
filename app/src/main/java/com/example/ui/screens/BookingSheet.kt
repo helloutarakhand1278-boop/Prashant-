@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,12 +12,15 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Call
+import androidx.compose.material.icons.rounded.Chat
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -26,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -38,15 +44,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.example.R
 import com.example.data.catalog.UttarakhandCatalog
 import com.example.data.model.CurrencyMode
 import com.example.data.model.HotelTier
 import com.example.data.model.formatPrice
-import com.example.ui.components.AuthPromptCard
 
 data class BookingRequestDraft(
     val existingBookingId: String? = null,
@@ -66,11 +74,8 @@ data class BookingRequestDraft(
 fun BookingSheet(
     draft: BookingRequestDraft,
     currency: CurrencyMode,
-    isSignedIn: Boolean,
     isSubmitting: Boolean,
     onDismiss: () -> Unit,
-    onAuthSuccess: () -> Unit,
-    onAuthError: (String) -> Unit,
     onSubmit: (
         travelerName: String,
         phone: String,
@@ -79,8 +84,11 @@ fun BookingSheet(
         tier: HotelTier,
         estimatedGbp: Int,
         notes: String,
+        openWhatsApp: Boolean,
     ) -> Unit,
 ) {
+    val context = LocalContext.current
+    val primaryPhone = stringResource(R.string.company_phone_1)
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     var travelerName by remember(draft) { mutableStateOf(draft.initialTravelerName) }
@@ -95,6 +103,31 @@ fun BookingSheet(
         val tour = UttarakhandCatalog.findById(draft.tourId)
         tour?.estimateTotalGbp(travelers, tier)
             ?: (draft.basePriceGbp * travelers * tier.multiplier).toInt().coerceIn(50, 50000)
+    }
+
+    fun validateAndSubmit(openWhatsApp: Boolean) {
+        val nameClean = travelerName.trim()
+        val phoneClean = phone.trim()
+        val phoneDigits = phoneClean.filter { it.isDigit() }
+        val dateClean = travelDate.trim()
+        when {
+            nameClean.length !in 2..80 ->
+                validationError = "Enter your full name (2–80 characters)."
+            phoneDigits.length !in 7..15 ->
+                validationError = "Enter a valid 10-digit mobile / WhatsApp number."
+            dateClean.length !in 4..30 ->
+                validationError = "Enter a preferred start date."
+            else -> onSubmit(
+                nameClean,
+                phoneClean,
+                dateClean,
+                travelers,
+                tier,
+                estimatedGbp,
+                notes.trim(),
+                openWhatsApp,
+            )
+        }
     }
 
     ModalBottomSheet(
@@ -149,166 +182,175 @@ fun BookingSheet(
                 }
             }
 
-            if (!isSignedIn) {
-                AuthPromptCard(
-                    title = "Sign in to confirm inquiry",
-                    subtitle = "Connect your Google account so hello_uttarakhand£ can save your trip inquiry and track status updates.",
-                    onAuthSuccess = onAuthSuccess,
-                    onAuthError = onAuthError,
-                )
-            } else {
-                OutlinedTextField(
-                    value = travelerName,
-                    onValueChange = {
-                        travelerName = it
-                        validationError = null
-                    },
-                    label = { Text("Lead Traveler Name") },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("booking_name_input"),
-                )
+            OutlinedTextField(
+                value = travelerName,
+                onValueChange = {
+                    travelerName = it
+                    validationError = null
+                },
+                label = { Text("Lead Traveler Name") },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("booking_name_input"),
+            )
 
-                OutlinedTextField(
-                    value = phone,
-                    onValueChange = {
-                        phone = it
-                        validationError = null
-                    },
-                    label = { Text("Phone / WhatsApp Number") },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("booking_phone_input"),
-                )
+            OutlinedTextField(
+                value = phone,
+                onValueChange = {
+                    phone = it
+                    validationError = null
+                },
+                label = { Text("Mobile / WhatsApp Number") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("booking_phone_input"),
+            )
 
-                OutlinedTextField(
-                    value = travelDate,
-                    onValueChange = {
-                        travelDate = it
-                        validationError = null
-                    },
-                    label = { Text("Preferred Start Date (e.g. 2027-05-15)") },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("booking_date_input"),
-                )
+            OutlinedTextField(
+                value = travelDate,
+                onValueChange = {
+                    travelDate = it
+                    validationError = null
+                },
+                label = { Text("Preferred Start Date (e.g. 2027-05-15)") },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("booking_date_input"),
+            )
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text("Number of Travelers", style = MaterialTheme.typography.titleSmall)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(
-                            onClick = { if (travelers > 1) travelers-- },
-                            enabled = travelers > 1,
-                            modifier = Modifier.testTag("booking_travelers_minus"),
-                        ) {
-                            Icon(Icons.Rounded.Remove, contentDescription = "Remove traveler")
-                        }
-                        Text("$travelers", style = MaterialTheme.typography.titleMedium)
-                        IconButton(
-                            onClick = { if (travelers < 20) travelers++ },
-                            enabled = travelers < 20,
-                            modifier = Modifier.testTag("booking_travelers_plus"),
-                        ) {
-                            Icon(Icons.Rounded.Add, contentDescription = "Add traveler")
-                        }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Number of Travelers", style = MaterialTheme.typography.titleSmall)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(
+                        onClick = { if (travelers > 1) travelers-- },
+                        enabled = travelers > 1,
+                        modifier = Modifier.testTag("booking_travelers_minus"),
+                    ) {
+                        Icon(Icons.Rounded.Remove, contentDescription = "Remove traveler")
+                    }
+                    Text("$travelers", style = MaterialTheme.typography.titleMedium)
+                    IconButton(
+                        onClick = { if (travelers < 20) travelers++ },
+                        enabled = travelers < 20,
+                        modifier = Modifier.testTag("booking_travelers_plus"),
+                    ) {
+                        Icon(Icons.Rounded.Add, contentDescription = "Add traveler")
                     }
                 }
+            }
 
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("Comfort Tier", style = MaterialTheme.typography.titleSmall)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        HotelTier.entries.forEach { option ->
-                            FilterChip(
-                                selected = tier == option,
-                                onClick = { tier = option },
-                                label = { Text(option.displayName) },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = MaterialTheme.colorScheme.primary,
-                                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                                ),
-                                modifier = Modifier.testTag("booking_tier_${option.name}"),
-                            )
-                        }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Comfort Tier", style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HotelTier.entries.forEach { option ->
+                        FilterChip(
+                            selected = tier == option,
+                            onClick = { tier = option },
+                            label = { Text(option.displayName) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+                            ),
+                            modifier = Modifier.testTag("booking_tier_${option.name}"),
+                        )
                     }
                 }
+            }
 
-                OutlinedTextField(
-                    value = notes,
-                    onValueChange = {
-                        if (it.length <= 500) notes = it
-                        validationError = null
-                    },
-                    label = { Text("Special Requests / Pickup City (Optional)") },
-                    supportingText = { Text("${notes.length}/500") },
-                    minLines = 2,
-                    maxLines = 4,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("booking_notes_input"),
+            OutlinedTextField(
+                value = notes,
+                onValueChange = {
+                    if (it.length <= 500) notes = it
+                    validationError = null
+                },
+                label = { Text("Special Requests / Pickup City (Optional)") },
+                supportingText = { Text("${notes.length}/500") },
+                minLines = 2,
+                maxLines = 4,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("booking_notes_input"),
+            )
+
+            if (validationError != null) {
+                Text(
+                    text = validationError!!,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error,
                 )
+            }
 
-                if (validationError != null) {
+            Spacer(modifier = Modifier.height(4.dp))
+            Button(
+                onClick = { validateAndSubmit(openWhatsApp = draft.existingBookingId == null) },
+                enabled = !isSubmitting,
+                shape = MaterialTheme.shapes.small,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 52.dp)
+                    .testTag("submit_booking_button"),
+            ) {
+                if (isSubmitting) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(22.dp),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        strokeWidth = 2.dp,
+                    )
+                } else {
+                    Icon(
+                        imageVector = Icons.Rounded.Chat,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = validationError!!,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.error,
+                        text = if (draft.existingBookingId != null) {
+                            "Save Changes"
+                        } else {
+                            "Save & Send on WhatsApp · ${formatPrice(estimatedGbp, currency)}"
+                        },
+                        style = MaterialTheme.typography.labelLarge,
                     )
                 }
-
-                Spacer(modifier = Modifier.height(4.dp))
-                Button(
-                    onClick = {
-                        val nameClean = travelerName.trim()
-                        val phoneClean = phone.trim()
-                        val dateClean = travelDate.trim()
-                        when {
-                            nameClean.length !in 2..80 ->
-                                validationError = "Enter your full name (2–80 characters)."
-                            phoneClean.length !in 6..25 ->
-                                validationError = "Enter a valid phone or WhatsApp number."
-                            dateClean.length !in 4..30 ->
-                                validationError = "Enter a preferred start date."
-                            else -> onSubmit(
-                                nameClean,
-                                phoneClean,
-                                dateClean,
-                                travelers,
-                                tier,
-                                estimatedGbp,
-                                notes.trim(),
-                            )
-                        }
-                    },
-                    enabled = !isSubmitting,
-                    shape = MaterialTheme.shapes.small,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 52.dp)
-                        .testTag("submit_booking_button"),
+            }
+            if (draft.existingBookingId == null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    if (isSubmitting) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(22.dp),
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            strokeWidth = 2.dp,
-                        )
-                    } else {
-                        Text(
-                            text = if (draft.existingBookingId != null) {
-                                "Save Changes"
-                            } else {
-                                "Submit Inquiry · ${formatPrice(estimatedGbp, currency)}"
-                            },
-                            style = MaterialTheme.typography.labelLarge,
-                        )
+                    OutlinedButton(
+                        onClick = { validateAndSubmit(openWhatsApp = false) },
+                        enabled = !isSubmitting,
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .testTag("save_booking_local_button"),
+                    ) {
+                        Text("Save Only")
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            val dialUri = Uri.parse("tel:${primaryPhone.replace(" ", "")}")
+                            runCatching { context.startActivity(Intent(Intent.ACTION_DIAL, dialUri)) }
+                        },
+                        shape = MaterialTheme.shapes.small,
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .testTag("booking_direct_call_button"),
+                    ) {
+                        Icon(Icons.Rounded.Call, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Call Desk")
                     }
                 }
             }

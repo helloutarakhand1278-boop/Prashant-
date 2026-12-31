@@ -10,8 +10,8 @@
     <string name="nav_trips">My Trips</string>
     <string name="nav_guide">Guide</string>
     <string name="nav_contact">Contact</string>
-    <string name="sign_in_google">Sign in with Google</string>
-    <string name="sign_out">Sign out</string>
+    <string name="sign_in_mobile">Continue with Mobile Number</string>
+    <string name="sign_out">Switch Number / Sign out</string>
     <string name="request_booking">Request Booking</string>
     <string name="custom_trip_cta">Plan Custom Trip</string>
 </resources>
